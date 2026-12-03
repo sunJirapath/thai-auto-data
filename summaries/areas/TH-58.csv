@@ -1625,3 +1625,17 @@ period,category,kind,id,units
 2026-10,RY3,f,diesel,5
 2026-10,RY3,m,isuzu-d-max,2
 2026-10,RY3,m,toyota-hilux-travo,3
+2026-11,RY1,b,toyota,2
+2026-11,RY1,bf,toyota|diesel,1
+2026-11,RY1,bf,toyota|hev,1
+2026-11,RY1,f,diesel,1
+2026-11,RY1,f,hev,1
+2026-11,RY1,m,toyota-corolla-cross,1
+2026-11,RY1,m,toyota-hilux-revo,1
+2026-11,RY3,b,isuzu,1
+2026-11,RY3,b,toyota,4
+2026-11,RY3,bf,isuzu|diesel,1
+2026-11,RY3,bf,toyota|diesel,4
+2026-11,RY3,f,diesel,5
+2026-11,RY3,m,isuzu-d-max,1
+2026-11,RY3,m,toyota-hilux-travo,4

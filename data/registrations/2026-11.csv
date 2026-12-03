@@ -1,0 +1,574 @@
+period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
+2026-11,RY1,AION,AION UT 420 STANDARD,179,aion,aion-ut,dlt-web-5fb201db
+2026-11,RY1,AION,AION UT 500 PREMIUM,106,aion,aion-ut,dlt-web-5fb201db
+2026-11,RY1,AION,AION V 500 PREMIUM,237,aion,aion-v,dlt-web-5fb201db
+2026-11,RY1,AION,AION V 505 PREMIUM,18,aion,aion-v,dlt-web-5fb201db
+2026-11,RY1,AION,AION V 602 LUXURY,304,aion,aion-v,dlt-web-5fb201db
+2026-11,RY1,AION,AION Y PLUS 410 PREMIUM,73,aion,aion-y-plus,dlt-web-5fb201db
+2026-11,RY1,AION,HYPTEC HT 620 LUXURY,2,aion,aion-hyptec-ht,dlt-web-5fb201db
+2026-11,RY1,AION,HYPTEC HT 620 PREMIUM,114,aion,aion-hyptec-ht,dlt-web-5fb201db
+2026-11,RY1,ALFA ROMEO,4C SPIDER,1,alfa-romeo,alfa-romeo-4c,dlt-web-5fb201db
+2026-11,RY1,AUDI,A5 Avant e-hybrid q Tech Plus,2,audi,audi-a5,dlt-web-5fb201db
+2026-11,RY1,AUDI,A5 Avant e-hybrid q Tech Pro,1,audi,audi-a5,dlt-web-5fb201db
+2026-11,RY1,AUDI,A5 CP 40 TFSI S line eo,2,audi,audi-a5,dlt-web-5fb201db
+2026-11,RY1,AUDI,A5 CP 45 TFSI q S line BE,1,audi,audi-a5,dlt-web-5fb201db
+2026-11,RY1,AUDI,A5 SB 40 TFSI S line,1,audi,audi-a5,dlt-web-5fb201db
+2026-11,RY1,AUDI,A5 SB 40 TFSI S line eo,1,audi,audi-a5,dlt-web-5fb201db
+2026-11,RY1,AUDI,A5 SB e-hybrid q Tech Plus,2,audi,audi-a5,dlt-web-5fb201db
+2026-11,RY1,AUDI,A5 SB e-hybrid q Tech Pro,3,audi,audi-a5,dlt-web-5fb201db
+2026-11,RY1,AUDI,A7 SB 55 TFSIe q Sline,1,audi,audi-a7,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q3 S line Tech Plus,6,audi,audi-q3,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q3 SB S line Tech Plus,3,audi,,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q3 SB quattro S line Tech Pro,2,audi,audi-q3,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q3 quattro S line Tech Pro,2,audi,audi-q3,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q5 SB e-hybrid q Tech Pro,2,audi,audi-q5,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q5 e-hybrid q Tech Pro,5,audi,audi-q5,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q7 TFSI e q S line edition one,1,audi,audi-q7,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q8 60 TFSI e q S line BE,1,audi,audi-q8,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q8 etron 55 q BE,1,audi,audi-q8-e-tron,dlt-web-5fb201db
+2026-11,RY1,AUDI,RS 5 COUPE,1,audi,,dlt-web-5fb201db
+2026-11,RY1,AUDI,RS 5 Coupe q competition,1,audi,audi-rs5,dlt-web-5fb201db
+2026-11,RY1,AUDI,TT Coupe 45 TFSI q S line,1,audi,audi-tt,dlt-web-5fb201db
+2026-11,RY1,AUDI,TT Coupe Final Icon Black,3,audi,audi-tt,dlt-web-5fb201db
+2026-11,RY1,AVATR,AVATR 07 MAX,25,avatr,avatr-07,dlt-web-5fb201db
+2026-11,RY1,AVATR,AVATR 07 ULTRA AWD,27,avatr,avatr-07,dlt-web-5fb201db
+2026-11,RY1,AVATR,AVATR 11 LONG RANGE,20,avatr,avatr-11,dlt-web-5fb201db
+2026-11,RY1,AVATR,AVATR 11 ROYAL EDITION,8,avatr,avatr-11,dlt-web-5fb201db
+2026-11,RY1,AVATR,AVATR 11 STANDARD RANGE,1,avatr,avatr-11,dlt-web-5fb201db
+2026-11,RY1,AVATR,AVATR 11 ULTRA,10,avatr,avatr-11,dlt-web-5fb201db
+2026-11,RY1,AVATR,AVATR 11 ULTRA AWD,9,avatr,avatr-11,dlt-web-5fb201db
+2026-11,RY1,BENTLEY,BENTAYGA AZURE V8,1,bentley,,dlt-web-5fb201db
+2026-11,RY1,BENTLEY,CONTINENTAL GT,1,bentley,bentley-continental-gt,dlt-web-5fb201db
+2026-11,RY1,BENTLEY,CONTINENTAL GT MULLINER,1,bentley,,dlt-web-5fb201db
+2026-11,RY1,BMW,220 Gran Coupe M Sport Pr,17,bmw,bmw-2-series-gran-coupe,dlt-web-5fb201db
+2026-11,RY1,BMW,220i Gran Coupe M Sport,3,bmw,bmw-2-series-gran-coupe,dlt-web-5fb201db
+2026-11,RY1,BMW,320Li Limousine LWB RHD,10,bmw,bmw-3-series,dlt-web-5fb201db
+2026-11,RY1,BMW,320d M Sport,42,bmw,bmw-3-series,dlt-web-5fb201db
+2026-11,RY1,BMW,330e M Sport,42,bmw,bmw-3-series,dlt-web-5fb201db
+2026-11,RY1,BMW,430i Convertible RHD,4,bmw,bmw-4-series,dlt-web-5fb201db
+2026-11,RY1,BMW,430i Coupe RHD,4,bmw,bmw-4-series,dlt-web-5fb201db
+2026-11,RY1,BMW,520d M Sport,29,bmw,bmw-5-series,dlt-web-5fb201db
+2026-11,RY1,BMW,520d M Sport Pro,6,bmw,bmw-5-series,dlt-web-5fb201db
+2026-11,RY1,BMW,530e Inspiring,2,bmw,bmw-5-series,dlt-web-5fb201db
+2026-11,RY1,BMW,530e M Sport,22,bmw,bmw-5-series,dlt-web-5fb201db
+2026-11,RY1,BMW,530e M Sport Pro,10,bmw,bmw-5-series,dlt-web-5fb201db
+2026-11,RY1,BMW,740d M Sport,2,bmw,bmw-7-series,dlt-web-5fb201db
+2026-11,RY1,BMW,750e xDrive M Sport,2,bmw,bmw-7-series,dlt-web-5fb201db
+2026-11,RY1,BMW,M2 CS,2,bmw,bmw-2-series-coupe,dlt-web-5fb201db
+2026-11,RY1,BMW,M2 Coupe RHD,1,bmw,bmw-2-series-coupe,dlt-web-5fb201db
+2026-11,RY1,BMW,M2 Coupe RHD MX,1,bmw,bmw-2-series-coupe,dlt-web-5fb201db
+2026-11,RY1,BMW,M3 CS Limousine RHD,1,bmw,bmw-3-series,dlt-web-5fb201db
+2026-11,RY1,BMW,M3 CS TOURING 3.0,1,bmw,,dlt-web-5fb201db
+2026-11,RY1,BMW,M340i xDrive,10,bmw,bmw-3-series,dlt-web-5fb201db
+2026-11,RY1,BMW,M4 Competition M xDrive C,1,bmw,bmw-4-series,dlt-web-5fb201db
+2026-11,RY1,BMW,M760e xDrive,6,bmw,bmw-7-series,dlt-web-5fb201db
+2026-11,RY1,BMW,X1 sDrive20i M Sport,90,bmw,bmw-x1,dlt-web-5fb201db
+2026-11,RY1,BMW,X1 sDrive20i xLine,3,bmw,bmw-x1,dlt-web-5fb201db
+2026-11,RY1,BMW,X3 20d xDrive M Sport Pro,43,bmw,bmw-x3,dlt-web-5fb201db
+2026-11,RY1,BMW,X3 M50 xDrive,5,bmw,bmw-x3,dlt-web-5fb201db
+2026-11,RY1,BMW,X3 xDrive20d M Sport,1,bmw,bmw-x3,dlt-web-5fb201db
+2026-11,RY1,BMW,X3 xDrive30e M Sport,1,bmw,bmw-x3,dlt-web-5fb201db
+2026-11,RY1,BMW,X4 xDrive20d RHD,11,bmw,bmw-x4,dlt-web-5fb201db
+2026-11,RY1,BMW,X5 xDrive30d M Sport,16,bmw,bmw-x5,dlt-web-5fb201db
+2026-11,RY1,BMW,X5 xDrive45e M Sport,1,bmw,bmw-x5,dlt-web-5fb201db
+2026-11,RY1,BMW,X5 xDrive50e RHD,12,bmw,bmw-x5,dlt-web-5fb201db
+2026-11,RY1,BMW,X6 xDrive40i M Sport,7,bmw,bmw-x6,dlt-web-5fb201db
+2026-11,RY1,BMW,X7 xDrive40d M Sport,7,bmw,bmw-x7,dlt-web-5fb201db
+2026-11,RY1,BMW,XM 50e RHD,4,bmw,bmw-xm,dlt-web-5fb201db
+2026-11,RY1,BMW,Z4 M40i RHD,2,bmw,bmw-z4,dlt-web-5fb201db
+2026-11,RY1,BMW,i4 eDrive35 Gran Coupe RH,1,bmw,bmw-i4,dlt-web-5fb201db
+2026-11,RY1,BMW,i5 eDrive40 M Sport,14,bmw,bmw-i5,dlt-web-5fb201db
+2026-11,RY1,BMW,i5 eDrive40 RHD,4,bmw,bmw-i5,dlt-web-5fb201db
+2026-11,RY1,BMW,i7 xDrive60 Limousine RHD,3,bmw,bmw-i7,dlt-web-5fb201db
+2026-11,RY1,BMW,iX xDrive40 RHD,1,bmw,bmw-ix,dlt-web-5fb201db
+2026-11,RY1,BMW,iX xDrive50 RHD,2,bmw,bmw-ix,dlt-web-5fb201db
+2026-11,RY1,BMW,iX1 eDrive20L,53,bmw,bmw-ix1,dlt-web-5fb201db
+2026-11,RY1,BMW,iX3 50 xDrive,4,bmw,bmw-ix3,dlt-web-5fb201db
+2026-11,RY1,BMW,iX3 M Sport RHD,2,bmw,bmw-ix3,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD ATTO 1 PREMIUM,460,byd,byd-atto-1,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD ATTO 2 PREMIUM,469,byd,byd-atto-2,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD ATTO3 (410KM-PREMIUM),725,byd,byd-atto-3,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD ATTO3 (480KM-EXT),975,byd,byd-atto-3,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD DOLPHIN (435KM-STD),543,byd,byd-dolphin,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD DOLPHIN (490KM-EXT),311,byd,byd-dolphin,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD M6 EXTENDED,161,byd,byd-m6,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEAL 5 DM-i DYNAMIC,4,byd,byd-seal-5,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEAL 5 DM-i PREMIUM,160,byd,byd-seal-5,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEAL 5 DM-i STANDARD,218,byd,byd-seal-5,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEAL 6 DYNAMIC,24,byd,byd-seal-6,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEAL 6 PREMIUM,8,byd,byd-seal-6,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEAL 6 STANDARD,6,byd,byd-seal-6,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEALION 7 AWD,19,byd,byd-sealion-7,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEALION 7 PERFORMANCE,45,byd,byd-sealion-7,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEALION 7 RWD,113,byd,byd-sealion-7,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEALION5 DM-i DYNAMIC,131,byd,byd-sealion-5,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEALION5 DM-i PREMIUM,297,byd,byd-sealion-5,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEALION6 DM-i DYNAMIC,96,byd,byd-sealion-6,dlt-web-5fb201db
+2026-11,RY1,BYD,BYD SEALION6 DM-i PREMIUM,308,byd,byd-sealion-6,dlt-web-5fb201db
+2026-11,RY1,CHANGAN,DEEPAL L07,53,changan,,dlt-web-5fb201db
+2026-11,RY1,CHANGAN,LUMIN L DC,73,changan,changan-lumin,dlt-web-5fb201db
+2026-11,RY1,CHANGAN,NEVO Q05,635,changan,changan-nevo-q05,dlt-web-5fb201db
+2026-11,RY1,CHERY,Q QLICK,34,chery,chery-q,dlt-web-5fb201db
+2026-11,RY1,CHERY,Q QOOL,237,chery,chery-q,dlt-web-5fb201db
+2026-11,RY1,CHERY,Q QUINT,647,chery,chery-q,dlt-web-5fb201db
+2026-11,RY1,CHERY,TIGGO8 PHEV 2WD ESTEEM,3,chery,chery-tiggo-8,dlt-web-5fb201db
+2026-11,RY1,CHERY,TIGGO8 PHEV 4WD ELITE,14,chery,chery-tiggo-8,dlt-web-5fb201db
+2026-11,RY1,CHERY,V23 2WD PLUS,296,chery,chery-v23,dlt-web-5fb201db
+2026-11,RY1,CHERY,V23 4WD PEAK,159,chery,chery-v23,dlt-web-5fb201db
+2026-11,RY1,CHEVROLET,CAPTIVA,1,chevrolet,chevrolet-captiva,dlt-web-5fb201db
+2026-11,RY1,DEEPAL,E07 PERFORMANCE AWD,3,deepal,deepal-e07,dlt-web-5fb201db
+2026-11,RY1,DEEPAL,HUNTER K50,1,deepal,deepal-hunter-k50,dlt-web-5fb201db
+2026-11,RY1,DEEPAL,S05 MAX,401,deepal,deepal-s05,dlt-web-5fb201db
+2026-11,RY1,DEEPAL,S05 MAX LONG RANGE,27,deepal,deepal-s05,dlt-web-5fb201db
+2026-11,RY1,DEEPAL,S05 REEV MAX,57,deepal,deepal-s05,dlt-web-5fb201db
+2026-11,RY1,DEEPAL,S07,37,deepal,deepal-s07,dlt-web-5fb201db
+2026-11,RY1,DEEPAL,S07 L,40,deepal,deepal-s07,dlt-web-5fb201db
+2026-11,RY1,DENZA,DENZA D9 AWD,14,denza,denza-d9,dlt-web-5fb201db
+2026-11,RY1,DENZA,DENZA D9 FWD,58,denza,denza-d9,dlt-web-5fb201db
+2026-11,RY1,DENZA,DENZA Z9GT PERFORMANCE,17,denza,denza-z9-gt,dlt-web-5fb201db
+2026-11,RY1,EVEASY,GSE,1,eveasy,,dlt-web-5fb201db
+2026-11,RY1,FARIZON,FARIZON SUPERVAN SV6,3,farizon,farizon-supervan-sv6,dlt-web-5fb201db
+2026-11,RY1,FERRARI,PUROSANGUE,1,ferrari,ferrari-purosangue,dlt-web-5fb201db
+2026-11,RY1,FORD,EVEREST,437,ford,ford-everest,dlt-web-5fb201db
+2026-11,RY1,FORD,MUSTANG 2.3L ECOBOOST FASTBACK,1,ford,ford-mustang,dlt-web-5fb201db
+2026-11,RY1,FORD,RANGER,433,ford,ford-ranger,dlt-web-5fb201db
+2026-11,RY1,FORD,RANGER RAPTOR,107,ford,ford-ranger-raptor,dlt-web-5fb201db
+2026-11,RY1,FORD,RANGER SUPER DUTY,37,ford,ford-ranger,dlt-web-5fb201db
+2026-11,RY1,FOTON,eTUNLAND,2,foton,foton-etunland,dlt-web-5fb201db
+2026-11,RY1,GAC,GN8 PHEV PREMIUM,13,gac,gac-gn8,dlt-web-5fb201db
+2026-11,RY1,GAC,M8 PHEV PREMIUM,2,gac,gac-m8,dlt-web-5fb201db
+2026-11,RY1,GEELY,EX2,967,geely,geely-ex2,dlt-web-5fb201db
+2026-11,RY1,GEELY,EX5,118,geely,geely-ex5,dlt-web-5fb201db
+2026-11,RY1,GEELY,STARRAY EM-R,114,geely,geely-starray-em-r,dlt-web-5fb201db
+2026-11,RY1,GWM,GWM TANK 300,373,gwm,gwm-tank-300,dlt-web-5fb201db
+2026-11,RY1,GWM,GWM TANK 500,41,gwm,gwm-tank-500,dlt-web-5fb201db
+2026-11,RY1,GWM,H6 HYBRID,27,gwm,haval-h6,dlt-web-5fb201db
+2026-11,RY1,GWM,H6 PLUG-IN HYBRID,32,gwm,haval-h6,dlt-web-5fb201db
+2026-11,RY1,GWM,ORA 5,638,gwm,gwm-ora-5,dlt-web-5fb201db
+2026-11,RY1,GWM,POER SAHAR,13,gwm,poer-sahar,dlt-web-5fb201db
+2026-11,RY1,GWM,WEY G9 PLUG-IN HYBRID,36,gwm,gwm-wey-g9,dlt-web-5fb201db
+2026-11,RY1,GWM TANK,300 HYBRID,4,gwm,gwm-tank-300,dlt-web-5fb201db
+2026-11,RY1,GWM TANK,500 HYBRID,3,gwm,gwm-tank-500,dlt-web-5fb201db
+2026-11,RY1,HAVAL,H6 HEV ULTRA,2,haval,haval-h6,dlt-web-5fb201db
+2026-11,RY1,HAVAL,H6 HYBRID,1,haval,haval-h6,dlt-web-5fb201db
+2026-11,RY1,HAVAL,H6 PLUG-IN HYBRID,4,haval,haval-h6,dlt-web-5fb201db
+2026-11,RY1,HAVAL,JOLION HYBRID,4,haval,haval-jolion,dlt-web-5fb201db
+2026-11,RY1,HONDA,ACCORD,135,honda,honda-accord,dlt-web-5fb201db
+2026-11,RY1,HONDA,ACCORD HYBRID,1,honda,honda-accord,dlt-web-5fb201db
+2026-11,RY1,HONDA,BR-V,1,honda,honda-br-v,dlt-web-5fb201db
+2026-11,RY1,HONDA,CITY,1468,honda,honda-city,dlt-web-5fb201db
+2026-11,RY1,HONDA,CITY HATCHBACK,1383,honda,honda-city-hatchback,dlt-web-5fb201db
+2026-11,RY1,HONDA,CIVIC,803,honda,honda-civic,dlt-web-5fb201db
+2026-11,RY1,HONDA,CIVIC TYPE R,9,honda,honda-civic-type-r,dlt-web-5fb201db
+2026-11,RY1,HONDA,CIVIC TYPE R RACING BLACK,2,honda,honda-civic-type-r,dlt-web-5fb201db
+2026-11,RY1,HONDA,CR-V,418,honda,honda-cr-v,dlt-web-5fb201db
+2026-11,RY1,HONDA,HR-V,1683,honda,honda-hr-v,dlt-web-5fb201db
+2026-11,RY1,HONDA,PRELUDE ON LIMITED EDITION,1,honda,,dlt-web-5fb201db
+2026-11,RY1,HONDA,STEP WGN,37,honda,honda-step-wgn,dlt-web-5fb201db
+2026-11,RY1,HONDA,STEP WGN e-HEV SPADA PREMIUM,6,honda,honda-step-wgn,dlt-web-5fb201db
+2026-11,RY1,HONDA,WR-V,1,honda,honda-wr-v,dlt-web-5fb201db
+2026-11,RY1,HONDA,e:N1,2,honda,honda-e-n1,dlt-web-5fb201db
+2026-11,RY1,HONDA,e:N2,112,honda,honda-e-n2,dlt-web-5fb201db
+2026-11,RY1,HONGQI,HONGQI E-HS9,10,hongqi,hongqi-e-hs9,dlt-web-5fb201db
+2026-11,RY1,HYUNDAI,CRETA,2,hyundai,hyundai-creta,dlt-web-5fb201db
+2026-11,RY1,HYUNDAI,IONIQ5,68,hyundai,hyundai-ioniq-5,dlt-web-5fb201db
+2026-11,RY1,HYUNDAI,IONIQ6,1,hyundai,hyundai-ioniq-6,dlt-web-5fb201db
+2026-11,RY1,HYUNDAI,PALISADE,13,hyundai,hyundai-palisade,dlt-web-5fb201db
+2026-11,RY1,HYUNDAI,SANTA FE,13,hyundai,hyundai-santa-fe,dlt-web-5fb201db
+2026-11,RY1,HYUNDAI,STARGAZER,23,hyundai,hyundai-stargazer,dlt-web-5fb201db
+2026-11,RY1,ISUZU,D-MAX,1504,isuzu,isuzu-d-max,dlt-web-5fb201db
+2026-11,RY1,ISUZU,MU-X,543,isuzu,isuzu-mu-x,dlt-web-5fb201db
+2026-11,RY1,ISUZU,ไม่ระบุ,3,isuzu,,dlt-web-5fb201db
+2026-11,RY1,JAECOO,5 EV Long Range Max,11,jaecoo,jaecoo-5,dlt-web-5fb201db
+2026-11,RY1,JAECOO,5 EV MAX+,1427,jaecoo,jaecoo-5,dlt-web-5fb201db
+2026-11,RY1,JAECOO,5 EV ULTRA,131,jaecoo,jaecoo-5,dlt-web-5fb201db
+2026-11,RY1,JAECOO,6 EV 2WD MAX,88,jaecoo,jaecoo-6,dlt-web-5fb201db
+2026-11,RY1,JAECOO,6 EV Long Range 2WD PRO,118,jaecoo,jaecoo-6,dlt-web-5fb201db
+2026-11,RY1,JAECOO,6 EV Long Range 4WD,50,jaecoo,jaecoo-6,dlt-web-5fb201db
+2026-11,RY1,JAECOO,6T EV Long Range 4WD,29,jaecoo,jaecoo-6t,dlt-web-5fb201db
+2026-11,RY1,JAECOO,6T REEV 2WD MAX,200,jaecoo,jaecoo-6t,dlt-web-5fb201db
+2026-11,RY1,JAECOO,6T REEV 4WD ULTRA,841,jaecoo,jaecoo-6t,dlt-web-5fb201db
+2026-11,RY1,JAECOO,7 SHS Max,7,jaecoo,jaecoo-7,dlt-web-5fb201db
+2026-11,RY1,JEEP,WRANGLER RUBICON 4 DOOR,1,jeep,jeep-wrangler,dlt-web-5fb201db
+2026-11,RY1,KIA,CARNIVAL,1,kia,kia-carnival,dlt-web-5fb201db
+2026-11,RY1,KIA,CARNIVAL HEV 7P LUXURY,9,kia,kia-carnival,dlt-web-5fb201db
+2026-11,RY1,KIA,CARNIVAL HEV 7P PREMIUM,2,kia,kia-carnival,dlt-web-5fb201db
+2026-11,RY1,KIA,EV5,11,kia,kia-ev5,dlt-web-5fb201db
+2026-11,RY1,KIA,EV9 GT LINE AWD,1,kia,kia-ev9,dlt-web-5fb201db
+2026-11,RY1,KIA,SORENTO,12,kia,kia-sorento,dlt-web-5fb201db
+2026-11,RY1,LAMBORGHINI,HURACAN STO,1,lamborghini,lamborghini-huracan,dlt-web-5fb201db
+2026-11,RY1,LAMBORGHINI,HURACAN TECNICA,1,lamborghini,lamborghini-huracan,dlt-web-5fb201db
+2026-11,RY1,LAMBORGHINI,URUS SE,2,lamborghini,lamborghini-urus,dlt-web-5fb201db
+2026-11,RY1,LAND ROVER,DEFENDER 2.0L T/C PETROL PHEV,3,land-rover,land-rover-defender,dlt-web-5fb201db
+2026-11,RY1,LAND ROVER,DEFENDER 3.0 LITRE T/C MHEV,2,land-rover,land-rover-defender,dlt-web-5fb201db
+2026-11,RY1,LAND ROVER,RANGE ROVER 3.0 LITRE T/C,2,land-rover,land-rover-range-rover,dlt-web-5fb201db
+2026-11,RY1,LAND ROVER,RANGE ROVER SPORT 3.0 LITRE,1,land-rover,land-rover-range-rover-sport,dlt-web-5fb201db
+2026-11,RY1,LAND ROVER,RANGE ROVER VELAR 2.0 LITRE,1,land-rover,land-rover-range-rover-velar,dlt-web-5fb201db
+2026-11,RY1,LEAPMOTOR,B10 Design BEV,12,leapmotor,leapmotor-b10,dlt-web-5fb201db
+2026-11,RY1,LEAPMOTOR,C10 EV,4,leapmotor,leapmotor-c10,dlt-web-5fb201db
+2026-11,RY1,LEPAS,L6 BEV PREMIUM,275,lepas,lepas-l6,dlt-web-5fb201db
+2026-11,RY1,LEXUS,ES350E,6,lexus,lexus-es,dlt-web-5fb201db
+2026-11,RY1,LEXUS,ES350H,8,lexus,lexus-es,dlt-web-5fb201db
+2026-11,RY1,LEXUS,IS300H,11,lexus,lexus-is,dlt-web-5fb201db
+2026-11,RY1,LEXUS,LM350H,13,lexus,lexus-lm,dlt-web-5fb201db
+2026-11,RY1,LEXUS,LM500H,2,lexus,lexus-lm,dlt-web-5fb201db
+2026-11,RY1,LEXUS,NX350H,6,lexus,lexus-nx,dlt-web-5fb201db
+2026-11,RY1,LEXUS,NX450H+,2,lexus,lexus-nx,dlt-web-5fb201db
+2026-11,RY1,LEXUS,RX350H,8,lexus,lexus-rx,dlt-web-5fb201db
+2026-11,RY1,LEXUS,RX450H+,1,lexus,lexus-rx,dlt-web-5fb201db
+2026-11,RY1,LEXUS,RX500H,1,lexus,lexus-rx,dlt-web-5fb201db
+2026-11,RY1,LEXUS,RZ350E,2,lexus,lexus-rz,dlt-web-5fb201db
+2026-11,RY1,LEXUS,RZ500E,1,lexus,lexus-rz,dlt-web-5fb201db
+2026-11,RY1,LEXUS,ไม่ระบุ,2,lexus,,dlt-web-5fb201db
+2026-11,RY1,LOTUS,ELETRE 600 SPORT SE,1,lotus,lotus-eletre,dlt-web-5fb201db
+2026-11,RY1,LOTUS,ELETRE R,1,lotus,lotus-eletre,dlt-web-5fb201db
+2026-11,RY1,MAXUS,eTERRON9 Premium,1,maxus,,dlt-web-5fb201db
+2026-11,RY1,MAZDA,CX-3,26,mazda,mazda-cx-3,dlt-web-5fb201db
+2026-11,RY1,MAZDA,CX-6e,149,mazda,mazda-cx-6e,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA 2,221,mazda,mazda-mazda2,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA 2 15MB,1,mazda,,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA 3,4,mazda,mazda-mazda3,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA 6,2,mazda,mazda-mazda6,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA BT-50,3,mazda,mazda-bt-50,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA CX-3,1,mazda,mazda-cx-3,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA CX-30,101,mazda,mazda-cx-30,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA CX-5,42,mazda,mazda-cx-5,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA CX-8,25,mazda,mazda-cx-8,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA6e,156,mazda,mazda-mazda6e,dlt-web-5fb201db
+2026-11,RY1,MAZDA,ROADSTER 35TH ANNIVERSARY,1,mazda,mazda-mx-5,dlt-web-5fb201db
+2026-11,RY1,MAZDA,ROADSTER SPIRIT RACING,1,mazda,mazda-mx-5,dlt-web-5fb201db
+2026-11,RY1,MAZDA,ROADSTER SPIRIT RACING 12R,1,mazda,mazda-mx-5,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,A 200,9,mercedes-benz,mercedes-benz-a-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,AMG CLE 53 4MATIC coupe,18,mercedes-benz,mercedes-benz-cle,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,AMG CLS 53 4MATIC,2,mercedes-benz,mercedes-benz-cls,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,AMG EQE 53 4MATIC+,2,mercedes-benz,mercedes-benz-eqe,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,AMG GLA 35 4MATIC,1,mercedes-benz,mercedes-benz-gla,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,AMG GLE 53 HYBRID 4MATIC+,5,mercedes-benz,mercedes-benz-gle,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,C 220 d,40,mercedes-benz,mercedes-benz-c-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,C 300 e,1,mercedes-benz,mercedes-benz-c-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,C 350 e,36,mercedes-benz,mercedes-benz-c-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,CLA 250+ electric,50,mercedes-benz,mercedes-benz-cla,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,CLA200,1,mercedes-benz,mercedes-benz-cla,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,CLE 300 4MATIC coupe,18,mercedes-benz,mercedes-benz-cle,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,CLS 220 d,14,mercedes-benz,mercedes-benz-cls,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,E 200 Coupe,1,mercedes-benz,mercedes-benz-e-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,E 220 d,16,mercedes-benz,mercedes-benz-e-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,E 300 e,2,mercedes-benz,mercedes-benz-e-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,E 350 e,51,mercedes-benz,mercedes-benz-e-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,EQE 300,3,mercedes-benz,mercedes-benz-eqe,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,EQE 350 4MATIC SUV,7,mercedes-benz,mercedes-benz-eqe-suv,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,EQS 450 4MATIC SUV,2,mercedes-benz,mercedes-benz-eqs-suv,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,EQS 500 4MATIC SUV,2,mercedes-benz,mercedes-benz-eqs-suv,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,G 450 D AMG-Line,1,mercedes-benz,mercedes-benz-g-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,G 450 d,10,mercedes-benz,mercedes-benz-g-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,G 500 4X4 SQUARED,1,mercedes-benz,,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,G400 D,1,mercedes-benz,mercedes-benz-g-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,G450D AMG LINE,2,mercedes-benz,mercedes-benz-g-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLA 200,38,mercedes-benz,mercedes-benz-gla,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLC 220 d,1,mercedes-benz,mercedes-benz-glc,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLC 220 d 4MATIC,30,mercedes-benz,mercedes-benz-glc,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLC 220 d 4MATIC Coupe,1,mercedes-benz,mercedes-benz-glc,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLC 250 4MATIC Coupe,1,mercedes-benz,mercedes-benz-glc,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLC 300 e 4MATIC,1,mercedes-benz,mercedes-benz-glc,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLC 300 e 4MATIC Coupe,2,mercedes-benz,mercedes-benz-glc,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLC 350 e 4MATIC,14,mercedes-benz,mercedes-benz-glc,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLC 350 e 4MATIC coupe,21,mercedes-benz,mercedes-benz-glc,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLE 300 d 4MATIC,11,mercedes-benz,mercedes-benz-gle,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,GLS 450 d 4MATIC,4,mercedes-benz,mercedes-benz-gls,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,MERCEDES-AMG CLE 53,10,mercedes-benz,mercedes-benz-cle,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,MERCEDES-AMG GLE 53,2,mercedes-benz,mercedes-benz-gle,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,Maybach S 580 e,4,mercedes-benz,mercedes-benz-maybach-s-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,S 350 d,1,mercedes-benz,mercedes-benz-s-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,S 580 e,7,mercedes-benz,mercedes-benz-s-class,dlt-web-5fb201db
+2026-11,RY1,MERCEDES BENZ,V 300 d,1,mercedes-benz,mercedes-benz-v-class,dlt-web-5fb201db
+2026-11,RY1,MG,CYBERSTER,8,mg,mg-cyberster,dlt-web-5fb201db
+2026-11,RY1,MG,HS PHEV,4,mg,mg-hs,dlt-web-5fb201db
+2026-11,RY1,MG,IM5,47,mg,mg-im5,dlt-web-5fb201db
+2026-11,RY1,MG,IM6,45,mg,mg-im6,dlt-web-5fb201db
+2026-11,RY1,MG,MAXUS 7,51,mg,mg-maxus-7,dlt-web-5fb201db
+2026-11,RY1,MG,MAXUS 9,9,mg,mg-maxus-9,dlt-web-5fb201db
+2026-11,RY1,MG,MG3,48,mg,mg-mg3,dlt-web-5fb201db
+2026-11,RY1,MG,MG4 ELECTRIC,140,mg,mg-mg4,dlt-web-5fb201db
+2026-11,RY1,MG,MG5,58,mg,mg-mg5,dlt-web-5fb201db
+2026-11,RY1,MG,S5 EV,674,mg,mg-s5,dlt-web-5fb201db
+2026-11,RY1,MG,URBAN,1156,mg,mg-urban,dlt-web-5fb201db
+2026-11,RY1,MG,ZS,15,mg,mg-zs,dlt-web-5fb201db
+2026-11,RY1,MG,ZS EV,1,mg,mg-zs-ev,dlt-web-5fb201db
+2026-11,RY1,MINI,Aceman SE RHD,31,mini,mini-aceman,dlt-web-5fb201db
+2026-11,RY1,MINI,Cooper S Clubman RHD,1,mini,mini-clubman,dlt-web-5fb201db
+2026-11,RY1,MINI,Cooper S Countryman RHD,2,mini,mini-countryman,dlt-web-5fb201db
+2026-11,RY1,MINI,Cooper S Hatch RHD,1,mini,mini-cooper,dlt-web-5fb201db
+2026-11,RY1,MINI,Cooper SE RHD,57,mini,mini-cooper,dlt-web-5fb201db
+2026-11,RY1,MINI,Countryman S ALL4,21,mini,mini-countryman,dlt-web-5fb201db
+2026-11,RY1,MINI,JCW Aceman E,10,mini,mini-aceman,dlt-web-5fb201db
+2026-11,RY1,MINI,JCW E,8,mini,mini-cooper,dlt-web-5fb201db
+2026-11,RY1,MINI,John Cooper Works Hatch R,1,mini,mini-cooper,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,ATTRAGE,29,mitsubishi,mitsubishi-attrage,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,MIRAGE,155,mitsubishi,mitsubishi-mirage,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,OUTLANDER PHEV,1,mitsubishi,mitsubishi-outlander,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,PAJERO,64,mitsubishi,mitsubishi-pajero,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,PAJERO SPORT,137,mitsubishi,mitsubishi-pajero-sport,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,TRITON,175,mitsubishi,mitsubishi-triton,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,XFORCE HEV,865,mitsubishi,mitsubishi-xforce,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,XPANDER,3,mitsubishi,mitsubishi-xpander,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,XPANDER CROSS HEV,420,mitsubishi,mitsubishi-xpander-cross,dlt-web-5fb201db
+2026-11,RY1,MITSUBISHI,XPANDER HEV,56,mitsubishi,mitsubishi-xpander,dlt-web-5fb201db
+2026-11,RY1,NETA,NETA V-II,10,neta,neta-v-ii,dlt-web-5fb201db
+2026-11,RY1,NEX,NPD,8,nex,,dlt-web-5fb201db
+2026-11,RY1,NIO,firefly,2,nio,nio-firefly,dlt-web-5fb201db
+2026-11,RY1,NISSAN,ALMERA,83,nissan,nissan-almera,dlt-web-5fb201db
+2026-11,RY1,NISSAN,KICKS,152,nissan,nissan-kicks,dlt-web-5fb201db
+2026-11,RY1,NISSAN,LEAF,1,nissan,nissan-leaf,dlt-web-5fb201db
+2026-11,RY1,NISSAN,NAVARA,25,nissan,nissan-navara,dlt-web-5fb201db
+2026-11,RY1,NISSAN,SERENA,98,nissan,nissan-serena,dlt-web-5fb201db
+2026-11,RY1,NISSAN,SERENA e-POWER,71,nissan,nissan-serena,dlt-web-5fb201db
+2026-11,RY1,NISSAN,SYLPHY 1.6 E CVT,1,nissan,nissan-sylphy,dlt-web-5fb201db
+2026-11,RY1,NISSAN,TERRA,1,nissan,nissan-terra,dlt-web-5fb201db
+2026-11,RY1,NISSAN,X-TRAIL e-POWER,18,nissan,nissan-x-trail,dlt-web-5fb201db
+2026-11,RY1,OMODA,C5 EV MAX+,179,omoda,omoda-c5,dlt-web-5fb201db
+2026-11,RY1,PEUGEOT,2008 P24 BG,1,peugeot,peugeot-2008,dlt-web-5fb201db
+2026-11,RY1,PEUGEOT,3008 P84 BG,2,peugeot,peugeot-3008,dlt-web-5fb201db
+2026-11,RY1,POER,SAHAR HYBRID,3,poer,poer-sahar,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,718 BOXSTER STYLE EDITION,1,porsche,porsche-718,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,718 CAYMAN,1,porsche,porsche-718,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,718 CAYMAN T,2,porsche,porsche-718,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,911 CARRERA,1,porsche,porsche-911,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,911 CARRERA GTS,2,porsche,porsche-911,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,911 CARRERA S,1,porsche,porsche-911,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,911 SPIRIT 70,1,porsche,porsche-911,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,911 TARGA 4S,1,porsche,porsche-911,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,911 TURBO 50 YEARS,1,porsche,porsche-911,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,CAYENNE E-HYBRID,3,porsche,porsche-cayenne,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,CAYENNE E-HYBRID COUPE,3,porsche,porsche-cayenne,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,CAYENNE E-HYBRID COUPE P.,3,porsche,porsche-cayenne,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,CAYENNE E-HYBRID PLATINUM,1,porsche,porsche-cayenne,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,CAYENNE S COUPE ELECTRIC,2,porsche,,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,CAYENNE S E-HYBRID COUPE,45,porsche,porsche-cayenne,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,MACAN,3,porsche,porsche-macan,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,MACAN 4,2,porsche,porsche-macan,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,MACAN TURBO,1,porsche,porsche-macan,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,PANAMERA 4 E-HYBRID,10,porsche,porsche-panamera,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,PANAMERA 4 E-HYBRID EXEC.,4,porsche,porsche-panamera,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,PANAMERA 4 E-HYBRID P.E.,1,porsche,porsche-panamera,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,PANAMERA 4S E-HYBRID,1,porsche,porsche-panamera,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,TAYCAN,2,porsche,porsche-taycan,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,TAYCAN 4S,1,porsche,porsche-taycan,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,TAYCAN GTS,3,porsche,porsche-taycan,dlt-web-5fb201db
+2026-11,RY1,PORSCHE,TAYCAN TURBO,1,porsche,porsche-taycan,dlt-web-5fb201db
+2026-11,RY1,RIDDARA,HORIZON 4WD,5,riddara,riddara-rd6,dlt-web-5fb201db
+2026-11,RY1,RIDDARA,HORIZON PRO 4WD,2,riddara,riddara-rd6,dlt-web-5fb201db
+2026-11,RY1,RIDDARA,HORIZON PRO 4WD SUNROOF,1,riddara,riddara-rd6,dlt-web-5fb201db
+2026-11,RY1,RIDDARA,RD6 ECON,28,riddara,riddara-rd6,dlt-web-5fb201db
+2026-11,RY1,RIDDARA,RD6 ECON L 73KWH 2WD,5,riddara,riddara-rd6,dlt-web-5fb201db
+2026-11,RY1,RIDDARA,RD6 ECON L 73KWH 4WD,6,riddara,riddara-rd6,dlt-web-5fb201db
+2026-11,RY1,RIDDARA,RD6 PRO 2WD,100,riddara,riddara-rd6,dlt-web-5fb201db
+2026-11,RY1,ROLLS-ROYCE,Spectre,1,rolls-royce,rolls-royce-spectre,dlt-web-5fb201db
+2026-11,RY1,SOLARKY,SUNV,10,solarky,,dlt-web-5fb201db
+2026-11,RY1,SUBARU,BRZ,1,subaru,subaru-brz,dlt-web-5fb201db
+2026-11,RY1,SUBARU,BRZ 2.4 EyeSight RWD 6MT,1,subaru,subaru-brz,dlt-web-5fb201db
+2026-11,RY1,SUBARU,BRZ 2.4 RWD EyeSight 6AT,1,subaru,subaru-brz,dlt-web-5fb201db
+2026-11,RY1,SUBARU,BRZ STI SPORT YELLOW EDITION,1,subaru,subaru-brz,dlt-web-5fb201db
+2026-11,RY1,SUBARU,FORESTER 2.0i-S ES,1,subaru,subaru-forester,dlt-web-5fb201db
+2026-11,RY1,SUBARU,FORESTER 2.5i-S AWD CVT,7,subaru,subaru-forester,dlt-web-5fb201db
+2026-11,RY1,SUBARU,WRX S4 STI S210,1,subaru,,dlt-web-5fb201db
+2026-11,RY1,SUBARU,XV 2.0i-P ES,1,subaru,subaru-xv,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,CELERIO GL 1.0L,2,suzuki,suzuki-celerio,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,CIAZ GLX 1.25L CVT,1,suzuki,suzuki-ciaz,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,FRONX 1.5L,310,suzuki,suzuki-fronx,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,JIMNY 1.5L 4AT,12,suzuki,suzuki-jimny,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,JIMNY NOMADE FC 4WD,1,suzuki,suzuki-jimny,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,JIMNY NOMADE FC 5 DOOR,1,suzuki,suzuki-jimny,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,JIMNY SIERRA 4WD,3,suzuki,suzuki-jimny,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,JIMNY SIERRA JC 4WD,3,suzuki,suzuki-jimny,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,JIMNY XC 4WD,1,suzuki,suzuki-jimny,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,SPACIA CUSTOM HYBRID XS TURBO,1,suzuki,suzuki-spacia,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,SPACIA GEAR HYBRID XZ TURBO,2,suzuki,suzuki-spacia,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,SWIFT GL 1.2L CVT,5,suzuki,suzuki-swift,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,SWIFT GLX 1.2L CVT,6,suzuki,suzuki-swift,dlt-web-5fb201db
+2026-11,RY1,SUZUKI,XL7 1.5L,5,suzuki,suzuki-xl7,dlt-web-5fb201db
+2026-11,RY1,TESLA,Model 3,414,tesla,tesla-model-3,dlt-web-5fb201db
+2026-11,RY1,TESLA,Model 3 Long Range,1,tesla,tesla-model-3,dlt-web-5fb201db
+2026-11,RY1,TESLA,Model 3 Performance,16,tesla,tesla-model-3,dlt-web-5fb201db
+2026-11,RY1,TESLA,Model 3 Rear-Wheel Drive,1,tesla,tesla-model-3,dlt-web-5fb201db
+2026-11,RY1,TESLA,Model 3 Standard,6,tesla,tesla-model-3,dlt-web-5fb201db
+2026-11,RY1,TESLA,Model Y,347,tesla,tesla-model-y,dlt-web-5fb201db
+2026-11,RY1,TESLA,Model Y L,227,tesla,tesla-model-y,dlt-web-5fb201db
+2026-11,RY1,TESLA,Model Y Long Range,1,tesla,tesla-model-y,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ACV51R-JEPEKT  AA,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD,58,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD 2.5 HYBRID EXECUTIVE,1,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD 2.5 HYBRID X,5,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD 2.5 HYBRID Z,6,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD 2.5 HYBRID Z E-FOUR,1,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD 2.5 SC PACKAGE,1,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID EXECUTIVE,9,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID G,5,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID G 2WD,4,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID G E-FOUR,7,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID X,9,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID X 2WD,3,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID X E-FOUR,1,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID Z,2,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID Z 2.5L,18,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID Z 2.5L E-FOUR,2,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID Z 2WD,102,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID Z E-FOUR,8,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD X E-FOUR  HYBRID 2.5L,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD Z 2.5L,2,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD Z 2WD,9,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD Z HYBRID 2.5L,7,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD Z HYBRID E-FOUR 2.5L,1,toyota,toyota-alphard,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,BZ4X,238,toyota,toyota-bz4x,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,CAMRY,255,toyota,toyota-camry,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,COMMUTER,45,toyota,toyota-commuter,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,COROLLA CROSS,959,toyota,toyota-corolla-cross,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,CROWN CROSSOVER RS ADVANCED,1,toyota,toyota-crown-crossover,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,CROWN HYBRID SPORT Z 4WD,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,Corolla,110,toyota,toyota-corolla,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,Fortuner,913,toyota,toyota-fortuner,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR 86 RZ,1,toyota,toyota-gr86,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR SUPRA RZ 2WD,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR YARIS,2,toyota,toyota-gr-yaris,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR YARIS RZ HIGH PERFORMANCE,2,toyota,toyota-gr-yaris,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR86 CUP CAR BASIC,2,toyota,toyota-gr86,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR86 RC,3,toyota,toyota-gr86,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR86 RZ,2,toyota,toyota-gr86,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR86 RZ 2WD,3,toyota,toyota-gr86,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR86 RZ AT,1,toyota,toyota-gr86,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR86 SZ AT,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,HARRIER HYBRID Z LEATHER,1,toyota,toyota-harrier,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,HILUX CHAMP,2,toyota,toyota-hilux-champ,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,HILUX REVO,285,toyota,toyota-hilux-revo,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,HILUX TRAVO,1370,toyota,toyota-hilux-travo,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,Innova,64,toyota,toyota-innova,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,KUN26R-URMSYT  B7,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 250 VX,2,toyota,toyota-land-cruiser-250,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 250 ZX,7,toyota,toyota-land-cruiser-250,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 250 ZX 2.8L,2,toyota,toyota-land-cruiser-250,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 250 ZX FIRST,3,toyota,toyota-land-cruiser-250,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 300 GR SPORT,1,toyota,toyota-land-cruiser-300,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 300 ZX,1,toyota,toyota-land-cruiser-300,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 70 AX,6,toyota,toyota-land-cruiser-70,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 70 AX 2.8L 4WD,2,toyota,toyota-land-cruiser-70,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER 70 LX 4WD,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LAND CRUISER FJ,287,toyota,toyota-land-cruiser-fj,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,LANDCRUISER PRADO TXL PACKAGE,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,PRIUS HYBRID X 2WD,1,toyota,toyota-prius,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,PRIUS HYBRID Z 2WD,1,toyota,toyota-prius,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELLFIRE,5,toyota,toyota-vellfire,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELLFIRE 2.5 HYBRID Z PREMIER,5,toyota,toyota-vellfire,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELLFIRE HYBRID Z 2.5L,1,toyota,toyota-vellfire,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELLFIRE HYBRID Z PREMIER,107,toyota,toyota-vellfire,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELLFIRE Z PREMIER,1,toyota,toyota-vellfire,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELLFIRE Z PREMIER 2WD,1,toyota,toyota-vellfire,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELLFIRE Z PREMIER E-FOUR,2,toyota,toyota-vellfire,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELLFIRE Z PREMIER HYBRID 2.5L,11,toyota,toyota-vellfire,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VELOZ,286,toyota,toyota-veloz,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,VOXY HYBRID S-Z,4,toyota,toyota-voxy,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,YARIS,236,toyota,toyota-yaris,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,YARIS ATIV,4384,toyota,toyota-yaris-ativ,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,YARIS CROSS,2479,toyota,toyota-yaris-cross,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,YARIS GRMN CIRCUIT PACKAGE,1,toyota,toyota-gr-yaris,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ไม่ระบุ,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,VOLVO,EC40,8,volvo,volvo-ec40,dlt-web-5fb201db
+2026-11,RY1,VOLVO,ES90,8,volvo,volvo-es90,dlt-web-5fb201db
+2026-11,RY1,VOLVO,EX30,5,volvo,volvo-ex30,dlt-web-5fb201db
+2026-11,RY1,VOLVO,EX40,9,volvo,volvo-ex40,dlt-web-5fb201db
+2026-11,RY1,VOLVO,EX90,4,volvo,volvo-ex90,dlt-web-5fb201db
+2026-11,RY1,VOLVO,V60,1,volvo,volvo-v60,dlt-web-5fb201db
+2026-11,RY1,VOLVO,XC40,1,volvo,volvo-xc40,dlt-web-5fb201db
+2026-11,RY1,VOLVO,XC60,10,volvo,volvo-xc60,dlt-web-5fb201db
+2026-11,RY1,VOLVO,XC90,4,volvo,volvo-xc90,dlt-web-5fb201db
+2026-11,RY1,WULING,Air EV LR,6,wuling,wuling-air-ev,dlt-web-5fb201db
+2026-11,RY1,WULING,Bingou SRDTH CCS2,1,wuling,wuling-binguo,dlt-web-5fb201db
+2026-11,RY1,WULING,DARION EV,152,wuling,wuling-darion,dlt-web-5fb201db
+2026-11,RY1,XIAOMI,SU7,1,xiaomi,,dlt-web-5fb201db
+2026-11,RY1,XIAOMI,SU7 MAX,1,xiaomi,xiaomi-su7,dlt-web-5fb201db
+2026-11,RY1,XIAOMI,SU7 PRO,1,xiaomi,,dlt-web-5fb201db
+2026-11,RY1,XIAOMI,SU7 ULTRA,1,xiaomi,,dlt-web-5fb201db
+2026-11,RY1,XPENG,G6 AWD Performance,12,xpeng,xpeng-g6,dlt-web-5fb201db
+2026-11,RY1,XPENG,G6 RWD Long Range,129,xpeng,xpeng-g6,dlt-web-5fb201db
+2026-11,RY1,XPENG,G6 RWD Standard Range,54,xpeng,xpeng-g6,dlt-web-5fb201db
+2026-11,RY1,XPENG,G6 STANDARD RANGE,1,xpeng,xpeng-g6,dlt-web-5fb201db
+2026-11,RY1,XPENG,L03 LONG RANGE PLUS,147,xpeng,xpeng-l03,dlt-web-5fb201db
+2026-11,RY1,XPENG,L03 LONG RANGE ULTRA,22,xpeng,xpeng-l03,dlt-web-5fb201db
+2026-11,RY1,XPENG,L03 STANDARD RANGE PLUS,122,xpeng,xpeng-l03,dlt-web-5fb201db
+2026-11,RY1,XPENG,X9 AWD LONG RANGE,33,xpeng,xpeng-x9,dlt-web-5fb201db
+2026-11,RY1,XPENG,X9 FWD LONG RANGE,63,xpeng,xpeng-x9,dlt-web-5fb201db
+2026-11,RY1,XPENG,X9 FWD STANDARD RANGE,43,xpeng,xpeng-x9,dlt-web-5fb201db
+2026-11,RY1,XPENG,X9 LONG RANGE,3,xpeng,xpeng-x9,dlt-web-5fb201db
+2026-11,RY1,XPENG,X9 LONG RANGE(EXECUTIVE),5,xpeng,xpeng-x9,dlt-web-5fb201db
+2026-11,RY1,XPENG,X9 LONG RANGE(LUXURY),2,xpeng,xpeng-x9,dlt-web-5fb201db
+2026-11,RY1,ZEEKR,ZEEKR 009,134,zeekr,zeekr-009,dlt-web-5fb201db
+2026-11,RY1,ZEEKR,ZEEKR 7X,173,zeekr,zeekr-7x,dlt-web-5fb201db
+2026-11,RY1,ZEEKR,ZEEKR X,109,zeekr,zeekr-x,dlt-web-5fb201db
+2026-11,RY1,iCAUR,V27 2WD PRIDE,4,icaur,icaur-v27,dlt-web-5fb201db
+2026-11,RY1,iCAUR,V27 2WD PRIME,53,icaur,icaur-v27,dlt-web-5fb201db
+2026-11,RY1,iCAUR,V27 4WD PRESTIGE,276,icaur,icaur-v27,dlt-web-5fb201db
+2026-11,RY2,FARIZON,SV9,1,farizon,,dlt-web-5fb201db
+2026-11,RY2,FORD,RANGER,5,ford,ford-ranger,dlt-web-5fb201db
+2026-11,RY2,FORD,RANGER RAPTOR,24,ford,ford-ranger-raptor,dlt-web-5fb201db
+2026-11,RY2,FOTON,eTUNLAND,1,foton,foton-etunland,dlt-web-5fb201db
+2026-11,RY2,HYUNDAI,H-1,2,hyundai,hyundai-h-1,dlt-web-5fb201db
+2026-11,RY2,HYUNDAI,STARIA,24,hyundai,hyundai-staria,dlt-web-5fb201db
+2026-11,RY2,HYUNDAI,STARIA HEV,9,hyundai,hyundai-staria,dlt-web-5fb201db
+2026-11,RY2,ISUZU,D-MAX,9,isuzu,isuzu-d-max,dlt-web-5fb201db
+2026-11,RY2,KIA,CARNIVAL,30,kia,kia-carnival,dlt-web-5fb201db
+2026-11,RY2,KINGLONG,XMQ6552EV,2,kinglong,,dlt-web-5fb201db
+2026-11,RY2,MERCEDES BENZ,SPRINTER 419 CDI VAN,3,mercedes-benz,mercedes-benz-sprinter,dlt-web-5fb201db
+2026-11,RY2,MERCEDES BENZ,VITO 119 CDI,1,mercedes-benz,mercedes-benz-vito,dlt-web-5fb201db
+2026-11,RY2,MERCEDES BENZ,VITO 119 CDI TOURER,9,mercedes-benz,mercedes-benz-vito,dlt-web-5fb201db
+2026-11,RY2,MITSUBISHI,TRITON,1,mitsubishi,mitsubishi-triton,dlt-web-5fb201db
+2026-11,RY2,NISSAN,UVL4RDRE26KWDDER-C,1,nissan,,dlt-web-5fb201db
+2026-11,RY2,NISSAN,UVL4RDRE26KWDMERCE,1,nissan,,dlt-web-5fb201db
+2026-11,RY2,SUZUKI,CARRY 1.5L MT,8,suzuki,suzuki-carry,dlt-web-5fb201db
+2026-11,RY2,TATA,SUPER ACE MINT,1,tata,,dlt-web-5fb201db
+2026-11,RY2,TOYOTA,COMMUTER,468,toyota,toyota-commuter,dlt-web-5fb201db
+2026-11,RY2,TOYOTA,HIACE,32,toyota,toyota-hiace,dlt-web-5fb201db
+2026-11,RY2,TOYOTA,HIACE MAJESTY,49,toyota,toyota-hiace-majesty,dlt-web-5fb201db
+2026-11,RY2,TOYOTA,HILUX CHAMP,7,toyota,toyota-hilux-champ,dlt-web-5fb201db
+2026-11,RY2,TOYOTA,HILUX REVO,21,toyota,toyota-hilux-revo,dlt-web-5fb201db
+2026-11,RY2,TOYOTA,HILUX TRAVO,191,toyota,toyota-hilux-travo,dlt-web-5fb201db
+2026-11,RY2,VOLKSWAGEN,CARAVELLE COMFORTLINE2.0L,1,volkswagen,,dlt-web-5fb201db
+2026-11,RY3,BYD,T3,1,byd,byd-t3,dlt-web-5fb201db
+2026-11,RY3,CAVAN,VANTASTIC,1,cavan,,dlt-web-5fb201db
+2026-11,RY3,DAIHATSU,HIJET CARGO,1,daihatsu,,dlt-web-5fb201db
+2026-11,RY3,DAIHATSU,HIJET CARGO CRUISE 2WD,2,daihatsu,,dlt-web-5fb201db
+2026-11,RY3,DAIHATSU,HIJET CARGO CRUISE TURBO,3,daihatsu,,dlt-web-5fb201db
+2026-11,RY3,DAIHATSU,HIJET CARGO DELUXE,2,daihatsu,,dlt-web-5fb201db
+2026-11,RY3,DAIHATSU,HIJET TRUCK JUMBO EXTRA,1,daihatsu,,dlt-web-5fb201db
+2026-11,RY3,FARIZON,SUPERVAN SV,2,farizon,,dlt-web-5fb201db
+2026-11,RY3,FARIZON,V7E,1,farizon,,dlt-web-5fb201db
+2026-11,RY3,FORD,FORD RANGER iJCT9AH,1,ford,,dlt-web-5fb201db
+2026-11,RY3,FORD,RANGER,22,ford,ford-ranger,dlt-web-5fb201db
+2026-11,RY3,FORD,RANGER SWB,2,ford,ford-ranger,dlt-web-5fb201db
+2026-11,RY3,FOTON,BJ1031EVJA3,1,foton,,dlt-web-5fb201db
+2026-11,RY3,FOTON,BJ1031EVJA4,3,foton,,dlt-web-5fb201db
+2026-11,RY3,FOTON,BJ1044EVJAR,4,foton,,dlt-web-5fb201db
+2026-11,RY3,FOTON,BJ1045V9JD4-R1,6,foton,,dlt-web-5fb201db
+2026-11,RY3,FOTON,eTUNLAND,5,foton,foton-etunland,dlt-web-5fb201db
+2026-11,RY3,FOTON,eVIEWCONNECT,204,foton,foton-eview-connect,dlt-web-5fb201db
+2026-11,RY3,HINO,XZU600R-WKMLST3,31,hino,,dlt-web-5fb201db
+2026-11,RY3,HINO,XZU600R-WKTLST3,2,hino,,dlt-web-5fb201db
+2026-11,RY3,ISUZU,D-MAX,1792,isuzu,isuzu-d-max,dlt-web-5fb201db
+2026-11,RY3,ISUZU,D-MAX New Style,1,isuzu,isuzu-d-max,dlt-web-5fb201db
+2026-11,RY3,ISUZU,ไม่ระบุ,118,isuzu,,dlt-web-5fb201db
+2026-11,RY3,KING LONG,DRACON,20,king-long,,dlt-web-5fb201db
+2026-11,RY3,KING LONG,VENUS 3,1,king-long,,dlt-web-5fb201db
+2026-11,RY3,MAXUS,eDELIVER 5,117,maxus,maxus-edeliver-5,dlt-web-5fb201db
+2026-11,RY3,MAZDA,ไม่ระบุ,1,mazda,,dlt-web-5fb201db
+2026-11,RY3,MG,MG EXTENDER,4,mg,mg-extender,dlt-web-5fb201db
+2026-11,RY3,MITSUBISHI,TRITON,154,mitsubishi,mitsubishi-triton,dlt-web-5fb201db
+2026-11,RY3,NISSAN,NAVARA,17,nissan,nissan-navara,dlt-web-5fb201db
+2026-11,RY3,SUZUKI,CARRY 1.5L MT,39,suzuki,suzuki-carry,dlt-web-5fb201db
+2026-11,RY3,TATA,SUPER ACE MINT,2,tata,,dlt-web-5fb201db
+2026-11,RY3,TOYOTA,COMMUTER,6,toyota,toyota-commuter,dlt-web-5fb201db
+2026-11,RY3,TOYOTA,HIACE,9,toyota,toyota-hiace,dlt-web-5fb201db
+2026-11,RY3,TOYOTA,HILUX CHAMP,437,toyota,toyota-hilux-champ,dlt-web-5fb201db
+2026-11,RY3,TOYOTA,HILUX REVO,1566,toyota,toyota-hilux-revo,dlt-web-5fb201db
+2026-11,RY3,TOYOTA,HILUX TRAVO,929,toyota,toyota-hilux-travo,dlt-web-5fb201db
+2026-11,RY3,TOYOTA,ไม่ระบุ,1,toyota,,dlt-web-5fb201db
+2026-11,RY3,UD TRUCKS,CWE08N43R280CSS9,1,ud-trucks,,dlt-web-5fb201db
+2026-11,RY3,UD TRUCKS,PKE250CELRM,3,ud-trucks,,dlt-web-5fb201db
+2026-11,RY3,UD TRUCKS,PKE250CHLRM,3,ud-trucks,,dlt-web-5fb201db
+2026-11,RY3,WULING,PORTA EV,178,wuling,wuling-porta-ev,dlt-web-5fb201db
