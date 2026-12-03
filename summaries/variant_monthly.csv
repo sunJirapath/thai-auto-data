@@ -127,8 +127,7 @@ period,model_id,category,variant,units
 2021-01,honda-civic,RY1,CIVIC,2113
 2021-01,honda-cr-v,RY1,CR-V,721
 2021-01,honda-e,RY1,E AS,1
-2021-01,honda-hr-v,RY1,HR-V,805
-2021-01,honda-hr-v,RY1,HR-V'15,1
+2021-01,honda-hr-v,RY1,HR-V,806
 2021-01,honda-jazz,RY1,JAZZ,1771
 2021-01,honda-mobilio,RY1,MOBILIO,69
 2021-01,honda-step-wgn,RY1,STEP WGN SPADA,1
@@ -570,8 +569,7 @@ period,model_id,category,variant,units
 2021-02,foton-tunland,RY1,TUNLAND DC 4X2 S PREMIUM,2
 2021-02,honda-accord,RY1,ACCORD,240
 2021-02,honda-accord,RY1,ACCORD HYBRID,244
-2021-02,honda-amaze,RY1,BRIO AMAZE,3
-2021-02,honda-amaze,RY1,BRIO AMAZE'14,1
+2021-02,honda-amaze,RY1,BRIO AMAZE,4
 2021-02,honda-br-v,RY1,BR-V,194
 2021-02,honda-brio,RY1,BRIO,1
 2021-02,honda-city,RY1,CITY,2971
@@ -1034,20 +1032,17 @@ period,model_id,category,variant,units
 2021-03,ford-ranger-raptor,RY2,RANGER RAPTOR,1
 2021-03,foton-tunland,RY1,TUNLAND DC 4X2 S,3
 2021-03,foton-tunland,RY1,TUNLAND DC 4X2 S PREMIUM,5
-2021-03,honda-accord,RY1,ACCORD,188
+2021-03,honda-accord,RY1,ACCORD,189
 2021-03,honda-accord,RY1,ACCORD HYBRID,291
-2021-03,honda-accord,RY1,ACCORD'14,1
 2021-03,honda-amaze,RY1,BRIO AMAZE,1
 2021-03,honda-br-v,RY1,BR-V,212
 2021-03,honda-city,RY1,CITY,3298
 2021-03,honda-city-hatchback,RY1,CITY HATCHBACK,1181
 2021-03,honda-civic,RY1,CIVIC,1701
-2021-03,honda-cr-v,RY1,CR-V,687
-2021-03,honda-cr-v,RY1,CR-V'10,1
+2021-03,honda-cr-v,RY1,CR-V,688
 2021-03,honda-e,RY1,E ADVANCE,3
 2021-03,honda-hr-v,RY1,HR-V,701
-2021-03,honda-jazz,RY1,JAZZ,1242
-2021-03,honda-jazz,RY1,JAZZ'15,2
+2021-03,honda-jazz,RY1,JAZZ,1244
 2021-03,honda-mobilio,RY1,MOBILIO,28
 2021-03,honda-n-box,RY1,N-BOX CUSTOM G-L TURBO,1
 2021-03,honda-s660,RY1,S660 CVT TURBO,1
@@ -1523,10 +1518,8 @@ period,model_id,category,variant,units
 2021-04,honda-civic-type-r,RY1,CIVIC TYPE R,1
 2021-04,honda-cr-v,RY1,CR-V,440
 2021-04,honda-e,RY1,E ADVANCE,1
-2021-04,honda-hr-v,RY1,HR-V,484
-2021-04,honda-hr-v,RY1,HR-V'15,1
-2021-04,honda-jazz,RY1,JAZZ,888
-2021-04,honda-jazz,RY1,JAZZ'16,2
+2021-04,honda-hr-v,RY1,HR-V,485
+2021-04,honda-jazz,RY1,JAZZ,890
 2021-04,honda-mobilio,RY1,MOBILIO,14
 2021-04,honda-n-box,RY1,N BOX G EX TURBO,1
 2021-04,honda-n-box,RY1,N-BOX CUSTOM G-L TURBO,1
@@ -2378,9 +2371,8 @@ period,model_id,category,variant,units
 2021-06,foton-tunland,RY1,TUNLAND DC 4X2 S,2
 2021-06,foton-tunland,RY1,TUNLAND DC 4X2 S PREMIUM,6
 2021-06,foton-tunland,RY1,TUNLAND DC 4X4,1
-2021-06,honda-accord,RY1,ACCORD,183
+2021-06,honda-accord,RY1,ACCORD,184
 2021-06,honda-accord,RY1,ACCORD HYBRID,160
-2021-06,honda-accord,RY1,ACCORD'13,1
 2021-06,honda-amaze,RY1,BRIO AMAZE,1
 2021-06,honda-br-v,RY1,BR-V,142
 2021-06,honda-city,RY1,CITY,1998
@@ -2389,8 +2381,7 @@ period,model_id,category,variant,units
 2021-06,honda-cr-v,RY1,CR-V,425
 2021-06,honda-hr-v,RY1,HR-V,489
 2021-06,honda-jazz,RY1,JAZZ,910
-2021-06,honda-mobilio,RY1,MOBILIO,15
-2021-06,honda-mobilio,RY1,MOBILIO'15,1
+2021-06,honda-mobilio,RY1,MOBILIO,16
 2021-06,honda-n-box,RY1,N BOX CUSTOM G EX TURBO,1
 2021-06,honda-n-box,RY1,N-BOX CUSTOM G-L TURBO,1
 2021-06,honda-odyssey,RY1,ODYSSEY ABSOLUTE EX,1
@@ -3578,8 +3569,7 @@ period,model_id,category,variant,units
 2021-09,honda-accord,RY1,ACCORD,188
 2021-09,honda-accord,RY1,ACCORD HYBRID,71
 2021-09,honda-br-v,RY1,BR-V,101
-2021-09,honda-city,RY1,CITY,1881
-2021-09,honda-city,RY1,CITY'14,1
+2021-09,honda-city,RY1,CITY,1882
 2021-09,honda-city-hatchback,RY1,CITY HATCHBACK,2028
 2021-09,honda-civic,RY1,CIVIC,1093
 2021-09,honda-civic-type-r,RY1,CIVIC TYPE R,1
@@ -4028,8 +4018,7 @@ period,model_id,category,variant,units
 2021-10,honda-accord,RY1,ACCORD,276
 2021-10,honda-accord,RY1,ACCORD HYBRID,28
 2021-10,honda-br-v,RY1,BR-V,72
-2021-10,honda-city,RY1,CITY,1329
-2021-10,honda-city,RY1,CITY'14,1
+2021-10,honda-city,RY1,CITY,1330
 2021-10,honda-city-hatchback,RY1,CITY HATCHBACK,1509
 2021-10,honda-civic,RY1,CIVIC,950
 2021-10,honda-cr-v,RY1,CR-V,271
@@ -5316,8 +5305,7 @@ period,model_id,category,variant,units
 2022-01,honda-civic-type-r,RY1,CIVIC TYPE R,1
 2022-01,honda-civic-type-r,RY1,CIVIC TYPE R GT,1
 2022-01,honda-cr-v,RY1,CR-V,437
-2022-01,honda-hr-v,RY1,HR-V,637
-2022-01,honda-hr-v,RY1,HR-V'15,1
+2022-01,honda-hr-v,RY1,HR-V,638
 2022-01,honda-jazz,RY1,JAZZ,781
 2022-01,honda-mobilio,RY1,MOBILIO,12
 2022-01,honda-n-box,RY1,N BOX CUSTOM L TURBO,1
@@ -5743,13 +5731,11 @@ period,model_id,category,variant,units
 2022-02,honda-accord,RY1,ACCORD,439
 2022-02,honda-accord,RY1,ACCORD HYBRID,30
 2022-02,honda-br-v,RY1,BR-V,122
-2022-02,honda-city,RY1,CITY,2609
-2022-02,honda-city,RY1,CITY'10,1
+2022-02,honda-city,RY1,CITY,2610
 2022-02,honda-city-hatchback,RY1,CITY HATCHBACK,2287
 2022-02,honda-civic,RY1,CIVIC,1771
 2022-02,honda-cr-v,RY1,CR-V,451
-2022-02,honda-hr-v,RY1,HR-V,1159
-2022-02,honda-hr-v,RY1,HR-V'15,1
+2022-02,honda-hr-v,RY1,HR-V,1160
 2022-02,honda-jazz,RY1,JAZZ,743
 2022-02,honda-mobilio,RY1,MOBILIO,8
 2022-02,honda-n-box,RY1,N-BOX CUSTOM L TURBO,1
@@ -6202,10 +6188,8 @@ period,model_id,category,variant,units
 2022-03,honda-civic,RY1,CIVIC,2269
 2022-03,honda-civic-type-r,RY1,CIVIC TYPE R,2
 2022-03,honda-cr-v,RY1,CR-V,478
-2022-03,honda-hr-v,RY1,HR-V,1946
-2022-03,honda-hr-v,RY1,HR-V'15,1
-2022-03,honda-jazz,RY1,JAZZ,757
-2022-03,honda-jazz,RY1,JAZZ'15,1
+2022-03,honda-hr-v,RY1,HR-V,1947
+2022-03,honda-jazz,RY1,JAZZ,758
 2022-03,honda-mobilio,RY1,MOBILIO,16
 2022-03,honda-n-box,RY1,N BOX CUSTOM L TURBO,2
 2022-03,honda-n-box,RY1,N BOX L TURBO,1
@@ -6689,8 +6673,7 @@ period,model_id,category,variant,units
 2022-04,honda-cr-v,RY1,CR-V,228
 2022-04,honda-e,RY1,E ADVANCE,1
 2022-04,honda-hr-v,RY1,HR-V,1267
-2022-04,honda-jazz,RY1,JAZZ,372
-2022-04,honda-jazz,RY1,JAZZ'15,1
+2022-04,honda-jazz,RY1,JAZZ,373
 2022-04,honda-mobilio,RY1,MOBILIO,9
 2022-04,honda-n-box,RY1,N BOX CUSTOM L TURBO,2
 2022-04,honda-n-box,RY1,N BOX L TURBO,1
@@ -7141,14 +7124,12 @@ period,model_id,category,variant,units
 2022-05,haval-h6,RY1,H6 HEV PRO,85
 2022-05,haval-h6,RY1,H6 HEV ULTRA,335
 2022-05,haval-jolion,RY1,JOLION HYBRID,217
-2022-05,honda-accord,RY1,ACCORD,476
+2022-05,honda-accord,RY1,ACCORD,477
 2022-05,honda-accord,RY1,ACCORD HYBRID,17
-2022-05,honda-accord,RY1,ACCORD'13,1
 2022-05,honda-br-v,RY1,BR-V,73
 2022-05,honda-city,RY1,CITY,2427
 2022-05,honda-city-hatchback,RY1,CITY HATCHBACK,2081
-2022-05,honda-civic,RY1,CIVIC,1583
-2022-05,honda-civic,RY1,CIVIC'12,1
+2022-05,honda-civic,RY1,CIVIC,1584
 2022-05,honda-cr-v,RY1,CR-V,296
 2022-05,honda-e,RY1,E ADVANCE,1
 2022-05,honda-hr-v,RY1,HR-V,1370
@@ -7603,13 +7584,10 @@ period,model_id,category,variant,units
 2022-06,honda-city,RY1,CITY,1872
 2022-06,honda-city-hatchback,RY1,CITY HATCHBACK,1825
 2022-06,honda-civic,RY1,CIVIC,1211
-2022-06,honda-cr-v,RY1,CR-V,258
-2022-06,honda-cr-v,RY1,CR-V'07,1
-2022-06,honda-hr-v,RY1,HR-V,1398
-2022-06,honda-hr-v,RY1,HR-V'15,1
+2022-06,honda-cr-v,RY1,CR-V,259
+2022-06,honda-hr-v,RY1,HR-V,1399
 2022-06,honda-jazz,RY1,JAZZ,182
-2022-06,honda-mobilio,RY1,MOBILIO,6
-2022-06,honda-mobilio,RY1,MOBILIO'15,1
+2022-06,honda-mobilio,RY1,MOBILIO,7
 2022-06,honda-n-box,RY1,N BOX CUSTOM L TURBO,1
 2022-06,honda-n-box,RY1,N-BOX L,1
 2022-06,honda-odyssey,RY1,ODYSSEY ABSOLUTE EX,4
@@ -8084,8 +8062,7 @@ period,model_id,category,variant,units
 2022-07,honda-cr-v,RY1,CR-V,156
 2022-07,honda-e,RY1,E ADVANCE,1
 2022-07,honda-hr-v,RY1,HR-V,1092
-2022-07,honda-jazz,RY1,JAZZ,99
-2022-07,honda-jazz,RY1,JAZZ'15,2
+2022-07,honda-jazz,RY1,JAZZ,101
 2022-07,honda-mobilio,RY1,MOBILIO,10
 2022-07,honda-n-box,RY1,N BOX CUSTOM L TURBO,1
 2022-07,honda-n-box,RY1,N-BOX CUSTOM L TURBO,1
@@ -9013,8 +8990,7 @@ period,model_id,category,variant,units
 2022-09,haval-h6,RY1,H6 HEV ULTRA,333
 2022-09,haval-jolion,RY1,JOLION HYBRID,207
 2022-09,honda-accord,RY1,ACCORD,281
-2022-09,honda-accord,RY1,ACCORD HYBRID,7
-2022-09,honda-accord,RY1,ACCORD HYBRID'15,1
+2022-09,honda-accord,RY1,ACCORD HYBRID,8
 2022-09,honda-br-v,RY1,BR-V,69
 2022-09,honda-city,RY1,CITY,1882
 2022-09,honda-city-hatchback,RY1,CITY HATCHBACK,1885
@@ -9022,8 +8998,7 @@ period,model_id,category,variant,units
 2022-09,honda-civic-type-r,RY1,CIVIC TYPE R LIMITED EDITION,1
 2022-09,honda-cr-v,RY1,CR-V,220
 2022-09,honda-hr-v,RY1,HR-V,1784
-2022-09,honda-jazz,RY1,JAZZ,51
-2022-09,honda-jazz,RY1,JAZZ'16,1
+2022-09,honda-jazz,RY1,JAZZ,52
 2022-09,honda-mobilio,RY1,MOBILIO,4
 2022-09,honda-odyssey,RY1,ODYSSEY ABSOLUTE EX HYBRID,1
 2022-09,honda-odyssey,RY1,ODYSSEY E-HEV ABSOLUTE EX,3
@@ -9480,18 +9455,15 @@ period,model_id,category,variant,units
 2022-10,haval-jolion,RY1,JOLION HYBRID,201
 2022-10,honda-accord,RY1,ACCORD,241
 2022-10,honda-accord,RY1,ACCORD HYBRID,5
-2022-10,honda-accord,RY1,ACCORDHYBRID'14,1
 2022-10,honda-amaze,RY1,BRIO AMAZE,2
 2022-10,honda-br-v,RY1,BR-V,85
 2022-10,honda-city,RY1,CITY,1811
 2022-10,honda-city-hatchback,RY1,CITY HATCHBACK,1715
 2022-10,honda-civic,RY1,CIVIC,860
 2022-10,honda-cr-v,RY1,CR-V,149
-2022-10,honda-hr-v,RY1,HR-V,1091
-2022-10,honda-hr-v,RY1,HR-V'15,1
+2022-10,honda-hr-v,RY1,HR-V,1092
 2022-10,honda-jazz,RY1,JAZZ,29
-2022-10,honda-mobilio,RY1,MOBILIO,6
-2022-10,honda-mobilio,RY1,MOBILIO'15,1
+2022-10,honda-mobilio,RY1,MOBILIO,7
 2022-10,honda-n-box,RY1,N BOX CUSTOM L TURBO,2
 2022-10,honda-n-box,RY1,N BOX L TURBO,2
 2022-10,honda-n-box,RY1,N-BOX CUSTOM L TURBO,1
@@ -9949,8 +9921,7 @@ period,model_id,category,variant,units
 2022-11,honda-city-hatchback,RY1,CITY HATCHBACK,1683
 2022-11,honda-civic,RY1,CIVIC,869
 2022-11,honda-civic-type-r,RY1,CIVIC TYPE R,1
-2022-11,honda-cr-v,RY1,CR-V,168
-2022-11,honda-cr-v,RY1,CR-V'13,1
+2022-11,honda-cr-v,RY1,CR-V,169
 2022-11,honda-hr-v,RY1,HR-V,740
 2022-11,honda-jazz,RY1,JAZZ,27
 2022-11,honda-mobilio,RY1,MOBILIO,5
@@ -10819,8 +10790,7 @@ period,model_id,category,variant,units
 2023-01,honda-city-hatchback,RY1,CITY HATCHBACK,2308
 2023-01,honda-civic,RY1,CIVIC,968
 2023-01,honda-civic-type-r,RY1,CIVIC TYPE R,1
-2023-01,honda-cr-v,RY1,CR-V,209
-2023-01,honda-cr-v,RY1,CR-V'07,1
+2023-01,honda-cr-v,RY1,CR-V,210
 2023-01,honda-hr-v,RY1,HR-V,1967
 2023-01,honda-jazz,RY1,JAZZ,15
 2023-01,honda-mobilio,RY1,MOBILIO,3
@@ -11269,8 +11239,7 @@ period,model_id,category,variant,units
 2023-02,honda-civic,RY1,CIVIC,889
 2023-02,honda-civic-type-r,RY1,CIVIC TYPE R,2
 2023-02,honda-cr-v,RY1,CR-V,188
-2023-02,honda-hr-v,RY1,HR-V,2007
-2023-02,honda-hr-v,RY1,HR-V'15,1
+2023-02,honda-hr-v,RY1,HR-V,2008
 2023-02,honda-jazz,RY1,JAZZ,14
 2023-02,honda-mobilio,RY1,MOBILIO,1
 2023-02,honda-odyssey,RY1,ODYSSEY ABSOLUTE EX,1
@@ -11737,14 +11706,12 @@ period,model_id,category,variant,units
 2023-03,haval-h6,RY1,H6 HEV ULTRA,302
 2023-03,haval-h6,RY1,H6 PLUG-IN HYBRID,201
 2023-03,haval-jolion,RY1,JOLION HYBRID,291
-2023-03,honda-accord,RY1,ACCORD,330
+2023-03,honda-accord,RY1,ACCORD,331
 2023-03,honda-accord,RY1,ACCORD HYBRID,4
-2023-03,honda-accord,RY1,ACCORD'15,1
 2023-03,honda-br-v,RY1,BR-V,134
 2023-03,honda-city,RY1,CITY,2344
 2023-03,honda-city-hatchback,RY1,CITY HATCHBACK,2586
-2023-03,honda-civic,RY1,CIVIC,1347
-2023-03,honda-civic,RY1,CIVIC'12,1
+2023-03,honda-civic,RY1,CIVIC,1348
 2023-03,honda-civic-type-r,RY1,CIVIC TYPE R,8
 2023-03,honda-cr-v,RY1,CR-V,156
 2023-03,honda-hr-v,RY1,HR-V,2663
@@ -12648,8 +12615,7 @@ period,model_id,category,variant,units
 2023-05,honda-accord,RY1,ACCORD,307
 2023-05,honda-accord,RY1,ACCORD HYBRID,4
 2023-05,honda-br-v,RY1,BR-V,85
-2023-05,honda-city,RY1,CITY,2036
-2023-05,honda-city,RY1,CITY'11,1
+2023-05,honda-city,RY1,CITY,2037
 2023-05,honda-city-hatchback,RY1,CITY HATCHBACK,2342
 2023-05,honda-civic,RY1,CIVIC,1536
 2023-05,honda-civic-type-r,RY1,CIVIC TYPE R,7
@@ -13106,8 +13072,7 @@ period,model_id,category,variant,units
 2023-06,honda-civic-type-r,RY1,CIVIC TYPE R,11
 2023-06,honda-cr-v,RY1,CR-V,435
 2023-06,honda-hr-v,RY1,HR-V,2271
-2023-06,honda-jazz,RY1,JAZZ,7
-2023-06,honda-jazz,RY1,JAZZ'09,1
+2023-06,honda-jazz,RY1,JAZZ,8
 2023-06,honda-mobilio,RY1,MOBILIO,1
 2023-06,honda-n-box,RY1,N-BOX CUSTOM G-L TURBO,1
 2023-06,honda-n-one,RY1,N-ONE RS SPOON,1
@@ -14027,8 +13992,7 @@ period,model_id,category,variant,units
 2023-08,honda-accord,RY1,ACCORD HYBRID,5
 2023-08,honda-amaze,RY1,BRIO AMAZE,1
 2023-08,honda-br-v,RY1,BR-V,56
-2023-08,honda-city,RY1,CITY,1669
-2023-08,honda-city,RY1,CITY'14,1
+2023-08,honda-city,RY1,CITY,1670
 2023-08,honda-city-hatchback,RY1,CITY HATCHBACK,2154
 2023-08,honda-civic,RY1,CIVIC,1307
 2023-08,honda-civic-type-r,RY1,CIVIC TYPE R,9
@@ -14037,8 +14001,7 @@ period,model_id,category,variant,units
 2023-08,honda-e,RY1,E ADVANCE,1
 2023-08,honda-freed,RY1,FREED,1
 2023-08,honda-hr-v,RY1,HR-V,1894
-2023-08,honda-jazz,RY1,JAZZ,2
-2023-08,honda-jazz,RY1,JAZZ'15,1
+2023-08,honda-jazz,RY1,JAZZ,3
 2023-08,honda-mobilio,RY1,MOBILIO,2
 2023-08,honda-n-box,RY1,N BOX G,1
 2023-08,honda-n-box,RY1,N-BOX CUSTOM L TURBO,1
@@ -16803,16 +16766,13 @@ period,model_id,category,variant,units
 2024-02,honda-br-v,RY1,BR-V,135
 2024-02,honda-city,RY1,CITY,2403
 2024-02,honda-city-hatchback,RY1,CITY HATCHBACK,1188
-2024-02,honda-civic,RY1,CIVIC,1286
-2024-02,honda-civic,RY1,CIVIC'12,1
+2024-02,honda-civic,RY1,CIVIC,1287
 2024-02,honda-civic-type-r,RY1,CIVIC TYPE R,12
 2024-02,honda-cr-v,RY1,CR-V,1438
 2024-02,honda-e,RY1,E ADVANCE,1
 2024-02,honda-hr-v,RY1,HR-V,2574
-2024-02,honda-jazz,RY1,JAZZ,2
-2024-02,honda-jazz,RY1,JAZZ'09,1
-2024-02,honda-jazz,RY1,JAZZ'15,1
-2024-02,honda-mobilio,RY1,MOBILIO'15,1
+2024-02,honda-jazz,RY1,JAZZ,4
+2024-02,honda-mobilio,RY1,MOBILIO,1
 2024-02,honda-n-box,RY1,N-BOX CUSTOM G-EX TURBO,1
 2024-02,honda-odyssey,RY1,ODYSSEY ABSOLUTE EX,1
 2024-02,honda-step-wgn,RY1,STEP WGN E-HEV AIR,1
@@ -18738,8 +18698,7 @@ period,model_id,category,variant,units
 2024-06,honda-e-n1,RY1,E:N1,2
 2024-06,honda-elevate,RY1,ELEVATE,1
 2024-06,honda-hr-v,RY1,HR-V,2388
-2024-06,honda-jazz,RY1,JAZZ,1
-2024-06,honda-jazz,RY1,JAZZ'15,1
+2024-06,honda-jazz,RY1,JAZZ,2
 2024-06,honda-odyssey,RY1,ODYSSEY E-HEV ABSOLUTE EX,3
 2024-06,honda-s660,RY1,S660 ALPHA,1
 2024-06,honda-step-wgn,RY1,STEP WGN E-HEV SPADA,1
@@ -19712,9 +19671,8 @@ period,model_id,category,variant,units
 2024-08,haval-h6,RY1,H6 HEV ULTRA,49
 2024-08,haval-h6,RY1,H6 PLUG-IN HYBRID,33
 2024-08,haval-jolion,RY1,JOLION HYBRID,181
-2024-08,honda-accord,RY1,ACCORD,194
+2024-08,honda-accord,RY1,ACCORD,195
 2024-08,honda-accord,RY1,ACCORD HYBRID,1
-2024-08,honda-accord,RY1,ACCORD'13,1
 2024-08,honda-br-v,RY1,BR-V,17
 2024-08,honda-city,RY1,CITY,1310
 2024-08,honda-city-hatchback,RY1,CITY HATCHBACK,1442
@@ -20211,9 +20169,7 @@ period,model_id,category,variant,units
 2024-09,honda-city-hatchback,RY1,CITY HATCHBACK,1319
 2024-09,honda-civic,RY1,CIVIC,482
 2024-09,honda-civic-type-r,RY1,CIVIC TYPE R,4
-2024-09,honda-cr-v,RY1,CR-V,716
-2024-09,honda-cr-v,RY1,CR-V'13,1
-2024-09,honda-cr-v,RY1,CR-V'16,1
+2024-09,honda-cr-v,RY1,CR-V,718
 2024-09,honda-e,RY1,E,1
 2024-09,honda-e-n1,RY1,E:N1,1
 2024-09,honda-hr-v,RY1,HR-V,1716
@@ -21727,9 +21683,8 @@ period,model_id,category,variant,units
 2024-12,honda-accord,RY1,ACCORD,126
 2024-12,honda-accord,RY1,ACCORD HYBRID,1
 2024-12,honda-br-v,RY1,BR-V,4
-2024-12,honda-brio,RY1,BRIO'13,1
+2024-12,honda-brio,RY1,BRIO,1
 2024-12,honda-city,RY1,CITY,705
-2024-12,honda-city,RY1,CITY CNG'14,1
 2024-12,honda-city-hatchback,RY1,CITY HATCHBACK,858
 2024-12,honda-civic,RY1,CIVIC,608
 2024-12,honda-civic-type-r,RY1,CIVIC TYPE R,2
@@ -22732,7 +22687,6 @@ period,model_id,category,variant,units
 2025-02,honda-cr-v,RY1,CR-V,658
 2025-02,honda-e-n1,RY1,E:N1,19
 2025-02,honda-hr-v,RY1,HR-V,2060
-2025-02,honda-jazz,RY1,JAZZ HYBRID'12,1
 2025-02,honda-mobilio,RY1,MOBILIO,1
 2025-02,honda-n-van,RY1,N VAN TEN STYLE FUN,1
 2025-02,honda-odyssey,RY1,ODYSSEY E-HEV ABSOLUTE EX,2
@@ -24291,8 +24245,7 @@ period,model_id,category,variant,units
 2025-05,honda-city-hatchback,RY1,CITY HATCHBACK,1513
 2025-05,honda-civic,RY1,CIVIC,1034
 2025-05,honda-civic-type-r,RY1,CIVIC TYPE R,5
-2025-05,honda-cr-v,RY1,CR-V,622
-2025-05,honda-cr-v,RY1,CR-V'14,1
+2025-05,honda-cr-v,RY1,CR-V,623
 2025-05,honda-e-n1,RY1,E:N1,1
 2025-05,honda-hr-v,RY1,HR-V,2117
 2025-05,honda-jazz,RY1,JAZZ,1
@@ -30253,7 +30206,7 @@ period,model_id,category,variant,units
 2026-04,honda-e-n1,RY1,E:N1,13
 2026-04,honda-e-n2,RY1,E:N2,1
 2026-04,honda-hr-v,RY1,HR-V,1838
-2026-04,honda-mobilio,RY1,MOBILIO'15,1
+2026-04,honda-mobilio,RY1,MOBILIO,1
 2026-04,honda-step-wgn,RY1,STEP WGN,52
 2026-04,honda-step-wgn,RY1,STEP WGN E-HEV SPADA PREMIUM,5
 2026-04,honda-step-wgn,RY1,STEPWAGON E:HEV SPADA PREMIUM,1
@@ -31369,8 +31322,7 @@ period,model_id,category,variant,units
 2026-06,honda-accord,RY1,ACCORD HYBRID,1
 2026-06,honda-city,RY1,CITY,760
 2026-06,honda-city-hatchback,RY1,CITY HATCHBACK,1160
-2026-06,honda-civic,RY1,CIVIC,1123
-2026-06,honda-civic,RY1,CIVIC'13,1
+2026-06,honda-civic,RY1,CIVIC,1124
 2026-06,honda-civic-type-r,RY1,CIVIC TYPE R,7
 2026-06,honda-cr-v,RY1,CR-V,749
 2026-06,honda-e,RY1,E ADVANCE,1
@@ -32482,9 +32434,8 @@ period,model_id,category,variant,units
 2026-08,honda-e-n1,RY1,E:N1,12
 2026-08,honda-e-n2,RY1,E:N2,8
 2026-08,honda-hr-v,RY1,HR-V,1896
-2026-08,honda-jazz,RY1,JAZZ'16,1
-2026-08,honda-mobilio,RY1,MOBILIO,1
-2026-08,honda-mobilio,RY1,MOBILIO'15,1
+2026-08,honda-jazz,RY1,JAZZ,1
+2026-08,honda-mobilio,RY1,MOBILIO,2
 2026-08,honda-n-box,RY1,N BOX JOY TURBO,1
 2026-08,honda-n-box,RY1,N-BOX JOY TURBO,1
 2026-08,honda-odyssey,RY1,ODYSSEY E-HEV ABSOLUTE EX,1
@@ -33943,3 +33894,513 @@ period,model_id,category,variant,units
 2026-10,zeekr-009,RY1,ZEEKR 009,167
 2026-10,zeekr-7x,RY1,ZEEKR 7X,201
 2026-10,zeekr-x,RY1,ZEEKR X,174
+2026-11,aion-hyptec-ht,RY1,HYPTEC HT 620 LUXURY,2
+2026-11,aion-hyptec-ht,RY1,HYPTEC HT 620 PREMIUM,114
+2026-11,aion-ut,RY1,AION UT 420 STANDARD,179
+2026-11,aion-ut,RY1,AION UT 500 PREMIUM,106
+2026-11,aion-v,RY1,AION V 500 PREMIUM,237
+2026-11,aion-v,RY1,AION V 505 PREMIUM,18
+2026-11,aion-v,RY1,AION V 602 LUXURY,304
+2026-11,aion-y-plus,RY1,AION Y PLUS 410 PREMIUM,73
+2026-11,alfa-romeo-4c,RY1,4C SPIDER,1
+2026-11,audi-a5,RY1,A5 AVANT E-HYBRID Q TECH PLUS,2
+2026-11,audi-a5,RY1,A5 AVANT E-HYBRID Q TECH PRO,1
+2026-11,audi-a5,RY1,A5 CP 40 TFSI S LINE EO,2
+2026-11,audi-a5,RY1,A5 CP 45 TFSI Q S LINE BE,1
+2026-11,audi-a5,RY1,A5 SB 40 TFSI S LINE,1
+2026-11,audi-a5,RY1,A5 SB 40 TFSI S LINE EO,1
+2026-11,audi-a5,RY1,A5 SB E-HYBRID Q TECH PLUS,2
+2026-11,audi-a5,RY1,A5 SB E-HYBRID Q TECH PRO,3
+2026-11,audi-a7,RY1,A7 SB 55 TFSIE Q SLINE,1
+2026-11,audi-q3,RY1,Q3 QUATTRO S LINE TECH PRO,2
+2026-11,audi-q3,RY1,Q3 S LINE TECH PLUS,6
+2026-11,audi-q3,RY1,Q3 SB QUATTRO S LINE TECH PRO,2
+2026-11,audi-q5,RY1,Q5 E-HYBRID Q TECH PRO,5
+2026-11,audi-q5,RY1,Q5 SB E-HYBRID Q TECH PRO,2
+2026-11,audi-q7,RY1,Q7 TFSI E Q S LINE EDITION ONE,1
+2026-11,audi-q8,RY1,Q8 60 TFSI E Q S LINE BE,1
+2026-11,audi-q8-e-tron,RY1,Q8 ETRON 55 Q BE,1
+2026-11,audi-rs5,RY1,RS 5 COUPE Q COMPETITION,1
+2026-11,audi-tt,RY1,TT COUPE 45 TFSI Q S LINE,1
+2026-11,audi-tt,RY1,TT COUPE FINAL ICON BLACK,3
+2026-11,avatr-07,RY1,AVATR 07 MAX,25
+2026-11,avatr-07,RY1,AVATR 07 ULTRA AWD,27
+2026-11,avatr-11,RY1,AVATR 11 LONG RANGE,20
+2026-11,avatr-11,RY1,AVATR 11 ROYAL EDITION,8
+2026-11,avatr-11,RY1,AVATR 11 STANDARD RANGE,1
+2026-11,avatr-11,RY1,AVATR 11 ULTRA,10
+2026-11,avatr-11,RY1,AVATR 11 ULTRA AWD,9
+2026-11,bentley-continental-gt,RY1,CONTINENTAL GT,1
+2026-11,bmw-2-series-coupe,RY1,M2 COUPE RHD,1
+2026-11,bmw-2-series-coupe,RY1,M2 COUPE RHD MX,1
+2026-11,bmw-2-series-coupe,RY1,M2 CS,2
+2026-11,bmw-2-series-gran-coupe,RY1,220 GRAN COUPE M SPORT PR,17
+2026-11,bmw-2-series-gran-coupe,RY1,220I GRAN COUPE M SPORT,3
+2026-11,bmw-3-series,RY1,320D M SPORT,42
+2026-11,bmw-3-series,RY1,320LI LIMOUSINE LWB RHD,10
+2026-11,bmw-3-series,RY1,330E M SPORT,42
+2026-11,bmw-3-series,RY1,M3 CS LIMOUSINE RHD,1
+2026-11,bmw-3-series,RY1,M340I XDRIVE,10
+2026-11,bmw-4-series,RY1,430I CONVERTIBLE RHD,4
+2026-11,bmw-4-series,RY1,430I COUPE RHD,4
+2026-11,bmw-4-series,RY1,M4 COMPETITION M XDRIVE C,1
+2026-11,bmw-5-series,RY1,520D M SPORT,29
+2026-11,bmw-5-series,RY1,520D M SPORT PRO,6
+2026-11,bmw-5-series,RY1,530E INSPIRING,2
+2026-11,bmw-5-series,RY1,530E M SPORT,22
+2026-11,bmw-5-series,RY1,530E M SPORT PRO,10
+2026-11,bmw-7-series,RY1,740D M SPORT,2
+2026-11,bmw-7-series,RY1,750E XDRIVE M SPORT,2
+2026-11,bmw-7-series,RY1,M760E XDRIVE,6
+2026-11,bmw-i4,RY1,I4 EDRIVE35 GRAN COUPE RH,1
+2026-11,bmw-i5,RY1,I5 EDRIVE40 M SPORT,14
+2026-11,bmw-i5,RY1,I5 EDRIVE40 RHD,4
+2026-11,bmw-i7,RY1,I7 XDRIVE60 LIMOUSINE RHD,3
+2026-11,bmw-ix,RY1,IX XDRIVE40 RHD,1
+2026-11,bmw-ix,RY1,IX XDRIVE50 RHD,2
+2026-11,bmw-ix1,RY1,IX1 EDRIVE20L,53
+2026-11,bmw-ix3,RY1,IX3 50 XDRIVE,4
+2026-11,bmw-ix3,RY1,IX3 M SPORT RHD,2
+2026-11,bmw-x1,RY1,X1 SDRIVE20I M SPORT,90
+2026-11,bmw-x1,RY1,X1 SDRIVE20I XLINE,3
+2026-11,bmw-x3,RY1,X3 20D XDRIVE M SPORT PRO,43
+2026-11,bmw-x3,RY1,X3 M50 XDRIVE,5
+2026-11,bmw-x3,RY1,X3 XDRIVE20D M SPORT,1
+2026-11,bmw-x3,RY1,X3 XDRIVE30E M SPORT,1
+2026-11,bmw-x4,RY1,X4 XDRIVE20D RHD,11
+2026-11,bmw-x5,RY1,X5 XDRIVE30D M SPORT,16
+2026-11,bmw-x5,RY1,X5 XDRIVE45E M SPORT,1
+2026-11,bmw-x5,RY1,X5 XDRIVE50E RHD,12
+2026-11,bmw-x6,RY1,X6 XDRIVE40I M SPORT,7
+2026-11,bmw-x7,RY1,X7 XDRIVE40D M SPORT,7
+2026-11,bmw-xm,RY1,XM 50E RHD,4
+2026-11,bmw-z4,RY1,Z4 M40I RHD,2
+2026-11,byd-atto-1,RY1,BYD ATTO 1 PREMIUM,460
+2026-11,byd-atto-2,RY1,BYD ATTO 2 PREMIUM,469
+2026-11,byd-atto-3,RY1,BYD ATTO3 (410KM-PREMIUM),725
+2026-11,byd-atto-3,RY1,BYD ATTO3 (480KM-EXT),975
+2026-11,byd-dolphin,RY1,BYD DOLPHIN (435KM-STD),543
+2026-11,byd-dolphin,RY1,BYD DOLPHIN (490KM-EXT),311
+2026-11,byd-m6,RY1,BYD M6 EXTENDED,161
+2026-11,byd-seal-5,RY1,BYD SEAL 5 DM-I DYNAMIC,4
+2026-11,byd-seal-5,RY1,BYD SEAL 5 DM-I PREMIUM,160
+2026-11,byd-seal-5,RY1,BYD SEAL 5 DM-I STANDARD,218
+2026-11,byd-seal-6,RY1,BYD SEAL 6 DYNAMIC,24
+2026-11,byd-seal-6,RY1,BYD SEAL 6 PREMIUM,8
+2026-11,byd-seal-6,RY1,BYD SEAL 6 STANDARD,6
+2026-11,byd-sealion-5,RY1,BYD SEALION5 DM-I DYNAMIC,131
+2026-11,byd-sealion-5,RY1,BYD SEALION5 DM-I PREMIUM,297
+2026-11,byd-sealion-6,RY1,BYD SEALION6 DM-I DYNAMIC,96
+2026-11,byd-sealion-6,RY1,BYD SEALION6 DM-I PREMIUM,308
+2026-11,byd-sealion-7,RY1,BYD SEALION 7 AWD,19
+2026-11,byd-sealion-7,RY1,BYD SEALION 7 PERFORMANCE,45
+2026-11,byd-sealion-7,RY1,BYD SEALION 7 RWD,113
+2026-11,byd-t3,RY3,T3,1
+2026-11,changan-lumin,RY1,LUMIN L DC,73
+2026-11,changan-nevo-q05,RY1,NEVO Q05,635
+2026-11,chery-q,RY1,Q QLICK,34
+2026-11,chery-q,RY1,Q QOOL,237
+2026-11,chery-q,RY1,Q QUINT,647
+2026-11,chery-tiggo-8,RY1,TIGGO8 PHEV 2WD ESTEEM,3
+2026-11,chery-tiggo-8,RY1,TIGGO8 PHEV 4WD ELITE,14
+2026-11,chery-v23,RY1,V23 2WD PLUS,296
+2026-11,chery-v23,RY1,V23 4WD PEAK,159
+2026-11,chevrolet-captiva,RY1,CAPTIVA,1
+2026-11,deepal-e07,RY1,E07 PERFORMANCE AWD,3
+2026-11,deepal-hunter-k50,RY1,HUNTER K50,1
+2026-11,deepal-s05,RY1,S05 MAX,401
+2026-11,deepal-s05,RY1,S05 MAX LONG RANGE,27
+2026-11,deepal-s05,RY1,S05 REEV MAX,57
+2026-11,deepal-s07,RY1,S07,37
+2026-11,deepal-s07,RY1,S07 L,40
+2026-11,denza-d9,RY1,DENZA D9 AWD,14
+2026-11,denza-d9,RY1,DENZA D9 FWD,58
+2026-11,denza-z9-gt,RY1,DENZA Z9GT PERFORMANCE,17
+2026-11,farizon-supervan-sv6,RY1,FARIZON SUPERVAN SV6,3
+2026-11,ferrari-purosangue,RY1,PUROSANGUE,1
+2026-11,ford-everest,RY1,EVEREST,437
+2026-11,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST FASTBACK,1
+2026-11,ford-ranger,RY1,RANGER,433
+2026-11,ford-ranger,RY1,RANGER SUPER DUTY,37
+2026-11,ford-ranger,RY2,RANGER,5
+2026-11,ford-ranger,RY3,RANGER,22
+2026-11,ford-ranger,RY3,RANGER SWB,2
+2026-11,ford-ranger-raptor,RY1,RANGER RAPTOR,107
+2026-11,ford-ranger-raptor,RY2,RANGER RAPTOR,24
+2026-11,foton-etunland,RY1,ETUNLAND,2
+2026-11,foton-etunland,RY2,ETUNLAND,1
+2026-11,foton-etunland,RY3,ETUNLAND,5
+2026-11,foton-eview-connect,RY3,EVIEWCONNECT,204
+2026-11,gac-gn8,RY1,GN8 PHEV PREMIUM,13
+2026-11,gac-m8,RY1,M8 PHEV PREMIUM,2
+2026-11,geely-ex2,RY1,EX2,967
+2026-11,geely-ex5,RY1,EX5,118
+2026-11,geely-starray-em-r,RY1,STARRAY EM-R,114
+2026-11,gwm-ora-5,RY1,ORA 5,638
+2026-11,gwm-tank-300,RY1,300 HYBRID,4
+2026-11,gwm-tank-300,RY1,GWM TANK 300,373
+2026-11,gwm-tank-500,RY1,500 HYBRID,3
+2026-11,gwm-tank-500,RY1,GWM TANK 500,41
+2026-11,gwm-wey-g9,RY1,WEY G9 PLUG-IN HYBRID,36
+2026-11,haval-h6,RY1,H6 HEV ULTRA,2
+2026-11,haval-h6,RY1,H6 HYBRID,28
+2026-11,haval-h6,RY1,H6 PLUG-IN HYBRID,36
+2026-11,haval-jolion,RY1,JOLION HYBRID,4
+2026-11,honda-accord,RY1,ACCORD,135
+2026-11,honda-accord,RY1,ACCORD HYBRID,1
+2026-11,honda-br-v,RY1,BR-V,1
+2026-11,honda-city,RY1,CITY,1468
+2026-11,honda-city-hatchback,RY1,CITY HATCHBACK,1383
+2026-11,honda-civic,RY1,CIVIC,803
+2026-11,honda-civic-type-r,RY1,CIVIC TYPE R,9
+2026-11,honda-civic-type-r,RY1,CIVIC TYPE R RACING BLACK,2
+2026-11,honda-cr-v,RY1,CR-V,418
+2026-11,honda-e-n1,RY1,E:N1,2
+2026-11,honda-e-n2,RY1,E:N2,112
+2026-11,honda-hr-v,RY1,HR-V,1683
+2026-11,honda-step-wgn,RY1,STEP WGN,37
+2026-11,honda-step-wgn,RY1,STEP WGN E-HEV SPADA PREMIUM,6
+2026-11,honda-wr-v,RY1,WR-V,1
+2026-11,hongqi-e-hs9,RY1,HONGQI E-HS9,10
+2026-11,hyundai-creta,RY1,CRETA,2
+2026-11,hyundai-h-1,RY2,H-1,2
+2026-11,hyundai-ioniq-5,RY1,IONIQ5,68
+2026-11,hyundai-ioniq-6,RY1,IONIQ6,1
+2026-11,hyundai-palisade,RY1,PALISADE,13
+2026-11,hyundai-santa-fe,RY1,SANTA FE,13
+2026-11,hyundai-stargazer,RY1,STARGAZER,23
+2026-11,hyundai-staria,RY2,STARIA,24
+2026-11,hyundai-staria,RY2,STARIA HEV,9
+2026-11,icaur-v27,RY1,V27 2WD PRIDE,4
+2026-11,icaur-v27,RY1,V27 2WD PRIME,53
+2026-11,icaur-v27,RY1,V27 4WD PRESTIGE,276
+2026-11,isuzu-d-max,RY1,D-MAX,1504
+2026-11,isuzu-d-max,RY2,D-MAX,9
+2026-11,isuzu-d-max,RY3,D-MAX,1792
+2026-11,isuzu-d-max,RY3,D-MAX NEW STYLE,1
+2026-11,isuzu-mu-x,RY1,MU-X,543
+2026-11,jaecoo-5,RY1,5 EV LONG RANGE MAX,11
+2026-11,jaecoo-5,RY1,5 EV MAX+,1427
+2026-11,jaecoo-5,RY1,5 EV ULTRA,131
+2026-11,jaecoo-6,RY1,6 EV 2WD MAX,88
+2026-11,jaecoo-6,RY1,6 EV LONG RANGE 2WD PRO,118
+2026-11,jaecoo-6,RY1,6 EV LONG RANGE 4WD,50
+2026-11,jaecoo-6t,RY1,6T EV LONG RANGE 4WD,29
+2026-11,jaecoo-6t,RY1,6T REEV 2WD MAX,200
+2026-11,jaecoo-6t,RY1,6T REEV 4WD ULTRA,841
+2026-11,jaecoo-7,RY1,7 SHS MAX,7
+2026-11,jeep-wrangler,RY1,WRANGLER RUBICON 4 DOOR,1
+2026-11,kia-carnival,RY1,CARNIVAL,1
+2026-11,kia-carnival,RY1,CARNIVAL HEV 7P LUXURY,9
+2026-11,kia-carnival,RY1,CARNIVAL HEV 7P PREMIUM,2
+2026-11,kia-carnival,RY2,CARNIVAL,30
+2026-11,kia-ev5,RY1,EV5,11
+2026-11,kia-ev9,RY1,EV9 GT LINE AWD,1
+2026-11,kia-sorento,RY1,SORENTO,12
+2026-11,lamborghini-huracan,RY1,HURACAN STO,1
+2026-11,lamborghini-huracan,RY1,HURACAN TECNICA,1
+2026-11,lamborghini-urus,RY1,URUS SE,2
+2026-11,land-rover-defender,RY1,DEFENDER 2.0L T/C PETROL PHEV,3
+2026-11,land-rover-defender,RY1,DEFENDER 3.0 LITRE T/C MHEV,2
+2026-11,land-rover-range-rover,RY1,RANGE ROVER 3.0 LITRE T/C,2
+2026-11,land-rover-range-rover-sport,RY1,RANGE ROVER SPORT 3.0 LITRE,1
+2026-11,land-rover-range-rover-velar,RY1,RANGE ROVER VELAR 2.0 LITRE,1
+2026-11,leapmotor-b10,RY1,B10 DESIGN BEV,12
+2026-11,leapmotor-c10,RY1,C10 EV,4
+2026-11,lepas-l6,RY1,L6 BEV PREMIUM,275
+2026-11,lexus-es,RY1,ES350E,6
+2026-11,lexus-es,RY1,ES350H,8
+2026-11,lexus-is,RY1,IS300H,11
+2026-11,lexus-lm,RY1,LM350H,13
+2026-11,lexus-lm,RY1,LM500H,2
+2026-11,lexus-nx,RY1,NX350H,6
+2026-11,lexus-nx,RY1,NX450H+,2
+2026-11,lexus-rx,RY1,RX350H,8
+2026-11,lexus-rx,RY1,RX450H+,1
+2026-11,lexus-rx,RY1,RX500H,1
+2026-11,lexus-rz,RY1,RZ350E,2
+2026-11,lexus-rz,RY1,RZ500E,1
+2026-11,lotus-eletre,RY1,ELETRE 600 SPORT SE,1
+2026-11,lotus-eletre,RY1,ELETRE R,1
+2026-11,maxus-edeliver-5,RY3,EDELIVER 5,117
+2026-11,mazda-bt-50,RY1,MAZDA BT-50,3
+2026-11,mazda-cx-3,RY1,CX-3,26
+2026-11,mazda-cx-3,RY1,MAZDA CX-3,1
+2026-11,mazda-cx-30,RY1,MAZDA CX-30,101
+2026-11,mazda-cx-5,RY1,MAZDA CX-5,42
+2026-11,mazda-cx-6e,RY1,CX-6E,149
+2026-11,mazda-cx-8,RY1,MAZDA CX-8,25
+2026-11,mazda-mazda2,RY1,MAZDA 2,221
+2026-11,mazda-mazda3,RY1,MAZDA 3,4
+2026-11,mazda-mazda6,RY1,MAZDA 6,2
+2026-11,mazda-mazda6e,RY1,MAZDA6E,156
+2026-11,mazda-mx-5,RY1,ROADSTER 35TH ANNIVERSARY,1
+2026-11,mazda-mx-5,RY1,ROADSTER SPIRIT RACING,1
+2026-11,mazda-mx-5,RY1,ROADSTER SPIRIT RACING 12R,1
+2026-11,mercedes-benz-a-class,RY1,A 200,9
+2026-11,mercedes-benz-c-class,RY1,C 220 D,40
+2026-11,mercedes-benz-c-class,RY1,C 300 E,1
+2026-11,mercedes-benz-c-class,RY1,C 350 E,36
+2026-11,mercedes-benz-cla,RY1,CLA 250+ ELECTRIC,50
+2026-11,mercedes-benz-cla,RY1,CLA200,1
+2026-11,mercedes-benz-cle,RY1,AMG CLE 53 4MATIC COUPE,18
+2026-11,mercedes-benz-cle,RY1,CLE 300 4MATIC COUPE,18
+2026-11,mercedes-benz-cle,RY1,MERCEDES-AMG CLE 53,10
+2026-11,mercedes-benz-cls,RY1,AMG CLS 53 4MATIC,2
+2026-11,mercedes-benz-cls,RY1,CLS 220 D,14
+2026-11,mercedes-benz-e-class,RY1,E 200 COUPE,1
+2026-11,mercedes-benz-e-class,RY1,E 220 D,16
+2026-11,mercedes-benz-e-class,RY1,E 300 E,2
+2026-11,mercedes-benz-e-class,RY1,E 350 E,51
+2026-11,mercedes-benz-eqe,RY1,AMG EQE 53 4MATIC+,2
+2026-11,mercedes-benz-eqe,RY1,EQE 300,3
+2026-11,mercedes-benz-eqe-suv,RY1,EQE 350 4MATIC SUV,7
+2026-11,mercedes-benz-eqs-suv,RY1,EQS 450 4MATIC SUV,2
+2026-11,mercedes-benz-eqs-suv,RY1,EQS 500 4MATIC SUV,2
+2026-11,mercedes-benz-g-class,RY1,G 450 D,10
+2026-11,mercedes-benz-g-class,RY1,G 450 D AMG-LINE,1
+2026-11,mercedes-benz-g-class,RY1,G400 D,1
+2026-11,mercedes-benz-g-class,RY1,G450D AMG LINE,2
+2026-11,mercedes-benz-gla,RY1,AMG GLA 35 4MATIC,1
+2026-11,mercedes-benz-gla,RY1,GLA 200,38
+2026-11,mercedes-benz-glc,RY1,GLC 220 D,1
+2026-11,mercedes-benz-glc,RY1,GLC 220 D 4MATIC,30
+2026-11,mercedes-benz-glc,RY1,GLC 220 D 4MATIC COUPE,1
+2026-11,mercedes-benz-glc,RY1,GLC 250 4MATIC COUPE,1
+2026-11,mercedes-benz-glc,RY1,GLC 300 E 4MATIC,1
+2026-11,mercedes-benz-glc,RY1,GLC 300 E 4MATIC COUPE,2
+2026-11,mercedes-benz-glc,RY1,GLC 350 E 4MATIC,14
+2026-11,mercedes-benz-glc,RY1,GLC 350 E 4MATIC COUPE,21
+2026-11,mercedes-benz-gle,RY1,AMG GLE 53 HYBRID 4MATIC+,5
+2026-11,mercedes-benz-gle,RY1,GLE 300 D 4MATIC,11
+2026-11,mercedes-benz-gle,RY1,MERCEDES-AMG GLE 53,2
+2026-11,mercedes-benz-gls,RY1,GLS 450 D 4MATIC,4
+2026-11,mercedes-benz-maybach-s-class,RY1,MAYBACH S 580 E,4
+2026-11,mercedes-benz-s-class,RY1,S 350 D,1
+2026-11,mercedes-benz-s-class,RY1,S 580 E,7
+2026-11,mercedes-benz-sprinter,RY2,SPRINTER 419 CDI VAN,3
+2026-11,mercedes-benz-v-class,RY1,V 300 D,1
+2026-11,mercedes-benz-vito,RY2,VITO 119 CDI,1
+2026-11,mercedes-benz-vito,RY2,VITO 119 CDI TOURER,9
+2026-11,mg-cyberster,RY1,CYBERSTER,8
+2026-11,mg-extender,RY3,MG EXTENDER,4
+2026-11,mg-hs,RY1,HS PHEV,4
+2026-11,mg-im5,RY1,IM5,47
+2026-11,mg-im6,RY1,IM6,45
+2026-11,mg-maxus-7,RY1,MAXUS 7,51
+2026-11,mg-maxus-9,RY1,MAXUS 9,9
+2026-11,mg-mg3,RY1,MG3,48
+2026-11,mg-mg4,RY1,MG4 ELECTRIC,140
+2026-11,mg-mg5,RY1,MG5,58
+2026-11,mg-s5,RY1,S5 EV,674
+2026-11,mg-urban,RY1,URBAN,1156
+2026-11,mg-zs,RY1,ZS,15
+2026-11,mg-zs-ev,RY1,ZS EV,1
+2026-11,mini-aceman,RY1,ACEMAN SE RHD,31
+2026-11,mini-aceman,RY1,JCW ACEMAN E,10
+2026-11,mini-clubman,RY1,COOPER S CLUBMAN RHD,1
+2026-11,mini-cooper,RY1,COOPER S HATCH RHD,1
+2026-11,mini-cooper,RY1,COOPER SE RHD,57
+2026-11,mini-cooper,RY1,JCW E,8
+2026-11,mini-cooper,RY1,JOHN COOPER WORKS HATCH R,1
+2026-11,mini-countryman,RY1,COOPER S COUNTRYMAN RHD,2
+2026-11,mini-countryman,RY1,COUNTRYMAN S ALL4,21
+2026-11,mitsubishi-attrage,RY1,ATTRAGE,29
+2026-11,mitsubishi-mirage,RY1,MIRAGE,155
+2026-11,mitsubishi-outlander,RY1,OUTLANDER PHEV,1
+2026-11,mitsubishi-pajero,RY1,PAJERO,64
+2026-11,mitsubishi-pajero-sport,RY1,PAJERO SPORT,137
+2026-11,mitsubishi-triton,RY1,TRITON,175
+2026-11,mitsubishi-triton,RY2,TRITON,1
+2026-11,mitsubishi-triton,RY3,TRITON,154
+2026-11,mitsubishi-xforce,RY1,XFORCE HEV,865
+2026-11,mitsubishi-xpander,RY1,XPANDER,3
+2026-11,mitsubishi-xpander,RY1,XPANDER HEV,56
+2026-11,mitsubishi-xpander-cross,RY1,XPANDER CROSS HEV,420
+2026-11,neta-v-ii,RY1,NETA V-II,10
+2026-11,nio-firefly,RY1,FIREFLY,2
+2026-11,nissan-almera,RY1,ALMERA,83
+2026-11,nissan-kicks,RY1,KICKS,152
+2026-11,nissan-leaf,RY1,LEAF,1
+2026-11,nissan-navara,RY1,NAVARA,25
+2026-11,nissan-navara,RY3,NAVARA,17
+2026-11,nissan-serena,RY1,SERENA,98
+2026-11,nissan-serena,RY1,SERENA E-POWER,71
+2026-11,nissan-sylphy,RY1,SYLPHY 1.6 E CVT,1
+2026-11,nissan-terra,RY1,TERRA,1
+2026-11,nissan-x-trail,RY1,X-TRAIL E-POWER,18
+2026-11,omoda-c5,RY1,C5 EV MAX+,179
+2026-11,peugeot-2008,RY1,2008 P24 BG,1
+2026-11,peugeot-3008,RY1,3008 P84 BG,2
+2026-11,poer-sahar,RY1,POER SAHAR,13
+2026-11,poer-sahar,RY1,SAHAR HYBRID,3
+2026-11,porsche-718,RY1,718 BOXSTER STYLE EDITION,1
+2026-11,porsche-718,RY1,718 CAYMAN,1
+2026-11,porsche-718,RY1,718 CAYMAN T,2
+2026-11,porsche-911,RY1,911 CARRERA,1
+2026-11,porsche-911,RY1,911 CARRERA GTS,2
+2026-11,porsche-911,RY1,911 CARRERA S,1
+2026-11,porsche-911,RY1,911 SPIRIT 70,1
+2026-11,porsche-911,RY1,911 TARGA 4S,1
+2026-11,porsche-911,RY1,911 TURBO 50 YEARS,1
+2026-11,porsche-cayenne,RY1,CAYENNE E-HYBRID,3
+2026-11,porsche-cayenne,RY1,CAYENNE E-HYBRID COUPE,3
+2026-11,porsche-cayenne,RY1,CAYENNE E-HYBRID COUPE P.,3
+2026-11,porsche-cayenne,RY1,CAYENNE E-HYBRID PLATINUM,1
+2026-11,porsche-cayenne,RY1,CAYENNE S E-HYBRID COUPE,45
+2026-11,porsche-macan,RY1,MACAN,3
+2026-11,porsche-macan,RY1,MACAN 4,2
+2026-11,porsche-macan,RY1,MACAN TURBO,1
+2026-11,porsche-panamera,RY1,PANAMERA 4 E-HYBRID,10
+2026-11,porsche-panamera,RY1,PANAMERA 4 E-HYBRID EXEC.,4
+2026-11,porsche-panamera,RY1,PANAMERA 4 E-HYBRID P.E.,1
+2026-11,porsche-panamera,RY1,PANAMERA 4S E-HYBRID,1
+2026-11,porsche-taycan,RY1,TAYCAN,2
+2026-11,porsche-taycan,RY1,TAYCAN 4S,1
+2026-11,porsche-taycan,RY1,TAYCAN GTS,3
+2026-11,porsche-taycan,RY1,TAYCAN TURBO,1
+2026-11,riddara-rd6,RY1,HORIZON 4WD,5
+2026-11,riddara-rd6,RY1,HORIZON PRO 4WD,2
+2026-11,riddara-rd6,RY1,HORIZON PRO 4WD SUNROOF,1
+2026-11,riddara-rd6,RY1,RD6 ECON,28
+2026-11,riddara-rd6,RY1,RD6 ECON L 73KWH 2WD,5
+2026-11,riddara-rd6,RY1,RD6 ECON L 73KWH 4WD,6
+2026-11,riddara-rd6,RY1,RD6 PRO 2WD,100
+2026-11,rolls-royce-spectre,RY1,SPECTRE,1
+2026-11,subaru-brz,RY1,BRZ,1
+2026-11,subaru-brz,RY1,BRZ 2.4 EYESIGHT RWD 6MT,1
+2026-11,subaru-brz,RY1,BRZ 2.4 RWD EYESIGHT 6AT,1
+2026-11,subaru-brz,RY1,BRZ STI SPORT YELLOW EDITION,1
+2026-11,subaru-forester,RY1,FORESTER 2.0I-S ES,1
+2026-11,subaru-forester,RY1,FORESTER 2.5I-S AWD CVT,7
+2026-11,subaru-xv,RY1,XV 2.0I-P ES,1
+2026-11,suzuki-carry,RY2,CARRY 1.5L MT,8
+2026-11,suzuki-carry,RY3,CARRY 1.5L MT,39
+2026-11,suzuki-celerio,RY1,CELERIO GL 1.0L,2
+2026-11,suzuki-ciaz,RY1,CIAZ GLX 1.25L CVT,1
+2026-11,suzuki-fronx,RY1,FRONX 1.5L,310
+2026-11,suzuki-jimny,RY1,JIMNY 1.5L 4AT,12
+2026-11,suzuki-jimny,RY1,JIMNY NOMADE FC 4WD,1
+2026-11,suzuki-jimny,RY1,JIMNY NOMADE FC 5 DOOR,1
+2026-11,suzuki-jimny,RY1,JIMNY SIERRA 4WD,3
+2026-11,suzuki-jimny,RY1,JIMNY SIERRA JC 4WD,3
+2026-11,suzuki-jimny,RY1,JIMNY XC 4WD,1
+2026-11,suzuki-spacia,RY1,SPACIA CUSTOM HYBRID XS TURBO,1
+2026-11,suzuki-spacia,RY1,SPACIA GEAR HYBRID XZ TURBO,2
+2026-11,suzuki-swift,RY1,SWIFT GL 1.2L CVT,5
+2026-11,suzuki-swift,RY1,SWIFT GLX 1.2L CVT,6
+2026-11,suzuki-xl7,RY1,XL7 1.5L,5
+2026-11,tesla-model-3,RY1,MODEL 3,414
+2026-11,tesla-model-3,RY1,MODEL 3 LONG RANGE,1
+2026-11,tesla-model-3,RY1,MODEL 3 PERFORMANCE,16
+2026-11,tesla-model-3,RY1,MODEL 3 REAR-WHEEL DRIVE,1
+2026-11,tesla-model-3,RY1,MODEL 3 STANDARD,6
+2026-11,tesla-model-y,RY1,MODEL Y,347
+2026-11,tesla-model-y,RY1,MODEL Y L,227
+2026-11,tesla-model-y,RY1,MODEL Y LONG RANGE,1
+2026-11,toyota-alphard,RY1,ALPHARD,58
+2026-11,toyota-alphard,RY1,ALPHARD 2.5 HYBRID EXECUTIVE,1
+2026-11,toyota-alphard,RY1,ALPHARD 2.5 HYBRID X,5
+2026-11,toyota-alphard,RY1,ALPHARD 2.5 HYBRID Z,6
+2026-11,toyota-alphard,RY1,ALPHARD 2.5 HYBRID Z E-FOUR,1
+2026-11,toyota-alphard,RY1,ALPHARD 2.5 SC PACKAGE,1
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID EXECUTIVE,9
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID G,5
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID G E-FOUR,7
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID X,9
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID X E-FOUR,1
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z,2
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z 2.5L,18
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z 2.5L E-FOUR,2
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z 2WD,102
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z E-FOUR,8
+2026-11,toyota-alphard,RY1,ALPHARD Z 2.5L,2
+2026-11,toyota-alphard,RY1,ALPHARD Z 2WD,9
+2026-11,toyota-alphard,RY1,ALPHARD Z HYBRID 2.5L,7
+2026-11,toyota-alphard,RY1,ALPHARD Z HYBRID E-FOUR 2.5L,1
+2026-11,toyota-bz4x,RY1,BZ4X,238
+2026-11,toyota-camry,RY1,CAMRY,255
+2026-11,toyota-commuter,RY1,COMMUTER,45
+2026-11,toyota-commuter,RY2,COMMUTER,468
+2026-11,toyota-commuter,RY3,COMMUTER,6
+2026-11,toyota-corolla,RY1,COROLLA,110
+2026-11,toyota-corolla-cross,RY1,COROLLA CROSS,959
+2026-11,toyota-crown-crossover,RY1,CROWN CROSSOVER RS ADVANCED,1
+2026-11,toyota-fortuner,RY1,FORTUNER,913
+2026-11,toyota-gr-yaris,RY1,GR YARIS,2
+2026-11,toyota-gr-yaris,RY1,GR YARIS RZ HIGH PERFORMANCE,2
+2026-11,toyota-gr-yaris,RY1,YARIS GRMN CIRCUIT PACKAGE,1
+2026-11,toyota-gr86,RY1,GR 86 RZ,1
+2026-11,toyota-gr86,RY1,GR86 CUP CAR BASIC,2
+2026-11,toyota-gr86,RY1,GR86 RC,3
+2026-11,toyota-gr86,RY1,GR86 RZ,2
+2026-11,toyota-gr86,RY1,GR86 RZ 2WD,3
+2026-11,toyota-gr86,RY1,GR86 RZ AT,1
+2026-11,toyota-harrier,RY1,HARRIER HYBRID Z LEATHER,1
+2026-11,toyota-hiace,RY2,HIACE,32
+2026-11,toyota-hiace,RY3,HIACE,9
+2026-11,toyota-hiace-majesty,RY2,HIACE MAJESTY,49
+2026-11,toyota-hilux-champ,RY1,HILUX CHAMP,2
+2026-11,toyota-hilux-champ,RY2,HILUX CHAMP,7
+2026-11,toyota-hilux-champ,RY3,HILUX CHAMP,437
+2026-11,toyota-hilux-revo,RY1,HILUX REVO,285
+2026-11,toyota-hilux-revo,RY2,HILUX REVO,21
+2026-11,toyota-hilux-revo,RY3,HILUX REVO,1566
+2026-11,toyota-hilux-travo,RY1,HILUX TRAVO,1370
+2026-11,toyota-hilux-travo,RY2,HILUX TRAVO,191
+2026-11,toyota-hilux-travo,RY3,HILUX TRAVO,929
+2026-11,toyota-innova,RY1,INNOVA,64
+2026-11,toyota-land-cruiser-250,RY1,LAND CRUISER 250 VX,2
+2026-11,toyota-land-cruiser-250,RY1,LAND CRUISER 250 ZX,7
+2026-11,toyota-land-cruiser-250,RY1,LAND CRUISER 250 ZX 2.8L,2
+2026-11,toyota-land-cruiser-250,RY1,LAND CRUISER 250 ZX FIRST,3
+2026-11,toyota-land-cruiser-300,RY1,LAND CRUISER 300 GR SPORT,1
+2026-11,toyota-land-cruiser-300,RY1,LAND CRUISER 300 ZX,1
+2026-11,toyota-land-cruiser-70,RY1,LAND CRUISER 70 AX,6
+2026-11,toyota-land-cruiser-70,RY1,LAND CRUISER 70 AX 2.8L 4WD,2
+2026-11,toyota-land-cruiser-fj,RY1,LAND CRUISER FJ,287
+2026-11,toyota-prius,RY1,PRIUS HYBRID X 2WD,1
+2026-11,toyota-prius,RY1,PRIUS HYBRID Z 2WD,1
+2026-11,toyota-vellfire,RY1,VELLFIRE,5
+2026-11,toyota-vellfire,RY1,VELLFIRE 2.5 HYBRID Z PREMIER,5
+2026-11,toyota-vellfire,RY1,VELLFIRE HYBRID Z 2.5L,1
+2026-11,toyota-vellfire,RY1,VELLFIRE HYBRID Z PREMIER,107
+2026-11,toyota-vellfire,RY1,VELLFIRE Z PREMIER,1
+2026-11,toyota-vellfire,RY1,VELLFIRE Z PREMIER 2WD,1
+2026-11,toyota-vellfire,RY1,VELLFIRE Z PREMIER E-FOUR,2
+2026-11,toyota-vellfire,RY1,VELLFIRE Z PREMIER HYBRID 2.5L,11
+2026-11,toyota-veloz,RY1,VELOZ,286
+2026-11,toyota-voxy,RY1,VOXY HYBRID S-Z,4
+2026-11,toyota-yaris,RY1,YARIS,236
+2026-11,toyota-yaris-ativ,RY1,YARIS ATIV,4384
+2026-11,toyota-yaris-cross,RY1,YARIS CROSS,2479
+2026-11,volvo-ec40,RY1,EC40,8
+2026-11,volvo-es90,RY1,ES90,8
+2026-11,volvo-ex30,RY1,EX30,5
+2026-11,volvo-ex40,RY1,EX40,9
+2026-11,volvo-ex90,RY1,EX90,4
+2026-11,volvo-v60,RY1,V60,1
+2026-11,volvo-xc40,RY1,XC40,1
+2026-11,volvo-xc60,RY1,XC60,10
+2026-11,volvo-xc90,RY1,XC90,4
+2026-11,wuling-air-ev,RY1,AIR EV LR,6
+2026-11,wuling-binguo,RY1,BINGOU SRDTH CCS2,1
+2026-11,wuling-darion,RY1,DARION EV,152
+2026-11,wuling-porta-ev,RY3,PORTA EV,178
+2026-11,xiaomi-su7,RY1,SU7 MAX,1
+2026-11,xpeng-g6,RY1,G6 AWD PERFORMANCE,12
+2026-11,xpeng-g6,RY1,G6 RWD LONG RANGE,129
+2026-11,xpeng-g6,RY1,G6 RWD STANDARD RANGE,54
+2026-11,xpeng-g6,RY1,G6 STANDARD RANGE,1
+2026-11,xpeng-l03,RY1,L03 LONG RANGE PLUS,147
+2026-11,xpeng-l03,RY1,L03 LONG RANGE ULTRA,22
+2026-11,xpeng-l03,RY1,L03 STANDARD RANGE PLUS,122
+2026-11,xpeng-x9,RY1,X9 AWD LONG RANGE,33
+2026-11,xpeng-x9,RY1,X9 FWD LONG RANGE,63
+2026-11,xpeng-x9,RY1,X9 FWD STANDARD RANGE,43
+2026-11,xpeng-x9,RY1,X9 LONG RANGE,3
+2026-11,xpeng-x9,RY1,X9 LONG RANGE(EXECUTIVE),5
+2026-11,xpeng-x9,RY1,X9 LONG RANGE(LUXURY),2
+2026-11,zeekr-009,RY1,ZEEKR 009,134
+2026-11,zeekr-7x,RY1,ZEEKR 7X,173
+2026-11,zeekr-x,RY1,ZEEKR X,109
