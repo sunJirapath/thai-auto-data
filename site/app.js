@@ -52,40 +52,10 @@
   var CAT_LABEL = { RY1: L('RY1', 'ร.ย.1'), RY2: L('RY2', 'ร.ย.2'), RY3: L('RY3', 'ร.ย.3') };
   var MAX_SERIES = 8, MAX_COMPARE = 4;
   var charts = {};
+  var { load, el, add, comboBox } = window.AutoUI;
   var D = {};          // loaded data
 
   // ---------- helpers ----------
-  function parseCSV(text) {
-    var rows = [], row = [], field = '', q = false;
-    for (var i = 0; i < text.length; i++) {
-      var c = text[i];
-      if (q) {
-        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-        else if (c === '"') q = false;
-        else field += c;
-      } else if (c === '"') q = true;
-      else if (c === ',') { row.push(field); field = ''; }
-      else if (c === '\n' || c === '\r') {
-        if (c === '\r' && text[i + 1] === '\n') i++;
-        row.push(field); field = '';
-        if (row.length > 1 || row[0] !== '') rows.push(row);
-        row = [];
-      } else field += c;
-    }
-    if (field !== '' || row.length) { row.push(field); rows.push(row); }
-    var head = rows.shift();
-    return rows.map(function (r) {
-      var o = {};
-      head.forEach(function (h, j) { o[h] = r[j] === undefined ? '' : r[j]; });
-      return o;
-    });
-  }
-  function load(path) {
-    return fetch(path).then(function (r) {
-      if (!r.ok) throw new Error(path + ' (' + r.status + ')');
-      return r.text();
-    }).then(parseCSV);
-  }
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
   function baht(n) { return '฿' + fmt(n); }
@@ -104,16 +74,6 @@
     });
     return label;
   }
-  function el(tag, attrs, text) {
-    var e = document.createElement(tag);
-    for (var k in attrs || {}) {
-      if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
-    }
-    if (tag === 'canvas') e.setAttribute('role', 'img');
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
   function pctText(v) {
     if (v === '' || v === undefined || v === null) return '—';
     var n = +v;
@@ -132,6 +92,7 @@
     var tb = el('tbody');
     rows.forEach(function (r) { tb.appendChild(r); });
     t.appendChild(tb);
+    if (AutoUI.enhanceTable) AutoUI.enhanceTable(t);
     return t;
   }
   function seriesColor(slot) { return css('--s' + (slot + 1)); }
@@ -153,8 +114,7 @@
   function modelName(id) {
     var m = D.modelInfo[id];
     if (!m) return id;
-    var b = brandLabel(m.brand_id);
-    return m.name.toLowerCase().indexOf(b.toLowerCase()) === 0 ? m.name : b + ' ' + m.name;  // "Jaecoo 5", not "Jaecoo Jaecoo 5"
+    return AutoUI.modelLabel(brandLabel(m.brand_id), m.name);
   }
   function index(rows, key) {
     var out = {};
@@ -180,6 +140,33 @@
     clearTimeout(flash.t);
     flash.t = setTimeout(function () { st.textContent = D.statusText || ''; }, 5000);
   }
+  var pendingCharts = new Map();
+  var chartObserver = window.IntersectionObserver && new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) mountChart(entry.target);
+    });
+  }, { rootMargin: '320px' });
+  function mountChart(canvas) {
+    var start = pendingCharts.get(canvas);
+    if (start) start();
+  }
+  function createChart(canvas, config) {
+    if (!chartObserver || canvas.getBoundingClientRect().top < window.innerHeight + 320) return new Chart(canvas, config);
+    var instance;
+    function cancel() {
+      chartObserver.unobserve(canvas);
+      pendingCharts.delete(canvas);
+      canvas.removeAttribute('aria-busy');
+    }
+    canvas.setAttribute('aria-busy', 'true');
+    pendingCharts.set(canvas, function () {
+      cancel();
+      if (canvas.isConnected) instance = new Chart(canvas, config);
+    });
+    chartObserver.observe(canvas);
+    return { destroy: function () { cancel(); if (instance) instance.destroy(); } };
+  }
+  window.addEventListener('beforeprint', function () { pendingCharts.forEach(function (start) { start(); }); });
   function destroyCharts(prefix) {
     Object.keys(charts).forEach(function (k) {
       if (k.indexOf(prefix) === 0) { charts[k].destroy(); delete charts[k]; }
@@ -451,7 +438,7 @@
       };
       canvas.dataset.unit = mode === 'units' ? 'registrations' : 'share';
       if (charts[cfg.key]) charts[cfg.key].destroy();
-      charts[cfg.key] = new Chart(canvas, {
+      charts[cfg.key] = createChart(canvas, {
         type: 'line', data: { labels: cfg.labels ? cfg.labels() : D.market.map(function (r) { return monthLabel(r.period); }), datasets: datasets },
         options: opt, plugins: [missingBands, endLabels]
       });
@@ -508,12 +495,12 @@
     var r = D.provisional[D.provisional.length - 1];
     return r && r.period > lastOk() && M.area === 'all' ? r.period : null;
   }
-  function selectedMonths() {
+  function selectedMonths(state = M) {
     var ps = okPeriods(), last = ps[ps.length - 1];
-    if (M.range === 'all') return ps;
-    if (M.range === 'ytd') return ps.filter(function (p) { return p.slice(0, 4) === last.slice(0, 4); });
-    if (M.range === 'custom') return ps.filter(function (p) { return p >= M.from && p <= M.to; });
-    return ps.slice(-(+M.range));
+    if (state.range === 'all') return ps;
+    if (state.range === 'ytd') return ps.filter(function (p) { return p.slice(0, 4) === last.slice(0, 4); });
+    if (state.range === 'custom') return ps.filter(function (p) { return p >= state.from && p <= state.to; });
+    return ps.slice(-(+state.range));
   }
   function shiftMonth(p, n) {
     var y = +p.slice(0, 4), m = +p.slice(5, 7) + n;
@@ -548,17 +535,17 @@
     return String(y) + (n < 12 ? ' (' + n + L(' mo)', ' ด.)') : '');
   }
 
-  function buildMarketControls() {
+  function buildMarketControls(state) {
     function seg(id, items, key) {
       var box = document.getElementById(id);
       box.textContent = '';
       items.forEach(function (it) {
-        var b = el('button', { type: 'button', 'aria-pressed': String(M[key] === it[0]) }, it[1]);
+        var b = el('button', { type: 'button', 'aria-pressed': String(state[key] === it[0]) }, it[1]);
         b.addEventListener('click', function () {
-          M[key] = it[0];
+          state[key] = it[0];
           box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-          document.getElementById('fCustom').hidden = M.range !== 'custom';
-          renderExplorer();
+          document.getElementById('fCustom').hidden = !pageFilters(D.page).range || state.range !== 'custom';
+          previewFilters();
         });
         box.appendChild(b);
       });
@@ -569,12 +556,12 @@
     cats.textContent = '';
     CATS.forEach(function (c, k) {
       var code = c[0].toUpperCase();
-      var b = el('button', { type: 'button', class: 'chip toggle', 'aria-pressed': String(M.cats[code]), title: c[1] });
-      var dot = el('i'); dot.style.background = seriesColor(k);
+      var b = el('button', { type: 'button', class: 'chip toggle', 'aria-pressed': String(state.cats[code]), title: c[1] });
+      var dot = el('i'); dot.style.background = 'var(--s' + (k + 1) + ')';
       add(b, dot, document.createTextNode(CAT_LABEL[code]));
       b.addEventListener('click', function () {
-        if (M.cats[code] && selCats().length === 1) return;   // keep at least one category
-        M.cats[code] = !M.cats[code]; b.setAttribute('aria-pressed', String(M.cats[code])); renderExplorer();
+        if (state.cats[code] && Object.values(state.cats).filter(Boolean).length === 1) return;   // keep at least one category
+        state.cats[code] = !state.cats[code]; b.setAttribute('aria-pressed', String(state.cats[code])); previewFilters();
       });
       cats.appendChild(b);
     });
@@ -590,43 +577,138 @@
     Object.keys(D.provinceInfo).sort(function (a, b) { return provName(a).localeCompare(provName(b), LANG); })
       .forEach(function (i) { op.appendChild(el('option', { value: 'prov:' + i }, provName(i))); });
     area.appendChild(op);
-    area.value = M.area;
-    area.onchange = function () { M.area = area.value; renderExplorer(); };
+    area.value = state.area;
+    area.onchange = function () { state.area = area.value; previewFilters(); };
     var ps = okPeriods(), from = document.getElementById('fFrom'), to = document.getElementById('fTo');
     from.textContent = ''; to.textContent = '';
     ps.forEach(function (p) {
       from.appendChild(el('option', { value: p }, monthLabel(p, true)));
       to.appendChild(el('option', { value: p }, monthLabel(p, true)));
     });
-    M.from = M.from || ps[Math.max(0, ps.length - 12)]; M.to = M.to || ps[ps.length - 1];
-    from.value = M.from; to.value = M.to;
+    state.from = state.from || ps[Math.max(0, ps.length - 12)]; state.to = state.to || ps[ps.length - 1];
+    from.value = state.from; to.value = state.to;
     function onRange() {
-      M.from = from.value; M.to = to.value;
-      if (M.from > M.to) { var t = M.from; M.from = M.to; M.to = t; from.value = M.from; to.value = M.to; }
-      renderExplorer();
+      state.from = from.value; state.to = to.value;
+      if (state.from > state.to) { var t = state.from; state.from = state.to; state.to = t; from.value = state.from; to.value = state.to; }
+      previewFilters();
     }
     from.onchange = onRange; to.onchange = onRange;
-    document.getElementById('fCustom').hidden = M.range !== 'custom';
+    document.getElementById('fCustom').hidden = state.range !== 'custom';
   }
 
-  function setFilterPanel(open) {
-    document.getElementById('filterToggle').setAttribute('aria-expanded', String(open));
+  var filterBar = document.getElementById('filterbar');
+  new ResizeObserver(function () {
+    filterBar.parentNode.style.setProperty('--filter-offset', (filterBar.offsetHeight + 14) + 'px');
+  }).observe(filterBar);
+  var panel = document.getElementById('filterControls'), draft;
+  var toggleFilters = document.getElementById('filterToggle');
+  function previewFilters() {
+    var isos = areaProvinces(draft.area), ps = okPeriods();
+    var months = pageFilters(D.page).range ? selectedMonths(draft) : ps;
+    var cats = Object.keys(draft.cats).filter(function (k) { return draft.cats[k]; });
+    function count(list) {
+      var sum = 0;
+      list.forEach(function (p) { cats.forEach(function (cat) { sum += unitsFor(p, isos, cat); }); });
+      return fmt(sum) + L(' units', ' คัน');
+    }
+    if (D.page === 'report') months = [analysis.month];
+    var text = count(months) + ' · ' + months.length + L(' mo', ' เดือน');
+    if (D.page === 'periods') {
+      text = ['a', 'b'].map(function (k) {
+        return k.toUpperCase() + ' ' + count(ps.filter(function (p) { return p >= analysis[k + 1] && p <= analysis[k + 2]; }));
+      }).join(' · ');
+    }
+    document.getElementById('filterPreview').textContent = L('Registrations · ', 'ยอดจดทะเบียน · ') + text;
   }
-  document.getElementById('filterToggle').onclick = function () {
-    setFilterPanel(this.getAttribute('aria-expanded') !== 'true');
+  function prepareFilters(reset) {
+    draft = { ...M, cats: { ...M.cats } };
+    var pf = pageFilters(D.page);
+    if (reset) {
+      draft.area = 'all';
+      Object.keys(draft.cats).forEach(function (k) { draft.cats[k] = true; });
+      if (pf.range) { draft.range = '12'; draft.from = draft.to = null; }
+      if (pf.grain) draft.grain = 'm';
+    }
+    buildMarketControls(draft);
+    document.getElementById('fCustom').hidden = !pf.range || draft.range !== 'custom';
+    previewFilters();
+  }
+  function setFilterPanel(open) {
+    toggleFilters.setAttribute('aria-expanded', String(open));
+    if (!open) { panel.close(); return; }
+    prepareFilters(false);
+    panel.showModal();
+    panel.querySelector('.filter-body').scrollTop = 0;
+  }
+  toggleFilters.onclick = function () { setFilterPanel(true); };
+  panel.onclose = function () { toggleFilters.setAttribute('aria-expanded', 'false'); };
+  document.getElementById('cancelFilters').onclick = function () { setFilterPanel(false); };
+  document.getElementById('draftReset').onclick = function () { prepareFilters(true); };
+  document.getElementById('applyFilters').onclick = function () {
+    Object.assign(M, draft);
+    setFilterPanel(false);
+    renderExplorer();
   };
-  document.getElementById('resetFilters').onclick = function () {
-    var f = pageFilters(D.page);
-    if (f.range) { M.range = '12'; M.from = null; M.to = null; }
-    if (f.grain) M.grain = 'm';
-    if (f.cats) ['RY1', 'RY2', 'RY3'].forEach(function (c) { M.cats[c] = true; });
-    if (f.area) M.area = 'all';
-    if (D.page === 'overview') M.metric = 'units';
-    if (D.page === 'prices') { budget.band = 'all'; budget.max = null; }
+  // Only expose filters that affect the current view. An excluded category is
+  // restored independently, so removing its chip never leaves zero categories.
+  function activeFilters() {
+    var f = pageFilters(D.page), filters = [];
+    function addFilter(key, label, clear) { filters.push({ key: key, label: label, clear: clear }); }
+    if (D.page === 'periods' || D.page === 'report') {
+      var defaults = analysisDefaults(D.page);
+      if (Object.keys(defaults).some(function (k) { return defaults[k] !== analysis[k]; })) {
+        addFilter('analysis', D.page === 'report' ? monthLabel(analysis.month, true) : L('Custom comparison', 'การเปรียบเทียบที่กำหนดเอง'), function () { analysis = defaults; });
+      }
+    }
+    if (D.page === 'finder') {
+      if (finder.make) addFilter('make', brandLabel(finder.make), function () { finder.make = ''; });
+      if (finder.body) addFilter('body', bodyName(finder.body), function () { finder.body = ''; });
+      if (finder.min) addFilter('min', L('From ', 'ตั้งแต่ ') + baht(finder.min), function () { finder.min = ''; });
+      if (finder.max) addFilter('max', L('Up to ', 'ไม่เกิน ') + baht(finder.max), function () { finder.max = ''; });
+      if (finder.use) addFilter('use', driving[finder.use][0], function () { finder.use = ''; });
+      if (finder.order) addFilter('order', finder.order === 'popular' ? L('Popularity', 'ความนิยม') : L('Lowest price first', 'ราคาต่ำสุดก่อน'), function () { finder.order = ''; });
+    }
+    if (f.area && M.area !== 'all') addFilter('area', areaLabel(M.area), function () { M.area = 'all'; });
+    if (f.range && M.range !== '12') {
+      var range = M.range === 'custom' ? monthLabel(M.from) + ' – ' + monthLabel(M.to)
+        : RANGES.find(function (r) { return r[0] === M.range; })[1];
+      addFilter('range', range, function () { M.range = '12'; M.from = M.to = null; });
+    }
+    if (f.grain && M.grain !== 'm') addFilter('grain', GRAINS.find(function (g) { return g[0] === M.grain; })[1], function () { M.grain = 'm'; });
+    if (f.cats) Object.keys(M.cats).forEach(function (c) {
+      if (!M.cats[c]) addFilter(c, L('Exclude ', 'ไม่รวม ') + CAT_LABEL[c], function () { M.cats[c] = true; });
+    });
+    if ((D.page === 'overview' || D.page === 'regions') && M.metric !== 'units') {
+      addFilter('metric', L('Per 1,000 people', 'ต่อประชากร 1,000 คน'), function () { M.metric = 'units'; });
+    }
+    if (D.page === 'prices') {
+      if (budget.band !== 'all') addFilter('band', PRICE_BANDS[+budget.band][2], function () { budget.band = 'all'; });
+      if (budget.max !== null) addFilter('max', L('Up to ', 'ไม่เกิน ') + baht(budget.max), function () { budget.max = null; });
+    }
+    return filters;
+  }
+  function clearFilters(filters) {
+    filters.forEach(function (filter) { filter.clear(); });
     D.controlsBuilt = false;
     buildControlsOnce();
     renderExplorer();
-  };
+  }
+  function renderFilterChips() {
+    var row = document.getElementById('activeFilters'), filters = activeFilters();
+    row.hidden = !filters.length;
+    row.replaceChildren();
+    filters.forEach(function (filter, index) {
+      var button = el('button', { type: 'button', 'data-filter': filter.key,
+        'aria-label': L('Remove filter: ', 'ลบตัวกรอง: ') + filter.label }, filter.label);
+      button.appendChild(el('span', { 'aria-hidden': 'true' }, '×'));
+      button.onclick = function () {
+        clearFilters([filter]);
+        (row.children[index] || row.lastElementChild || document.getElementById('filterToggle')).focus({ preventScroll: true });
+      };
+      row.appendChild(button);
+    });
+  }
+  document.getElementById('resetFilters').onclick = function () { clearFilters(activeFilters()); };
 
   // total above each stacked bar when there are few enough bars to read them
   var totalLabels = {
@@ -729,10 +811,6 @@
     opt.plugins.totalLabels = { totals: totals, topIndex: topIndex, marks: marks,
       hi: order.map(function (k) { return k === peakK || k === lastK; }) };
     var insight = document.getElementById('mInsight');
-    if (!insight) {
-      insight = el('p', { class: 'note', id: 'mInsight' });
-      document.getElementById('marketChart').parentNode.parentNode.insertBefore(insight, document.getElementById('marketChart').parentNode);
-    }
     var avg = full.length ? full.reduce(function (s, k) { return s + buckets[k].total; }, 0) / full.length : 0;
     insight.textContent = '';
     if (full.length >= 3 && peakK !== lowK) {
@@ -757,7 +835,7 @@
     marketCanvas.dataset.exportTo = chartMonths[chartMonths.length - 1];
     marketCanvas.dataset.exportNote = chartMonths.includes(prov) ? L('Latest month provisional, national totals only', 'เดือนล่าสุดเป็นยอดรวมเบื้องต้นทั่วประเทศ') : '';
     if (charts.market) charts.market.destroy();
-    charts.market = new Chart(marketCanvas, {
+    charts.market = createChart(marketCanvas, {
       data: { labels: order.map(function (k) { return bucketLabel(k, buckets[k].months.length); }), datasets: datasets },
       options: opt, plugins: [totalLabels]
     });
@@ -769,7 +847,7 @@
 
     var trs = order.slice().reverse().map(function (k) {
       var b = buckets[k], tr = el('tr');
-      tr.appendChild(el('td', {}, bucketLabel(k, b.months.length) + (b.prov ? L(' (national total only)', ' (ยอดรวมเท่านั้น)') : '')));
+      tr.appendChild(el('td', { 'data-sort': k }, bucketLabel(k, b.months.length) + (b.prov ? L(' (national total only)', ' (ยอดรวมเท่านั้น)') : '')));
       ['RY1', 'RY2', 'RY3'].forEach(function (c) { tr.appendChild(el('td', { class: 'n' }, M.cats[c] ? fmt(b.cat[c]) : '—')); });
       tr.appendChild(el('td', { class: 'n' }, fmt(b.total)));
       tr.appendChild(el('td', { class: 'n' }, b.prevOk ? fmt(b.prev) : '—'));
@@ -853,7 +931,7 @@
     regionCanvas.dataset.unit = percap ? 'percap' : 'registrations';
     regionCanvas.dataset.exportNote = percap ? L('Registered population (DOPA), ', 'ประชากรตามทะเบียนราษฎร (กรมการปกครอง) ') + D.populationAsOf : '';
     if (charts.region) charts.region.destroy();
-    charts.region = new Chart(regionCanvas, {
+    charts.region = createChart(regionCanvas, {
       type: 'bar', options: ro, plugins: [barLabels],
       data: { labels: REGION_GROUPS.map(function (g) { return g[1]; }),
         datasets: [{ data: values,
@@ -885,6 +963,18 @@
     else if (!D.mapFailed) loadMap();
   }
 
+  function fetchGeometry() {
+    if (D.map) return Promise.resolve();
+    if (!D.geometry) D.geometry = fetch('site/th-provinces.geojson').then(function (r) {
+      if (!r.ok) throw new Error('site/th-provinces.geojson');
+      return r.json();
+    }).then(function (geo) {
+      var map = prepareMap(geo);
+      if (map.paths.length === 0) throw new Error('Empty province geometry');
+      D.map = map;
+    }).catch(function (error) { D.geometry = null; throw error; });
+    return D.geometry;
+  }
   function loadMap() {
     if (D.mapRequest) return;
     var message = document.getElementById('mapStatus'), retry = document.getElementById('mapRetry');
@@ -893,13 +983,7 @@
     retry.hidden = true;
     message.className = 'status loading';
     message.textContent = L('Loading province map…', 'กำลังโหลดแผนที่จังหวัด…');
-    D.mapRequest = fetch('site/th-provinces.geojson').then(function (r) {
-      if (!r.ok) throw new Error('site/th-provinces.geojson');
-      return r.json();
-    }).then(function (geo) {
-      D.map = prepareMap(geo);
-      if (D.map.paths.length === 0) throw new Error('Empty province geometry');
-    }).then(function () {
+    D.mapRequest = fetchGeometry().then(function () {
       message.className = 'status';
       message.textContent = '';
       if (D.page === 'overview' || D.page === 'regions') renderGeo(selectedMonths(), selCats());
@@ -924,7 +1008,7 @@
       .filter(function (v, i, a) { return v < vals[vals.length - 1] && a.indexOf(v) === i; });
     function cls(v) { var k = 0; while (k < breaks.length && v > breaks[k]) k++; return k; }
     function shade(k) { return 'var(--q' + (breaks.length ? 1 + Math.round(4 * k / breaks.length) : 3) + ')'; }
-    var wrap = document.getElementById('mapWrap');
+    var wrap = g.wrap || document.getElementById('mapWrap');
     wrap.textContent = '';
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', D.map.viewBox);
@@ -936,7 +1020,7 @@
       path.setAttribute('d', f.d);
       path.style.fill = v ? shade(cls(v)) : 'var(--grid)';
       path.setAttribute('class', 'prov' + (g.selected[f.iso] ? ' sel' : ''));
-      var text = provName(f.iso) + ' · ' + D.regionName[D.provinceInfo[f.iso].region] + ' · ' + fmt(g.totals[f.iso]) +
+      var text = g.label ? g.label(f.iso) : provName(f.iso) + ' · ' + D.regionName[D.provinceInfo[f.iso].region] + ' · ' + fmt(g.totals[f.iso]) +
         L(' registrations · ', ' คัน · ') + g.per1000(f.iso).toFixed(1) + L(' per 1,000 people', ' คันต่อประชากร 1,000 คน');
       path.addEventListener('pointermove', function (e) {
         tip.textContent = text; tip.hidden = false;
@@ -954,20 +1038,20 @@
     });
     svg.querySelectorAll('.prov.sel').forEach(function (path) { svg.appendChild(path); });
     add(wrap, svg, tip);
-    var legend = document.getElementById('mapLegend');
+    var legend = g.legend || document.getElementById('mapLegend');
     legend.textContent = '';
     function key(fill, text) {
       var sw = el('i', { 'aria-hidden': 'true' });
       sw.style.background = fill;
       legend.appendChild(add(el('span'), sw, document.createTextNode(text)));
     }
-    function label(v) { return g.percap ? v.toFixed(2) : fmt(v); }
+    function label(v) { return g.label ? v.toFixed(1) + '%' : g.percap ? v.toFixed(2) : fmt(v); }
     key('var(--grid)', '0');
     if (vals.length) {
       breaks.forEach(function (v, k) { key(shade(k), (k ? '> ' + label(breaks[k - 1]) + ' – ≤ ' : '≤ ') + label(v)); });
       key(shade(breaks.length), breaks.length ? '> ' + label(breaks[breaks.length - 1]) : L('Above 0', 'มากกว่า 0'));
     }
-    document.getElementById('mapUnit').textContent = g.percap ? L('Registrations per 1,000 people · band limits rounded', 'ยอดจดทะเบียนต่อประชากร 1,000 คน · ขอบช่วงปัดเศษ') : L('New registrations · vehicles', 'ยอดจดทะเบียนใหม่ · คัน');
+    if (!g.label) document.getElementById('mapUnit').textContent = g.percap ? L('Registrations per 1,000 people · band limits rounded', 'ยอดจดทะเบียนต่อประชากร 1,000 คน · ขอบช่วงปัดเศษ') : L('New registrations · vehicles', 'ยอดจดทะเบียนใหม่ · คัน');
   }
 
   // equirectangular projection scaled by cos(latitude); fine for a country Thailand's size
@@ -1048,6 +1132,11 @@
   // Which shared filters each page reads. The others are hidden on that page, so no visible control is ignored.
   var ALL_FILTERS = { range: 1, grain: 1, cats: 1, area: 1 };
   var PAGE_FILTERS = {
+    costs: {}, personal: {}, quality: {},
+    analytics: { range: 1, cats: 1, area: 1 },
+    finder: { range: 1, cats: 1, area: 1 },
+    periods: { cats: 1, area: 1 }, report: { cats: 1, area: 1 },
+    watchlist: { range: 1, cats: 1, area: 1 },
     ranking: { range: 1, cats: 1, area: 1 },    // totals over the period: no time axis
     prices: { range: 1, cats: 1, area: 1 },
     launches: { range: 1, cats: 1, area: 1 },   // x axis is months since launch
@@ -1093,7 +1182,7 @@
   function chartExportUnit(unit) {
     return {
       registrations: L('Registrations (vehicles)', 'ยอดจดทะเบียน (คัน)'), share: L('Share (%)', 'ส่วนแบ่ง (%)'),
-      rank: L('Rank', 'อันดับ'), increase: L('Registrations gained (vehicles)', 'ยอดจดทะเบียนเพิ่ม (คัน)'),
+      growth: L('Growth (%)', 'การเติบโต (%)'), hhi: 'HHI', rank: L('Rank', 'อันดับ'), increase: L('Registrations gained (vehicles)', 'ยอดจดทะเบียนเพิ่ม (คัน)'),
       decrease: L('Registrations lost (vehicles)', 'ยอดจดทะเบียนลด (คัน)'),
       percap: L('Registrations per 1,000 people', 'ยอดจดทะเบียนต่อประชากร 1,000 คน'),
       price: L('List price range (THB)', 'ช่วงราคาที่มีแหล่งอ้างอิง (บาท)')
@@ -1127,16 +1216,102 @@
     return [head.concat(fields)].concat(rows.length ? rows.map(function (r) { return r.concat(values); }) : [head.map(function () { return ''; }).concat(values)]);
   }
 
+  var appDialog = document.getElementById('appDialog'), appStatus = appDialog.querySelector('[role="status"]');
+  appDialog.querySelector('button').onclick = function () { appDialog.close(); };
+  function openPanel(title, ...content) {
+    document.getElementById('appTitle').textContent = title;
+    document.getElementById('appContent').replaceChildren(...content);
+    appStatus.textContent = '';
+    appDialog.showModal();
+  }
+
+  // Render the actual filtered charts locally. No dashboard data is sent to an image service.
+  function snapshot(canvases, stats) {
+    var out = el('canvas'), ctx = out.getContext('2d'), width = 1440, pad = 42;
+    var cols = canvases.length > 1 ? 2 : 1, gap = 22;
+    var w = (width - pad * 2 - (cols - 1) * gap) / cols;
+    canvases.forEach(mountChart);
+    var panels = canvases.map(function (canvas, i) {
+      var panelWidth = i % cols === 0 && i === canvases.length - 1 ? width - pad * 2 : w;
+      return { canvas: canvas, title: Chart.getChart(canvas).exportContext.title, width: panelWidth,
+        height: Math.round(Math.min(panelWidth * canvas.height / canvas.width, 780)) };
+    });
+    var y = 306;
+    for (var i = 0; i < panels.length; i += cols) {
+      var row = panels.slice(i, i + cols), height = Math.max(...row.map(function (p) { return p.height; }));
+      row.forEach(function (p, j) { p.x = pad + j * (w + gap); p.y = y; p.h = height; });
+      y += height + 104;
+    }
+    out.width = width; out.height = y + 64;
+    function rect(x, y, w, h, color) {
+      ctx.fillStyle = css(color); ctx.fillRect(x, y, w, h);
+    }
+    function text(str, x, y, size, color, max) {
+      ctx.font = '600 ' + size + 'px ' + css('--font');
+      ctx.fillStyle = css(color); ctx.fillText(str, x, y, max);
+    }
+    rect(0, 0, width, out.height, '--page');
+    rect(0, 0, width, 12, '--primary');
+    text('Thai Auto Data', pad, 75, 44, '--ink', 600);
+    text(L('Market snapshot', 'สรุปตลาดรถยนต์'), 485, 75, 34, '--accent', 870);
+    var grain = GRAINS.find(function (g) { return g[0] === M.grain; })[1];
+    text(filterText() + ' · ' + grain, pad, 124, 26, '--ink-2', width - pad * 2);
+    var tw = (width - pad * 2 - 3 * gap) / 4;
+    stats.forEach(function (s, i) {
+      var x = pad + i * (tw + gap);
+      rect(x, 152, tw, 130, '--surface');
+      text(s[0], x + 17, 193, 23, '--muted', tw - 34);
+      text(s[1], x + 17, 249, 36, '--accent', tw - 34);
+    });
+    panels.forEach(function (p) {
+      rect(p.x, p.y, p.width, p.h + 82, '--surface');
+      text(p.title, p.x + 20, p.y + 44, 26, '--ink', p.width - 40);
+      var scale = Math.min((p.width - 40) / p.canvas.width, p.h / p.canvas.height);
+      var cw = p.canvas.width * scale, ch = p.canvas.height * scale;
+      ctx.drawImage(p.canvas, p.x + (p.width - cw) / 2, p.y + 62 + (p.h - ch) / 2, cw, ch);
+    });
+    text(L('Source · Department of Land Transport, Thailand · New registrations', 'ที่มา · กรมการขนส่งทางบก · ยอดจดทะเบียนใหม่') +
+      '   /   sunjirapath.github.io/thai-auto-data', pad, y + 28, 23, '--muted', width - pad * 2);
+    return out;
+  }
+  function previewImage(image, name) {
+    var download = el('button', { type: 'button', class: 'btn' }, L('Download PNG', 'ดาวน์โหลด PNG'));
+    var share = el('button', { type: 'button', class: 'btn discover-action' }, L('Share', 'แชร์'));
+    var copy = el('button', { type: 'button', class: 'btn' }, L('Copy image', 'คัดลอกภาพ'));
+    share.hidden = copy.hidden = true;
+    image.setAttribute('role', 'img');
+    image.setAttribute('aria-label', name);
+    download.onclick = function () { downloadImage(image, name); };
+    openPanel(L('Share as image', 'แชร์เป็นภาพ'), image, add(el('div', { class: 'controls' }), share, copy, download));
+    image.toBlob(function (blob) {
+      if (!blob) return;
+      var payload = { files: [new File([blob], name + '.png', { type: 'image/png' })] };
+      share.hidden = !(navigator.share && navigator.canShare && navigator.canShare(payload));
+      copy.hidden = !(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
+      function failed(e) {
+        if (e.name !== 'AbortError') appStatus.textContent = L('Could not share. Download the PNG instead.', 'แชร์ไม่สำเร็จ กรุณาดาวน์โหลด PNG');
+      }
+      share.onclick = function () { navigator.share(payload).catch(failed); };
+      copy.onclick = function () {
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function () {
+          appStatus.textContent = L('Image copied', 'คัดลอกภาพแล้ว');
+        }, failed);
+      };
+    }, 'image/png');
+  }
+
   function chartPNG(chart, context) {
     var src = chart.canvas, out = document.createElement('canvas'), ctx = out.getContext('2d');
-    out.width = Math.max(480, src.width);
+    var scale = chart.currentDevicePixelRatio || 1;
+    var width = Math.max(480, chart.width);
+    out.width = Math.round(width * scale);
     var titleFont = 'bold 16px ' + css('--font'), detailFont = '13px ' + css('--font');
     var segmenter = new Intl.Segmenter(LANG, { granularity: 'word' });
     function lines(text, font) {
       ctx.font = font;
       var rows = [], row = '';
       for (var part of segmenter.segment(text)) {
-        if (row && ctx.measureText(row + part.segment).width > out.width - 32) { rows.push(row.trim()); row = ''; }
+        if (row && ctx.measureText(row + part.segment).width > width - 32) { rows.push(row.trim()); row = ''; }
         row += part.segment;
       }
       if (row.trim()) rows.push(row.trim());
@@ -1145,16 +1320,50 @@
     var title = lines(context.title, titleFont);
     var details = lines(context.scope.join(' · '), detailFont).concat(lines(context.source, detailFont));
     var caption = 28 + 22 * title.length + 18 * details.length;
-    out.height = src.height + caption;
+    out.height = src.height + Math.ceil(caption * scale);
+    ctx.scale(scale, scale);
     ctx.fillStyle = css('--surface'); ctx.fillRect(0, 0, out.width, out.height);
     ctx.fillStyle = css('--ink');
     ctx.font = titleFont;
     title.forEach(function (line, i) { ctx.fillText(line, 16, 24 + 22 * i); });
     ctx.font = detailFont;
     details.forEach(function (line, i) { ctx.fillText(line, 16, 26 + 22 * title.length + 18 * i); });
-    ctx.drawImage(src, (out.width - src.width) / 2, caption);
-    var a = el('a', { href: out.toDataURL('image/png'), download: context.filename + '.png' });
+    ctx.drawImage(src, (width - chart.width) / 2, caption, chart.width, chart.height);
+    ctx.fillStyle = css('--primary'); ctx.fillRect(0, 0, out.width, 4);
+    return out;
+  }
+  function downloadImage(out, name) {
+    var a = el('a', { href: out.toDataURL('image/png'), download: name + '.png' });
     document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // Keep the live chart (including legend visibility and drill-downs) in the viewer.
+  var viewer = document.getElementById('chartViewer'), restoreChart;
+  var viewerClose = document.getElementById('closeViewer');
+  viewerClose.setAttribute('aria-label', L('Exit full screen', 'ออกจากโหมดเต็มจอ'));
+  function closeChart() {
+    if (!viewer.open) return;
+    restoreChart();
+    restoreChart = null;
+    viewer.close();
+  }
+  viewerClose.onclick = closeChart;
+  viewer.oncancel = function (event) { event.preventDefault(); closeChart(); };
+  function expandChart(canvas) {
+    var chart = Chart.getChart(canvas);
+    if (!chart) return;
+    var box = canvas.parentNode, placeholder = el('div', { class: 'chart-box', 'aria-hidden': 'true' });
+    placeholder.style.height = box.offsetHeight + 'px';
+    document.getElementById('viewerTitle').textContent = chart.exportContext.title;
+    document.getElementById('viewerScope').textContent = chart.exportContext.scope.join(' · ');
+    box.replaceWith(placeholder);
+    viewer.querySelector('.viewer-body').replaceChildren(box);
+    restoreChart = function () {
+      placeholder.replaceWith(box);
+      chart.resize();
+    };
+    viewer.showModal();
+    chart.resize();
   }
 
   var seriesDashes = [[], [8, 4], [3, 3], [10, 3, 2, 3], [2, 4], [12, 4], [6, 2, 2, 2], [8, 2, 2, 2, 2, 2], [1, 3]];
@@ -1183,16 +1392,28 @@
     var tools = next && next.classList.contains('chart-tools') ? next : null;
     if (!tools) {
       tools = el('div', { class: 'chart-tools' });
+      // Static canvases retain their controls while a new chart waits offscreen.
+      tools.addEventListener('click', function () { mountChart(canvas); }, true);
       ['CSV', 'PNG'].forEach(function (format) {
-        var btn = el('button', { type: 'button', 'data-format': format }, L('Download ', 'ดาวน์โหลด ') + format);
+        var btn = add(el('button', { type: 'button', 'data-format': format }), el('span', {}, L('Download ', 'ดาวน์โหลด ')), document.createTextNode(format));
         btn.addEventListener('click', function () {
           var c = Chart.getChart(canvas);
           if (!c) return;
           if (format === 'CSV') downloadCSV(c.exportContext.filename + '.csv', chartRows(c, c.exportContext));
-          else chartPNG(c, c.exportContext);
+          else downloadImage(chartPNG(c, c.exportContext), c.exportContext.filename);
         });
         tools.appendChild(btn);
       });
+      var share = el('button', { type: 'button', class: 'share-chart', title: L('Share as image', 'แชร์เป็นภาพ'),
+        'aria-label': L('Share as image', 'แชร์เป็นภาพ') }, L('Share', 'แชร์'));
+      share.onclick = function () {
+        var c = Chart.getChart(canvas);
+        if (c) previewImage(chartPNG(c, c.exportContext), c.exportContext.filename);
+      };
+      add(tools, share);
+      var expand = el('button', { type: 'button', class: 'expand-chart' }, L('Full screen', 'เต็มจอ'));
+      expand.onclick = function () { expandChart(canvas); };
+      tools.appendChild(expand);
       box.after(tools);
       var details = add(el('details', { class: 'chart-data' }), el('summary'), el('div', { class: 'table-wrap', tabindex: '0' }));
       tools.appendChild(details);
@@ -1255,7 +1476,7 @@
       return wrapLabel(label, Math.max(30, (canvas.parentNode.clientWidth - right) / 2 - 14)).length;
     }));
     canvas.parentNode.style.height = (36 + Math.max(30, 15 * maxLines + 6) * labels.length) + 'px';
-    charts[key] = new Chart(canvas, {
+    charts[key] = createChart(canvas, {
       type: 'bar', options: o, plugins: [barLabels],
       data: { labels: labels, datasets: [{ data: values, backgroundColor: color || css('--accent'), borderRadius: 4, borderSkipped: 'start', barPercentage: 0.72, categoryPercentage: 1 }] }
     });
@@ -1300,7 +1521,7 @@
       var on = trendIds(kind).indexOf(id) >= 0;
       var plus = el('button', { type: 'button', class: 'plus', 'data-id': id, 'aria-pressed': String(!!on), 'aria-label': L('Add ', 'เพิ่ม ') + nameFor(kind, id) + L(' to the trend chart', ' ลงกราฟเทรนด์') }, on ? '✓' : '＋');
       plus.addEventListener('click', function () { toggleTrendId(kind, id); });
-      add(td, plus, link(hrefFor(kind, id), nameFor(kind, id)));
+      add(td, favoriteButton(kind, id), plus, link(hrefFor(kind, id), nameFor(kind, id)));
       var move = '—';
       if (prevOk) {
         if (!prevRank[id]) move = L('New', 'ใหม่');
@@ -1318,7 +1539,7 @@
     box.textContent = '';
     box.closest('details').hidden = !ids.length;
     if (q) box.closest('details').open = true;
-    if (!trs.length && ids.length) box.appendChild(el('p', { class: 'note' }, L('No match for “', 'ไม่พบ “') + search.value.trim() + L('” in this area and period', '” ในพื้นที่และช่วงที่เลือก')));
+    if (!trs.length && ids.length) box.appendChild(el('p', { class: 'note empty-state' }, L('No match for “', 'ไม่พบ “') + search.value.trim() + L('” in this area and period', '” ในพื้นที่และช่วงที่เลือก')));
     if (trs.length) box.appendChild(table([['#', 1], [kind === 'b' ? L('Brand', 'ยี่ห้อ') : L('Model', 'รุ่น')], [L('Units', 'คัน'), 1], [L('Share', 'ส่วนแบ่ง'), 1], [priorText(months, 'title'), 1], [priorText(months, 'short'), 1], [L('Rank', 'อันดับ'), 1]], trs));
     }
     A.rankTable = renderRankTable; renderRankTable();
@@ -1343,6 +1564,103 @@
   }
 
   // Fastest growing and biggest declines: the same comparison, sorted both ways
+  function modelGains(cur, prev) {
+    var gains = {};
+    Object.keys(cur).forEach(function (id) {
+      var gain = cur[id] - (prev[id] || 0);
+      if (gain > 0) gains[id] = gain;
+    });
+    return gains;
+  }
+
+  // The overview chart can render even if the area breakdown is unavailable.
+  // Mini charts follow the selected months, even when the main chart is grouped by year.
+  function kpiTrend(box, href, values, months, percent) {
+    if (href && box.tagName !== 'A') {
+      var anchor = link(href, '', box.className);
+      anchor.append(...box.childNodes);
+      box.replaceWith(anchor);
+      box = anchor;
+    }
+    box.classList.add('kpi');
+    var points = values.filter(Number.isFinite);
+    if (points.length < 2) return box;
+    var low = Math.min(...points), high = Math.max(...points);
+    function svgNode(tag, attrs) {
+      var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+      return node;
+    }
+    var svg = svgNode('svg', { viewBox: '0 0 160 34', class: 'spark', role: 'img' });
+    var path = '', last;
+    values.forEach(function (v, i) {
+      if (!Number.isFinite(v)) return;
+      var x = 4 + 152 * i / (values.length - 1), y = high === low ? 17 : 29 - (v - low) * 24 / (high - low);
+      path += (Number.isFinite(values[i - 1]) ? 'L' : 'M') + x + ' ' + y;
+      last = svgNode('circle', { cx: x, cy: y, r: 3 });
+    });
+    function endpoint(i) {
+      return monthLabel(months[i]) + ' · ' + (values[i] === null ? '—' : percent ? values[i].toFixed(1) + '%' : fmt(values[i]));
+    }
+    var title = L('Monthly trend', 'แนวโน้มรายเดือน') + ' · ' + endpoint(0) + ' → ' + endpoint(values.length - 1);
+    svg.setAttribute('aria-label', title);
+    box.title = title;
+    svg.append(svgNode('path', { d: path }), last);
+    box.appendChild(svg);
+    return box;
+  }
+  function monthlyKpis(idx, months, cats, brand, model) {
+    var mix = months.map(function (p) { return fuelMix(idx, [p], cats); });
+    var totals = mix.map(sumValues);
+    function series(kind, id) {
+      return id ? months.map(function (p) {
+        var record = idx[p] && idx[p][kind] && idx[p][kind][id];
+        return cats.reduce(function (s, c) { return s + (record && record[c] || 0); }, 0);
+      }) : [];
+    }
+    return [totals, mix.map(function (m, i) { return totals[i] ? 100 * m.bev / totals[i] : null; }),
+      series('b', brand), series('m', model)];
+  }
+  function renderInsights(token) {
+    var root = document.getElementById('insights');
+    root.replaceChildren(el('span', { class: 'status loading' }, L('Loading insights…', 'กำลังโหลดสรุปข้อมูล…')));
+    loadArea(areaKey(M.area)).then(function (idx) {
+      if (token !== A.token) return;
+      var months = selectedMonths(), cats = selCats(), unit = L(' units', ' คัน');
+      var brands = sumById(idx, 'b', months, cats), brand = sortedIds(brands)[0];
+      var comparable = priorOk(months);
+      var gains = comparable ? modelGains(sumById(idx, 'm', months, cats), sumById(idx, 'm', priorMonths(months), cats)) : {};
+      var model = sortedIds(gains)[0];
+      var fuels = fuelMix(idx, months, cats), total = sumValues(fuels);
+      var empty = L('No data for these filters', 'ไม่มีข้อมูลตามตัวกรองนี้');
+      var trends = monthlyKpis(idx, months, cats, brand, model);
+      function insight(icon, label, value, detail, href) {
+        var box = el(href ? 'a' : 'div', { class: 'insight' });
+        if (href) box.href = href;
+        var svg = document.querySelector('[data-nav="' + icon + '"] svg').cloneNode(true);
+        add(box, add(el('span', { class: 'label' }), svg, document.createTextNode(label)),
+          el('strong', {}, value), el('span', { class: 'note' }, detail));
+        var index = icon === 'ranking' ? 2 : icon === 'trends' ? 3 : 1;
+        return kpiTrend(box, href, trends[index], months, index === 1);
+      }
+      root.replaceChildren(
+        insight('ranking', L('Top brand', 'ยี่ห้ออันดับหนึ่ง'), brand ? brandLabel(brand) : '—',
+          brand ? fmt(brands[brand]) + unit : empty, brand && hrefFor('b', brand)),
+        insight('trends', L('Largest model gain', 'รุ่นที่เพิ่มขึ้นมากที่สุด'), model ? modelName(model) : '—',
+          model ? '+' + fmt(gains[model]) + unit + ' · ' + priorText(months, 'short')
+            : comparable ? L('No model gained units', 'ไม่มีรุ่นที่มียอดเพิ่มขึ้น') : L('No comparable period', 'ไม่มีข้อมูลช่วงเปรียบเทียบ'),
+          model && hrefFor('m', model)),
+        insight('powertrain', L('Battery electric share', 'สัดส่วนรถไฟฟ้าล้วน (BEV)'), total ? (100 * fuels.bev / total).toFixed(1) + '%' : '—',
+          total ? fmt(fuels.bev) + unit : empty, '#/powertrain' + filterQuery()));
+    }).catch(function (error) {
+      if (token !== A.token) return;
+      var retry = el('button', { type: 'button', class: 'btn' }, L('Retry', 'ลองอีกครั้ง'));
+      retry.onclick = function () { renderInsights(token); };
+      root.replaceChildren(el('span', { class: 'status error' }, L('Could not load insights', 'โหลดสรุปข้อมูลไม่สำเร็จ')), retry);
+      console.error(error);
+    });
+  }
+
   function renderHotCard(idx) {
     var cats = selCats(), months = selectedMonths(), cur, prev, label, all = okPeriods();
     if (A.hot === 'yoy') {
@@ -1362,8 +1680,7 @@
       Object.assign(document.getElementById(key + 'Chart').dataset, { dimension: 'model',
         unit: key === 'hot' ? 'increase' : 'decrease', exportFrom: months[0], exportTo: months[months.length - 1], exportNote: label });
     });
-    var gains = {}, losses = {};
-    Object.keys(cur).forEach(function (id) { var g = cur[id] - (prev[id] || 0); if (g > 0) gains[id] = g; });
+    var gains = modelGains(cur, prev), losses = {};
     Object.keys(prev).forEach(function (id) { var d = prev[id] - (cur[id] || 0); if (d > 0) losses[id] = d; });
     var top = sortedIds(gains).slice(0, 10), drop = sortedIds(losses).slice(0, 10);
     document.getElementById('hotNote').textContent = label + L(' · ranked by units gained (not %, so small bases do not look huge) · registrations, not sales', ' · เรียงตามจำนวนคันที่เพิ่มขึ้น (ไม่ใช่ % เพื่อไม่ให้รุ่นฐานเล็กดูโตเกินจริง) · ยอดจดทะเบียน ไม่ใช่ยอดขาย');
@@ -1391,7 +1708,7 @@
         return '+' + fmt(gains[id]) + L(' units · ', ' คัน · ') + (p ? (p * 10 < cur[id] ? L('>10×', '>10 เท่า') : pctText(100 * gains[id] / p)) : L('New', 'ใหม่')) + L(' · total ', ' · รวม ') + fmt(cur[id]);
       }),
       function (i) { location.hash = '#/model/' + top[i] + filterQuery(); },
-      top.map(function (id) { return '+' + fmt(gains[id]) + (prev[id] ? '' : L(' · new', ' · ใหม่')); }));
+      top.map(function (id) { return '+' + fmt(gains[id]) + (prev[id] ? '' : L(' · new', ' · ใหม่')); }), css('--up'));
   }
   function hotEmpty(msg, key) {
     key = key || 'hot';
@@ -1469,7 +1786,6 @@
   function buildControlsOnce() {
     if (D.controlsBuilt) return;
     D.controlsBuilt = true;
-    buildMarketControls();
     buildHomeControls();
   }
 
@@ -1510,8 +1826,22 @@
     M.metric = P.metric === 'percap' ? 'percap' : 'units';
   }
   function syncHash() {
+    renderFilterChips();
     var base = (location.hash || '#/').split('?')[0];
     var query = new URLSearchParams(D.page === 'data' ? '' : filterQuery());
+    if (D.page === 'periods' || D.page === 'report') {
+      Object.keys(analysis).forEach(function (key) { query.set(key, analysis[key]); });
+    }
+    if (D.page === 'analytics') analyticsParams(query, marketView.view);
+    if (D.page === 'ev') {
+      if (evMode !== 'share') query.set('mode', evMode);
+      if (evMode === 'battle') query.set('brands', evPair.join(','));
+    }
+    if (D.page === 'costs' && Object.hasOwn(D.modelInfo, costModel)) query.set('car', costModel);
+    if (D.page === 'dashboard') query.set('charts', layout.join(','));
+    if (D.page === 'finder') Object.keys(finder).forEach(function (key) {
+      if (finder[key]) query.set(key, finder[key]);
+    });
     if (D.page === 'ranking') query.set('rank', A.kind === 'm' ? 'model' : 'brand');
     if (D.page === 'prices') {
       if (budget.band !== 'all') query.set('band', budget.band);
@@ -1521,14 +1851,539 @@
     var want = base + '?' + query;
     if (want !== location.hash) {
       history.replaceState(null, '', want);
-      document.getElementById('shareLink').textContent = L('Copy link to this view', 'คัดลอกลิงก์มุมมองนี้');
+      document.getElementById('shareLink').classList.remove('copied');
+      document.querySelector('#shareLink span').textContent = L('Copy link to this view', 'คัดลอกลิงก์มุมมองนี้');
     }
   }
+
+  // Independent calendar windows, restricted to completed months.
+  var analysis;
+  function analysisDefaults(page) {
+    var ps = okPeriods(), end = ps.length - 1;
+    if (page === 'report') return { month: ps[end] };
+    return { a1: ps[Math.max(0, end - 23)], a2: ps[Math.max(0, end - 12)],
+      b1: ps[Math.max(0, end - 11)], b2: ps[end], kind: 'b', sort: 'units' };
+  }
+  function readAnalysis(page, query) {
+    analysis = analysisDefaults(page);
+    var ps = okPeriods();
+    Object.keys(analysis).forEach(function (key) {
+      var choices = key === 'kind' ? ['b', 'm'] : key === 'sort' ? ['units', 'pct'] : ps;
+      if (choices.includes(query.get(key))) analysis[key] = query.get(key);
+    });
+    if (page === 'periods') ['a', 'b'].forEach(function (k) {
+      if (analysis[k + 1] > analysis[k + 2]) analysis[k + 2] = analysis[k + 1];
+    });
+  }
+  function monthField(key, label, idx) {
+    var select = el('select', { id: 'period-' + key });
+    if (key !== 'month') select.setAttribute('aria-label', key[0].toUpperCase() + ' · ' + label);
+    okPeriods().reverse().forEach(function (p) { select.add(new Option(monthLabel(p, true), p)); });
+    select.value = analysis[key];
+    select.onchange = function () {
+      analysis[key] = select.value;
+      if (key === 'month') renderReport(idx);
+      else {
+        var k = key[0];
+        if (analysis[k + 1] > analysis[k + 2]) analysis[k + (key[1] === '1' ? 2 : 1)] = select.value;
+        renderPeriods(idx);
+      }
+      syncHash();
+      document.getElementById(select.id).focus({ preventScroll: true });
+    };
+    return add(el('label', { class: 'field' }, label), select);
+  }
+  function periodHref(kind, id, months) {
+    var q = new URLSearchParams(filterQuery());
+    q.set('range', 'custom'); q.set('from', months[0]); q.set('to', months[months.length - 1]);
+    return hrefFor(kind, id).split('?')[0] + '?' + q;
+  }
+  function periodLink(kind, id, months) { return link(periodHref(kind, id, months), nameFor(kind, id)); }
+  function rate(now, base) { return base ? 100 * (now - base) / base : null; }
+  function signedUnits(n) { return (n > 0 ? '+' : '') + fmt(n); }
+  function shareText(n, total) { return total ? (100 * n / total).toFixed(1) + '%' : '—'; }
+  // Advanced analytics always use complete calendar months. Brand totals include
+  // vehicles whose model is not identified, so they are the market denominator.
+  var analyticsViews = {
+    summary: L('Market insights', 'สรุปตลาด'),
+    share: L('Share change', 'ส่วนแบ่งที่เปลี่ยนไป'),
+    heat: L('Monthly heatmap', 'ฮีตแมปรายเดือน'),
+    trend: L('Trend explorer', 'แนวโน้ม'),
+    areas: L('Compare provinces', 'เทียบจังหวัด')
+  };
+  var marketView;
+  function readAnalytics(q) {
+    var kind = q.get('kind') === 'm' ? 'm' : 'b';
+    marketView = {
+      view: Object.hasOwn(analyticsViews, q.get('view')) ? q.get('view') : 'summary',
+      kind: kind, item: cmpKnown(kind, q.get('item')) ? q.get('item') : '',
+      other: Object.hasOwn(D.provinceInfo, q.get('other')) ? q.get('other') : '',
+      scale: q.get('scale') === 'row' ? 'row' : 'all'
+    };
+  }
+  function peerProvince() {
+    var base = areaKey(M.area);
+    if (marketView.other && marketView.other !== base) return marketView.other;
+    return base === 'TH-10' ? 'TH-50' : 'TH-10';
+  }
+  function analyticsParams(q, view) {
+    q.set('view', view);
+    if (marketView.kind === 'm') q.set('kind', 'm');
+    if ((view === 'trend' || view === 'heat') && marketView.item) q.set('item', marketView.item);
+    if (view === 'areas') q.set('other', peerProvince());
+    if (view === 'heat' && marketView.scale === 'row') q.set('scale', 'row');
+    return q;
+  }
+  function analyticsLink(view) {
+    return '#/analytics?' + analyticsParams(new URLSearchParams(filterQuery()), view);
+  }
+  function marketSlice(idx, months, cats, kind) {
+    var brands = sumById(idx, 'b', months, cats);
+    return { counts: kind === 'b' ? brands : sumById(idx, 'm', months, cats), total: sumValues(brands) };
+  }
+  function concentration(market) {
+    if (!market.total) return null;
+    var shares = sortedIds(market.counts).map(function (id) { return 100 * market.counts[id] / market.total; });
+    function top(n) { return shares.slice(0, n).reduce(function (a, x) { return a + x; }, 0); }
+    return { top3: top(3), top5: top(5), hhi: shares.reduce(function (a, x) { return a + x * x; }, 0) };
+  }
+  function shareChanges(a, b) {
+    if (!a.total || !b.total) return [];
+    return Object.keys({ ...a.counts, ...b.counts }).map(function (id) {
+      var x = a.counts[id] || 0, y = b.counts[id] || 0;
+      return { id: id, x: x, y: y, delta: 100 * (y / b.total - x / a.total) };
+    }).sort(function (l, r) { return r.delta - l.delta || r.y - l.y; });
+  }
+  function pointLabel(n) {
+    return (n >= .005 ? '+' : '') + (Math.abs(n) < .005 ? 0 : n).toFixed(2) + L(' pp', ' จุด');
+  }
+  function shareBoard(kind, a, b, labels, href) {
+    var changes = shareChanges(a, b);
+    if (!changes.length) return el('p', { class: 'note empty-state' }, L('Both sides need registrations to calculate shares.', 'ต้องมียอดจดทะเบียนทั้งสองฝั่งจึงจะคำนวณส่วนแบ่งได้'));
+    var rows = changes.map(function (r) {
+      var delta = el('td', { class: 'n ' + (r.delta >= .005 ? 'up' : r.delta <= -.005 ? 'down' : '') }, pointLabel(r.delta));
+      return add(el('tr'), add(el('td'), link(href(r.id), nameFor(kind, r.id))),
+        el('td', { class: 'n' }, fmt(r.x)), el('td', { class: 'n' }, (100 * r.x / a.total).toFixed(2) + '%'),
+        el('td', { class: 'n' }, fmt(r.y)), el('td', { class: 'n' }, (100 * r.y / b.total).toFixed(2) + '%'), delta);
+    });
+    var units = L(' · units', ' · คัน');
+    return add(el('div', { class: 'table-wrap stick-first' }), table([[kind === 'b' ? L('Brand', 'ยี่ห้อ') : L('Model', 'รุ่นรถ')],
+      [labels[0] + units, 1], [labels[0] + ' %', 1], [labels[1] + units, 1], [labels[1] + ' %', 1],
+      [L('Share Δ (pp)', 'ผลต่าง (จุดเปอร์เซ็นต์)'), 1]], rows));
+  }
+  function marketLine(box, title, months, series, unit, note) {
+    var canvas = el('canvas', { id: 'marketAnalysisChart', 'aria-label': title, 'data-unit': unit, 'data-export-note': note });
+    add(box, add(el('div', { class: 'chart-box' }), canvas));
+    var options = baseOptions();
+    options.plugins.legend.display = series.length > 1;
+    charts.analytics = createChart(canvas, { type: 'line', options: options, data: {
+      labels: months.map(function (p) { return monthLabel(p); }),
+      datasets: series.map(function (s, i) {
+        var color = i === 0 ? css('--primary') : seriesColor(i === 1 ? 0 : i);
+        return { label: s[0], data: s[1], borderColor: color, backgroundColor: color,
+          borderWidth: i ? 2 : 2.5, pointRadius: months.length > 30 ? 1 : 3 };
+      })
+    } });
+  }
+  function renderMarketSummary(root, idx, months, cats, current, previous) {
+    var now = concentration(current), old = previous && concentration(previous);
+    if (!now) return add(root, el('p', { class: 'note empty-state' }, L('No registrations in this selection.', 'ไม่มียอดจดทะเบียนตามตัวกรองนี้')));
+    var monthly = months.map(function (p) { return marketSlice(idx, [p], cats, 'b'); });
+    var peak = monthly.reduce(function (best, x, i) { return x.total > monthly[best].total ? i : best; }, 0);
+    var top = sortedIds(current.counts)[0], notes = card(L('Automated insights', 'ข้อสังเกตจากข้อมูล'), '', filterText());
+    var list = el('ul', { class: 'market-notes' });
+    var unit = L(' registrations', ' คัน');
+    var change = old ? ' · ' + pctText(rate(current.total, previous.total)) + ' ' + priorText(months, 'short') : '';
+    add(list, el('li', {}, L('Total · ', 'จดทะเบียนรวม ') + fmt(current.total) + unit + change),
+      el('li', {}, brandLabel(top) + L(' leads with ', ' มียอดสูงสุด ') + fmt(current.counts[top]) + unit +
+        L(' or ', ' คิดเป็น ') + shareText(current.counts[top], current.total) + L(' of the market', ' ของตลาด')));
+    if (months.length > 1) add(list, el('li', {}, L('Peak month · ', 'เดือนที่มียอดสูงสุดคือ ') + monthLabel(months[peak], true) + ' · ' + fmt(monthly[peak].total) + unit));
+    if (old) {
+      var gains = shareChanges(previous, current);
+      [gains[0], gains[gains.length - 1]].forEach(function (r) {
+        if (Math.abs(r.delta) >= .005) add(list, add(el('li'), link(hrefFor('b', r.id), brandLabel(r.id)),
+          document.createTextNode((r.delta > 0 ? L(' gained the most share · ', ' มีส่วนแบ่งเพิ่มขึ้นมากที่สุด ') :
+            L(' lost the most share · ', ' มีส่วนแบ่งลดลงมากที่สุด ')) + pointLabel(r.delta) + ' · ' + priorText(months, 'short'))));
+      });
+    }
+    var bev = fuelMix(idx, months, cats).bev;
+    add(list, add(el('li'), link('#/ev' + filterQuery(), L('Battery electric vehicles', 'รถไฟฟ้าล้วน')),
+      document.createTextNode(' · ' + fmt(bev) + unit + L(' or ', ' คิดเป็น ') + shareText(bev, current.total) + L(' of the market', ' ของตลาด'))));
+    add(root, add(notes, list, link(analyticsLink('share'), L('Explore share changes →', 'ดูการเปลี่ยนแปลงส่วนแบ่ง →'), 'btn')));
+    var title = L('Market concentration', 'การกระจุกตัวของตลาด');
+    var box = card(title, '', L('By registered brand. Top 3 and Top 5 are combined shares. HHI sums squared percentage shares across all brands (maximum 10,000). Higher values mean more concentration.',
+      'นับตามยี่ห้อที่จดทะเบียน Top 3 และ Top 5 คือส่วนแบ่งรวมของยี่ห้ออันดับต้น ส่วน HHI คือผลรวมกำลังสองของส่วนแบ่งทุกยี่ห้อในหน่วยเปอร์เซ็นต์ ค่าสูงสุด 10,000 ยิ่งสูงยิ่งกระจุกตัว'));
+    var tiles = el('div', { class: 'tiles' });
+    [['top3', 'Top 3'], ['top5', 'Top 5'], ['hhi', 'HHI']].forEach(function (pair) {
+      var k = pair[0], hhi = k === 'hhi', diff = old && now[k] - old[k];
+      add(tiles, tile(pair[1], hhi ? fmt(Math.round(now[k])) : now[k].toFixed(2) + '%',
+        old ? (hhi ? signedUnits(Math.round(diff)) : pointLabel(diff)) + ' · ' + priorText(months, 'short') : L('No comparable base', 'ไม่มีฐานเปรียบเทียบ')));
+    });
+    add(root, add(box, tiles, el('h3', {}, L('Monthly HHI', 'HHI รายเดือน'))));
+    marketLine(box, L('Monthly HHI by brand', 'การกระจุกตัวรายเดือนตามยี่ห้อ'), months, [['HHI', monthly.map(function (m) {
+      var c = concentration(m); return c && Math.round(c.hhi);
+    })]], 'hhi', L('By registered brand', 'ตามยี่ห้อที่จดทะเบียน'));
+  }
+
+  function marketPicker(ids, kind, label, empty, key, onPick) {
+    var select = el('select', { id: key });
+    select.add(new Option(empty, ''));
+    ids.slice().sort(function (a, b) { return nameFor(kind, a).localeCompare(nameFor(kind, b), LANG); })
+      .forEach(function (id) { select.add(new Option(nameFor(kind, id), id)); });
+    select.value = marketView.item;
+    select.onchange = function () { marketView.item = select.value; onPick(key); };
+    return add(el('label', { class: 'field' }, label), select);
+  }
+  function renderMarketHeat(box, idx, months, cats, ids, kind, refresh) {
+    var per = months.map(function (p) { return sumById(idx, kind, [p], cats); });
+    var top = ids.slice(0, 20);
+    if (marketView.item && !top.includes(marketView.item)) top.unshift(marketView.item);
+    var rowMode = marketView.scale === 'row';
+    var scale = el('select', { id: 'heatScale' });
+    scale.add(new Option(L('Entire table', 'ทั้งตาราง'), 'all'));
+    scale.add(new Option(L('Within each row', 'แยกแต่ละแถว'), 'row'));
+    scale.value = marketView.scale;
+    scale.onchange = function () { marketView.scale = scale.value; refresh('heatScale'); };
+    add(box, add(el('div', { class: 'controls' }), marketPicker(ids, kind, L('Highlight', 'เน้นรายการ'), L('Top 20', '20 อันดับแรก'), 'heatPick', refresh),
+      add(el('label', { class: 'field' }, L('Color scale', 'เทียบสี')), scale)),
+      el('p', { class: 'note' }, L('Monthly registrations · Top 20 by total, plus any highlighted item. Darker orange means more vehicles. Select a name to open its moving averages.',
+        'ยอดรายเดือนของ 20 อันดับแรกตามยอดรวม และรายการที่เลือกเพิ่ม สีส้มยิ่งเข้มยิ่งมียอดสูง กดชื่อเพื่อดูค่าเฉลี่ยเคลื่อนที่')));
+    var max = Math.max(1, ...per.map(function (m) { return Math.max(...top.map(function (id) { return m[id] || 0; })); }));
+    var rows = top.map(function (id) {
+      var values = per.map(function (m) { return m[id] || 0; });
+      var peak = rowMode ? Math.max(1, ...values) : max;
+      var tr = el('tr', { class: id === marketView.item ? 'highlight' : '' });
+      var q = analyticsParams(new URLSearchParams(filterQuery()), 'trend');
+      q.set('item', id);
+      add(tr, add(el('td'), link('#/analytics?' + q, nameFor(kind, id))));
+      values.forEach(function (v, i) {
+        var cell = heatCell(fmt(v), v ? 8 + 84 * Math.sqrt(v / peak) : 0);
+        cell.title = nameFor(kind, id) + ' · ' + monthLabel(months[i], true) + ' · ' + fmt(v);
+        add(tr, cell);
+      });
+      return tr;
+    });
+    var head = [[kind === 'b' ? L('Brand', 'ยี่ห้อ') : L('Model', 'รุ่นรถ')]].concat(months.map(function (p) { return [monthLabel(p), 1]; }));
+    add(box, add(el('div', { class: 'table-wrap stick-first market-heat' }), table(head, rows)));
+  }
+  function renderMovingAverage(box, idx, months, cats, ids, kind, refresh) {
+    var item = marketView.item, label = item ? nameFor(kind, item) : L('Whole market', 'รวมทั้งตลาด');
+    add(box, marketPicker(ids, kind, L('Monthly registrations', 'ยอดจดทะเบียนรายเดือน'), L('Whole market', 'รวมทั้งตลาด'), 'trendPick', refresh));
+    var history = {};
+    okPeriods().filter(function (p) { return p >= shiftMonth(months[0], -11) && p <= months[months.length - 1]; }).forEach(function (p) {
+      var counts = sumById(idx, item ? kind : 'b', [p], cats);
+      history[p] = item ? counts[item] || 0 : sumValues(counts);
+    });
+    var series = [[label, months.map(function (p) { return history[p]; })]];
+    var tiles = el('div', { class: 'tiles' });
+    [3, 6, 12].forEach(function (n) {
+      var values = months.map(function (p) {
+        var sum = 0;
+        for (var i = 0; i < n; i++) {
+          var value = history[shiftMonth(p, -i)];
+          if (value === undefined) return null;
+          sum += value;
+        }
+        return +(sum / n).toFixed(1);
+      });
+      var text = n + L('-month MA', ' เดือน'), last = values[values.length - 1];
+      series.push([text, values]);
+      add(tiles, tile(text, last === null ? '—' : fmt(last), monthLabel(months[months.length - 1], true)));
+    });
+    var note = L('Trailing averages include the current month and earlier months even outside the selected range. Incomplete windows are blank.',
+      'ค่าเฉลี่ยย้อนหลังรวมเดือนที่แสดงและเดือนก่อนหน้า แม้อยู่นอกช่วงที่เลือก เว้นว่างเมื่อมีข้อมูลไม่ครบช่วง');
+    add(box, tiles, el('p', { class: 'note' }, note));
+    marketLine(box, label + L(' · Moving averages', ' · ค่าเฉลี่ยเคลื่อนที่'), months, series, 'registrations', note);
+  }
+
+  function renderAreaComparison(box, current, months, cats, kind) {
+    var a = el('select', { id: 'areaBase' }), b = el('select', { id: 'areaPeer' });
+    a.add(new Option(L('Whole country', 'ทั้งประเทศ'), 'all'));
+    if (M.area !== 'all' && !M.area.startsWith('prov:') && M.area !== 'bkk') a.add(new Option(areaLabel(M.area), M.area));
+    Object.keys(D.provinceInfo).sort(function (x, y) { return provName(x).localeCompare(provName(y), LANG); }).forEach(function (iso) {
+      a.add(new Option(provName(iso), iso === 'TH-10' ? 'bkk' : 'prov:' + iso));
+      if (iso !== areaKey(M.area)) b.add(new Option(provName(iso), iso));
+    });
+    a.value = areaKey(M.area) === 'TH-10' ? 'bkk' : M.area;
+    b.value = peerProvince();
+    a.onchange = function () { M.area = a.value; renderExplorer(); };
+    b.onchange = function () {
+      marketView.other = b.value;
+      syncHash();
+      document.querySelector('#analyticsNav [aria-current]').href = analyticsLink('areas');
+      loadPeer();
+    };
+    var result = el('div', { id: 'areaComparison' });
+    add(box, add(el('div', { class: 'controls' }), add(el('label', { class: 'field' }, L('A · Filter area', 'A · พื้นที่ในตัวกรอง')), a),
+      add(el('label', { class: 'field' }, L('B · Compare with', 'B · เทียบกับ')), b)), result);
+    function loadPeer() {
+      var iso = b.value, token = A.token;
+      result.replaceChildren(el('p', { class: 'status loading', role: 'status' }, L('Loading province…', 'กำลังโหลดข้อมูลจังหวัด…')));
+      loadArea(iso).then(function (peer) {
+        if (iso !== b.value || token !== A.token || !result.isConnected) return;
+        var other = marketSlice(peer, months, cats, kind);
+        var changes = shareChanges(current, other);
+        var tiles = el('div', { class: 'tiles' });
+        [current, other].forEach(function (m, i) {
+          var id = sortedIds(m.counts)[0];
+          add(tiles, tile((i ? 'B · ' + provName(iso) : 'A · ' + areaLabel(M.area)),
+            id ? nameFor(kind, id) : '—', id ? fmt(m.counts[id]) + L(' units · ', ' คัน · ') + shareText(m.counts[id], m.total) : ''));
+        });
+        var best = changes[0];
+        if (best && best.delta >= .005) add(tiles, tile(L('Largest share advantage in B', 'ส่วนแบ่งใน B สูงกว่า A มากที่สุด'), nameFor(kind, best.id), pointLabel(best.delta)));
+        result.replaceChildren(tiles, el('p', { class: 'note' }, L('Leaders by registrations in each area. The difference is B minus A in percentage points. Names open details for B.',
+          'แสดงอันดับหนึ่งตามยอดจดทะเบียนในแต่ละพื้นที่ ผลต่างคือส่วนแบ่ง B ลบ A ในหน่วยจุดเปอร์เซ็นต์ กดชื่อเพื่อดูข้อมูลในพื้นที่ B')),
+          shareBoard(kind, current, other, ['A', 'B'], function (id) {
+            var q = new URLSearchParams(filterQuery());
+            q.set('area', 'prov:' + iso);
+            return hrefFor(kind, id).split('?')[0] + '?' + q;
+          }));
+      }).catch(function (err) {
+        if (iso !== b.value || token !== A.token || !result.isConnected) return;
+        var retry = el('button', { type: 'button', class: 'btn' }, L('Retry', 'ลองอีกครั้ง'));
+        retry.onclick = loadPeer;
+        result.replaceChildren(el('p', { class: 'status error', role: 'alert' }, L('Could not load ', 'โหลดข้อมูลไม่สำเร็จ · ') + provName(iso)), retry);
+        console.error(err);
+      });
+    }
+    loadPeer();
+  }
+
+  function renderAnalytics(idx) {
+    destroyCharts('analytics');
+    var root = document.getElementById('analyticsBody'), nav = document.getElementById('analyticsNav');
+    var view = marketView.view, kind = view === 'summary' ? 'b' : marketView.kind;
+    var months = selectedMonths(), cats = selCats(), current = marketSlice(idx, months, cats, kind);
+    var ids = sortedIds(current.counts);
+    var inactive = (view === 'trend' || view === 'heat') && marketView.item && !ids.includes(marketView.item);
+    if (inactive) ids.push(marketView.item);
+    nav.replaceChildren();
+    Object.keys(analyticsViews).forEach(function (key) {
+      var a = link(analyticsLink(key), analyticsViews[key]);
+      if (view === key) a.setAttribute('aria-current', 'page');
+      add(nav, a);
+    });
+    root.replaceChildren();
+    var previous = (view === 'share' || view === 'summary') && priorOk(months) && marketSlice(idx, priorMonths(months), cats, kind);
+    if (view === 'summary') return renderMarketSummary(root, idx, months, cats, current, previous);
+    var box = card(analyticsViews[view], '', filterText());
+    add(root, box);
+    function refresh(id) {
+      syncHash();
+      renderAnalytics(idx);
+      document.getElementById(id).focus({ preventScroll: true });
+    }
+    var segment = el('div', { class: 'seg', role: 'group', 'aria-label': L('Brand or model', 'ยี่ห้อหรือรุ่นรถ') });
+    ['b', 'm'].forEach(function (k) {
+      var btn = el('button', { type: 'button', id: 'marketKind-' + k, 'aria-pressed': kind === k }, k === 'b' ? L('Brand', 'ยี่ห้อ') : L('Model', 'รุ่นรถ'));
+      btn.onclick = function () {
+        if (k === marketView.kind) return;
+        marketView.kind = k; marketView.item = ''; refresh(btn.id);
+      };
+      add(segment, btn);
+    });
+    add(box.head, segment);
+    if (kind === 'm') add(box, el('p', { class: 'note' }, L('Only matched models appear. Shares use all registrations, including unmatched vehicles.',
+      'แสดงเฉพาะรุ่นที่จับคู่ได้ ส่วนแบ่งคิดจากยอดทั้งหมดรวมคันที่ยังระบุรุ่นไม่ได้')));
+    if (inactive) add(box, el('p', { class: 'note empty-state' }, nameFor(kind, marketView.item) +
+      L(' has no matching registrations for these filters.', ' ไม่พบยอดจดทะเบียนตามตัวกรองนี้')));
+    if (view === 'areas') return renderAreaComparison(box, current, months, cats, kind);
+    if (view === 'share') {
+      if (previous) {
+        var pm = priorMonths(months);
+        add(box, el('p', { class: 'note' }, 'A · ' + monthLabel(pm[0], true) + ' – ' + monthLabel(pm[pm.length - 1], true) +
+          '   /   B · ' + monthLabel(months[0], true) + ' – ' + monthLabel(months[months.length - 1], true) +
+          L(' · B minus A in percentage points', ' · ผลต่าง B ลบ A ในหน่วยจุดเปอร์เซ็นต์')),
+          shareBoard(kind, previous, current, ['A', 'B'], function (id) { return hrefFor(kind, id); }));
+      } else add(box, el('p', { class: 'note empty-state' }, L('The comparison period is outside the data. Choose a shorter range or select two periods.',
+        'ข้อมูลไม่ครอบคลุมช่วงเปรียบเทียบ ลองเลือกช่วงสั้นลงหรือกำหนดช่วงเอง')));
+      var q = new URLSearchParams(filterQuery());
+      q.set('kind', kind); q.set('b1', months[0]); q.set('b2', months[months.length - 1]);
+      if (previous) { q.set('a1', pm[0]); q.set('a2', pm[pm.length - 1]); }
+      add(box, link('#/periods?' + q, L('Compare custom periods →', 'กำหนดสองช่วงเวลาเอง →'), 'btn'));
+    } else if (view === 'trend') renderMovingAverage(box, idx, months, cats, ids, kind, refresh);
+    else if (ids.length) renderMarketHeat(box, idx, months, cats, ids, kind, refresh);
+    else add(box, el('p', { class: 'note empty-state' }, L('No matching registrations', 'ไม่มีข้อมูลตามตัวกรองนี้')));
+  }
+
+  function renderPeriods(idx) {
+    var root = document.getElementById('periods'), cats = selCats(), ps = okPeriods();
+    var overview = card(L('Period comparison', 'เปรียบเทียบช่วงเวลา'), '', filterText());
+    var ranges = el('div', { class: 'two' });
+    function period(k, title) {
+      var months = ps.filter(function (p) { return p >= analysis[k + 1] && p <= analysis[k + 2]; });
+      var fuels = fuelMix(idx, months, cats), total = sumValues(fuels);
+      var box = tile(title, fmt(total) + L(' units', ' คัน'), months.length + L(' months · ', ' เดือน · ') +
+        fmt(Math.round(total / months.length)) + L(' per month', ' คัน/เดือน'));
+      add(ranges, add(box, add(el('div', { class: 'controls' }),
+        monthField(k + 1, L('From', 'จาก'), idx), monthField(k + 2, L('To', 'ถึง'), idx))));
+      return { months: months, total: total, bev: fuels.bev };
+    }
+    var a = period('a', L('A · Baseline', 'A · ช่วงฐาน')), b = period('b', L('B · Comparison', 'B · ช่วงเปรียบเทียบ'));
+    add(overview, ranges, add(el('div', { class: 'tiles' }),
+      tile(L('Change (B − A)', 'ผลต่าง (B − A)'), signedUnits(b.total - a.total), pctText(rate(b.total, a.total))),
+      tile(L('Monthly average change', 'ค่าเฉลี่ยต่อเดือนเปลี่ยนไป'), pctText(rate(b.total / b.months.length, a.total / a.months.length)), L('B compared with A', 'B เทียบกับ A')),
+      tile(L('BEV share · B', 'สัดส่วน BEV · B'), shareText(b.bev, b.total), 'A · ' + shareText(a.bev, a.total))));
+    if (a.months.length !== b.months.length) add(overview, el('p', { class: 'note' },
+      L('Periods differ in length. Rankings compare totals. Use monthly averages for a like-for-like comparison.', 'ช่วงเวลายาวไม่เท่ากัน อันดับด้านล่างเทียบยอดรวม ควรดูค่าเฉลี่ยต่อเดือนประกอบ')));
+    var movers = card(L('Market movers', 'อันดับการเปลี่ยนแปลง'), '', L('Top 10 by change from A to B. Zero baselines are excluded from % rankings.', '10 อันดับจาก A ไป B การจัดอันดับตาม % จะไม่รวมรายการที่ช่วง A มียอดเป็นศูนย์'));
+    var shareBox = card(L('Share change', 'ส่วนแบ่งที่เปลี่ยนไป'), '', L('B minus A in percentage points, using all registrations as the base.',
+      'ส่วนแบ่ง B ลบ A ในหน่วยจุดเปอร์เซ็นต์ คำนวณจากยอดจดทะเบียนทั้งหมดในแต่ละช่วง'));
+    var shareList = el('div');
+    add(shareBox, shareList);
+    function toggle(key, labels, label) {
+      var group = el('div', { class: 'seg', role: 'group', 'aria-label': label });
+      Object.keys(labels).forEach(function (value) {
+        var btn = el('button', { type: 'button', 'aria-pressed': analysis[key] === value }, labels[value]);
+        btn.onclick = function () {
+          analysis[key] = value;
+          Array.from(group.children).forEach(function (c) { c.setAttribute('aria-pressed', c === btn); });
+          syncHash(); update();
+        };
+        add(group, btn);
+      });
+      return group;
+    }
+    var labels = { b: L('Brand', 'ยี่ห้อ'), m: L('Model', 'รุ่นรถ') }, lists = el('div', { class: 'two' });
+    add(movers, add(el('div', { class: 'controls' }), toggle('kind', labels, L('Group by', 'จัดกลุ่ม')),
+      toggle('sort', { units: L('Units', 'จำนวนคัน'), pct: '%' }, L('Rank by', 'เรียงตาม'))), lists);
+    function update() {
+      var kind = analysis.kind, prev = sumById(idx, kind, a.months, cats), cur = sumById(idx, kind, b.months, cats);
+      shareBox.querySelector('h2').textContent = L('Share change · ', 'ส่วนแบ่งที่เปลี่ยนไป · ') + labels[kind];
+      shareList.replaceChildren(shareBoard(kind, { counts: prev, total: a.total }, { counts: cur, total: b.total },
+        ['A', 'B'], function (id) { return periodHref(kind, id, b.months); }));
+      var rows = Object.keys(Object.assign({}, prev, cur)).map(function (id) {
+        var x = prev[id] || 0, y = cur[id] || 0;
+        return { id: id, x: x, y: y, units: y - x, pct: rate(y, x) };
+      });
+      lists.replaceChildren();
+      [1, -1].forEach(function (dir) {
+        var best = rows.filter(function (r) { return dir * r[analysis.sort] > 0; })
+          .sort(function (x, y) { return dir * (y[analysis.sort] - x[analysis.sort] || y.units - x.units); }).slice(0, 10);
+        var cls = dir > 0 ? 'up' : 'down';
+        var box = add(el('div'), el('h3', { class: cls }, dir > 0 ? L('Biggest gains', 'เพิ่มขึ้นมากที่สุด') : L('Biggest declines', 'ลดลงมากที่สุด')));
+        var trs = best.map(function (r) {
+          return add(el('tr'), add(el('td'), periodLink(kind, r.id, b.months)),
+            el('td', { class: 'n' }, fmt(r.x)), el('td', { class: 'n' }, fmt(r.y)),
+            el('td', { class: 'n ' + cls }, signedUnits(r.units)),
+            el('td', { class: 'n' }, r.pct === null ? '—' : (r.pct > 0 ? '+' : '') + fmt(+r.pct.toFixed(1)) + '%'));
+        });
+        add(lists, add(box, trs.length ? add(el('div', { class: 'table-wrap' }),
+          table([[labels[kind]], ['A', 1], ['B', 1], ['Δ', 1], ['%', 1]], trs)) : el('p', { class: 'note empty-state' }, L('No matches', 'ไม่มีรายการ'))));
+      });
+    }
+    update();
+    root.replaceChildren(overview, movers, shareBox);
+  }
+
+  function renderReport(idx) {
+    var month = analysis.month, cats = selCats(), ps = okPeriods();
+    var fuels = fuelMix(idx, [month], cats), total = sumValues(fuels);
+    var report = card(L('Monthly report', 'รายงานรายเดือน') + ' · ' + monthLabel(month, true), '', filterText());
+    var print = el('button', { class: 'btn', type: 'button' }, L('Print / Save PDF', 'พิมพ์ / บันทึก PDF'));
+    print.onclick = function () { window.print(); };
+    add(report.head, add(el('div', { class: 'controls' }), monthField('month', L('Month', 'เดือน'), idx), print));
+    function comparison(offset, title) {
+      var p = shiftMonth(month, offset), available = ps.includes(p);
+      var base = available ? sumValues(fuelMix(idx, [p], cats)) : null;
+      return tile(title, pctText(rate(total, base)), monthLabel(p, true) + ' · ' + (available ? signedUnits(total - base) + L(' units', ' คัน') : L('No data', 'ไม่มีข้อมูล')));
+    }
+    add(report, add(el('div', { class: 'tiles' }),
+      tile(L('New registrations', 'จดทะเบียนใหม่'), fmt(total), L('vehicles', 'คัน')),
+      comparison(-1, L('Month over month', 'เทียบเดือนก่อน')),
+      comparison(-12, L('Year over year', 'เทียบปีก่อน')),
+      tile(L('BEV share', 'สัดส่วน BEV'), shareText(fuels.bev, total), fmt(fuels.bev) + L(' units', ' คัน'))));
+    var recent = ps.slice(Math.max(0, ps.indexOf(month) - 5), ps.indexOf(month) + 1);
+    var trend = el('div', { class: 'report-trend' });
+    var totals = recent.map(function (p) { return sumValues(fuelMix(idx, [p], cats)); });
+    var peak = Math.max.apply(null, totals) || 1;
+    recent.forEach(function (p, i) {
+      var bar = el('span', { 'aria-hidden': 'true' });
+      bar.style.width = (100 * totals[i] / peak) + '%';
+      add(trend, add(el('div'), el('span', {}, monthLabel(p, true)), add(el('div'), bar), el('strong', {}, fmt(totals[i]))));
+    });
+    add(report, add(el('div'), el('h3', {}, L('Monthly registrations', 'แนวโน้มยอดจดทะเบียนรายเดือน')), trend));
+    function leaders(kind, title) {
+      var counts = sumById(idx, kind, [month], cats);
+      var rows = sortedIds(counts).slice(0, 10).map(function (id, i) {
+        return add(el('tr'), el('td', {}, i + 1), add(el('td'), periodLink(kind, id, [month])),
+          el('td', { class: 'n' }, fmt(counts[id])), el('td', { class: 'n' }, shareText(counts[id], total)));
+      });
+      return add(el('div'), el('h3', {}, title), add(el('div', { class: 'table-wrap' }),
+        table([['#'], [kind === 'b' ? L('Brand', 'ยี่ห้อ') : L('Model', 'รุ่นรถ')], [L('Units', 'คัน'), 1], [L('Share', 'สัดส่วน'), 1]], rows)));
+    }
+    if (total) add(report, add(el('div', { class: 'two' }), leaders('b', L('Top 10 brands', '10 อันดับยี่ห้อ')), leaders('m', L('Top 10 models', '10 อันดับรุ่นรถ'))));
+    else add(report, el('p', { class: 'note empty-state' }, L('No registrations for these filters', 'ไม่มียอดจดทะเบียนตามตัวกรองนี้')));
+    add(report, el('p', { class: 'note' }, L('Source · Department of Land Transport, Thailand · New registrations by registration area', 'ที่มา · กรมการขนส่งทางบก · ยอดจดทะเบียนใหม่ตามพื้นที่จดทะเบียน') + ' · thai-auto-data'));
+    document.getElementById('report').replaceChildren(report);
+  }
+
+  // Save the same validated route used for sharing, without pinning the UI language.
+  var views = document.getElementById('views'), viewInput = views.querySelector('input');
+  var viewKey = 'thai-auto-data.views';
+  function viewHash(hash) {
+    var parts = hash.split('?'), q = new URLSearchParams(parts[1]);
+    q.delete('lang');
+    return parts[0] + (q.size ? '?' + q : '');
+  }
+  function showViews(change) {
+    var list = document.getElementById('viewList'), status = views.querySelector('[role="status"]');
+    try {
+      var saved = JSON.parse(localStorage.getItem(viewKey) || '[]').filter(function (v) {
+        return v && typeof v.name === 'string' && typeof v.hash === 'string' && v.hash.startsWith('#/');
+      });
+      if (change) {
+        change(saved);
+        localStorage.setItem(viewKey, JSON.stringify(saved));
+      }
+      status.textContent = L('Saved in this browser', 'บันทึกไว้ในเบราว์เซอร์นี้') + ' · ' + saved.length;
+      list.replaceChildren();
+      saved.forEach(function (v) {
+        var open = link(v.hash + (v.hash.includes('?') ? '&' : '?') + 'lang=' + LANG, v.name);
+        open.onclick = function () { views.close(); };
+        var remove = el('button', { type: 'button', class: 'btn', 'aria-label': L('Delete ', 'ลบ ') + v.name }, L('Delete', 'ลบ'));
+        remove.onclick = function () {
+          if (confirm(L('Delete this view? ', 'ลบมุมมองนี้หรือไม่ ') + v.name)) showViews(function (items) {
+            var pos = items.findIndex(function (item) { return item.hash === v.hash; });
+            if (pos >= 0) items.splice(pos, 1);
+          });
+        };
+        add(list, add(el('div', { class: 'controls' }), open, remove));
+      });
+    } catch (e) {
+      status.textContent = L('Browser storage unavailable', 'ไม่สามารถใช้พื้นที่จัดเก็บของเบราว์เซอร์ได้');
+    }
+  }
+  document.getElementById('openViews').onclick = function () {
+    var title = document.title.split(' · ')[0];
+    if (D.page === 'report') title += ' · ' + monthLabel(analysis.month, true);
+    if (D.page === 'periods') title += ' · ' + monthLabel(analysis.a1) + '–' + monthLabel(analysis.a2) + ' / ' + monthLabel(analysis.b1) + '–' + monthLabel(analysis.b2);
+    viewInput.value = title.slice(0, 80);
+    showViews();
+    views.showModal(); viewInput.select();
+  };
+  views.querySelector('button').onclick = function () { views.close(); };
+  views.querySelector('form').onsubmit = function (event) {
+    event.preventDefault();
+    if (!viewInput.value.trim()) { viewInput.focus(); return; }
+    var hash = viewHash(location.hash);
+    showViews(function (items) {
+      var pos = items.findIndex(function (item) { return item.hash === hash; });
+      if (pos >= 0) items.splice(pos, 1);
+      items.unshift({ name: viewInput.value.trim(), hash: hash });
+    });
+  };
 
   // ---------- page orchestration ----------
   // Which page is showing, and what it renders when the shared filters change.
   var PAGE_RENDER = {
+    costs: renderCosts, personal: renderPersonal, quality: renderQuality,
+    analytics: renderAnalytics,
+    dashboard: renderDashboard,
+    finder: renderFinder, ev: renderEV,
+    periods: renderPeriods, report: renderReport,
     overview: function () { renderMarketCard(); },
+    watchlist: renderWatchlist,
     ranking: function (idx) { renderRankCard(idx); renderHotCard(idx); },
     trends: function (idx) { renderHomeTrends(idx); renderShareAndBump(idx); },
     origin: function (idx) { renderGroupPage(idx, ORIGIN); },
@@ -1550,7 +2405,7 @@
     var t = detail.querySelector('.page-title');
     document.title = (t ? t.textContent : L('Page not found', 'ไม่พบหน้านี้')) + ' · thai-auto-data';
   }
-  var NEEDS_AREA = { ranking: 1, trends: 1, origin: 1, segments: 1, regions: 1, prices: 1, launches: 1, powertrain: 1, brand: 1, model: 1, compare: 1 };
+  var NEEDS_AREA = { costs: 1, quality: 1, personal: 1, analytics: 1, dashboard: 1, finder: 1, ev: 1, periods: 1, report: 1, watchlist: 1, ranking: 1, trends: 1, origin: 1, segments: 1, regions: 1, prices: 1, launches: 1, powertrain: 1, brand: 1, model: 1, compare: 1 };
   function showResults(page, show) {
     var selector = '[data-page~="' + page + '"]:not(#geography)' + (['brand', 'model', 'compare'].includes(page) ? ', #detail' : '');
     document.querySelectorAll(selector).forEach(function (section) { section.hidden = !show; });
@@ -1558,13 +2413,16 @@
   var priceRequest, modelRequest;
   function loadPageData(page) {
     var jobs = [];
-    if (['brand', 'model', 'compare', 'prices', 'launches'].includes(page)) {
+    if (['brand', 'model', 'compare', 'prices', 'launches', 'finder', 'costs', 'quality'].includes(page)) {
       if (!priceRequest) priceRequest = load('data/prices.csv').then(function (rows) {
         D.pricesBy = {};
         rows.forEach(function (p) { (D.pricesBy[p.model_id] = D.pricesBy[p.model_id] || []).push(p); });
       }).catch(function (error) { priceRequest = null; throw error; });
       jobs.push(priceRequest);
     }
+    if (page === 'quality' && !D.sources) jobs.push(load('data/sources.csv').then(function (rows) {
+      D.sources = Object.fromEntries(rows.map(function (r) { return [r.source_id, r]; }));
+    }));
     if (['model', 'compare', 'launches'].includes(page)) {
       if (!modelRequest) modelRequest = load('summaries/model_monthly.csv').then(function (rows) {
         D.modelRows = index(rows, 'model_id');
@@ -1574,6 +2432,7 @@
     return Promise.all(jobs);
   }
   function renderExplorer() {
+    closeChart();
     var page = D.page, token = ++A.token;
     var status = document.getElementById('areaState'), message = document.getElementById('areaMessage');
     var retry = document.getElementById('areaRetry');
@@ -1581,9 +2440,10 @@
     D.focusRoute = false;
     document.querySelectorAll('.filter-echo').forEach(function (e) { e.textContent = filterText(); });
     syncHash();
-    if (!NEEDS_AREA[page]) {
+    if (!NEEDS_AREA[page] || (page === 'watchlist' && !favorites.size)) {
       status.hidden = true;
       if (PAGE_RENDER[page]) PAGE_RENDER[page]();
+      if (page === 'overview') renderInsights(token);
       if (focusRoute) focusPage();
       return;
     }
@@ -1591,7 +2451,7 @@
       renderGeo(selectedMonths(), selCats());
       if (focusRoute) { focusPage(); focusRoute = false; }
     }
-    var key = areaKey(M.area), scope = [page, key, D.detailArg].join('/');
+    var key = ['costs', 'quality', 'personal'].includes(page) ? 'all' : areaKey(M.area), scope = [page, key, D.detailArg].join('/');
     if (D.renderedScope !== scope) {
       showResults(page, false);
       status.hidden = false;
@@ -1615,7 +2475,9 @@
       D.renderedScope = null;
       status.hidden = false;
       message.className = 'status error';
-      message.textContent = L('Could not load area data for ', 'โหลดข้อมูลพื้นที่ไม่สำเร็จสำหรับ ') +
+      message.textContent = !navigator.onLine
+        ? L('Offline. Reconnect to load ', 'ออฟไลน์อยู่ เชื่อมต่ออินเทอร์เน็ตเพื่อโหลดข้อมูล ') + areaLabel(M.area)
+        : L('Could not load area data for ', 'โหลดข้อมูลพื้นที่ไม่สำเร็จสำหรับ ') +
         areaLabel(M.area) + L('. Use Retry to try again.', ' กดลองใหม่เพื่อโหลดอีกครั้ง');
       retry.hidden = false;
       console.error(error);
@@ -1645,8 +2507,6 @@
     selectedMonths().forEach(function (p) { var k = bucketKey(p); if (!months[k]) { months[k] = []; order.push(k); } months[k].push(p); });
     return { order: order, months: months, labels: order.map(function (k) { return bucketLabel(k, months[k].length); }) };
   }
-  function mix(pct) { return 'color-mix(in srgb, var(--accent) ' + Math.round(pct) + '%, var(--surface))'; }
-  function mixNeg(pct) { return 'color-mix(in srgb, var(--down) ' + Math.round(pct) + '%, var(--surface))'; }
   // one line under a row of share tiles saying what the ▲▼ compare with
   function basisNote(box, months, ok) {
     var n = box.nextElementSibling;
@@ -1655,8 +2515,9 @@
   }
   function heatCell(text, pct, neg) {
     var td = el('td', { class: 'n heat' }, text);
-    td.style.background = neg ? mixNeg(pct) : mix(pct);
-    if (pct > 55) td.style.color = '#fff';
+    var shade = tint(css(neg ? '--down' : '--accent'), pct);
+    td.style.background = shade.bg;
+    td.style.color = shade.fg;
     return td;
   }
   function areaRows(kind, idx, months, cats) { return sumById(idx, kind, months, cats); }
@@ -1733,7 +2594,7 @@
       o.layout = { padding: { right: Math.min(190, Math.ceil(w) + 26) } };
     }
     if (charts[key]) charts[key].destroy();
-    charts[key] = new Chart(canvas, {
+    charts[key] = createChart(canvas, {
       type: 'line', options: o, plugins: [areaLabels],
       data: { labels: labels, datasets: series.map(function (s, i) {
         // monotone: smooth without bending past the data
@@ -1778,7 +2639,7 @@
     if (withEndLabels(o, bumpCanvas, top.map(brandLabel))) o.plugins.legend.display = false;
     bumpCanvas.dataset.unit = 'rank';
     if (charts.bump) charts.bump.destroy();
-    charts.bump = new Chart(bumpCanvas, {
+    charts.bump = createChart(bumpCanvas, {
       type: 'line', options: o, plugins: [endLabels],
       data: { labels: b.labels, datasets: top.map(function (id, i) {
         return { label: brandLabel(id), data: ranks.map(function (r) { return r[id] && r[id] <= 12 ? r[id] : null; }),
@@ -1869,7 +2730,7 @@
       o.plugins.tooltip.callbacks.label = function (c) { return ' ' + c.dataset.label + ': ' + c.raw.toFixed(1) + '%'; };
       document.getElementById(g.key + 'RegionChart').dataset.unit = 'share';
       if (charts[g.key + 'Region']) charts[g.key + 'Region'].destroy();
-      charts[g.key + 'Region'] = new Chart(document.getElementById(g.key + 'RegionChart'), {
+      charts[g.key + 'Region'] = createChart(document.getElementById(g.key + 'RegionChart'), {
         type: 'bar', options: o, plugins: [segLabels],
         data: { labels: REGION_GROUPS.map(function (r) { return r[1]; }), datasets: g.groups.map(function (x, i) {
           return { label: x[1], backgroundColor: groupColor(i), borderColor: css('--surface'), borderWidth: { right: 1 }, borderSkipped: false, barPercentage: 0.75,
@@ -1883,6 +2744,7 @@
   var RG = { mode: 'share', kind: 'b', shade: 'col' };
   function renderRegions(groups, all, local) {
     var months = selectedMonths(), cats = selCats(), kind = RG.kind;
+    document.getElementById('compareAreas').href = '#/analytics' + filterQuery() + '&view=areas&kind=' + kind;
     var selected = document.getElementById('regionLocal');
     selected.hidden = M.area === 'all';
     if (!selected.hidden) {
@@ -1892,7 +2754,7 @@
       });
       document.getElementById('regionLocalTable').replaceChildren(rows.length
         ? table([[L('Brand', 'ยี่ห้อ')], [L('Registrations (vehicles)', 'ยอดจดทะเบียน (คัน)'), 1]], rows)
-        : el('p', { class: 'note' }, L('No registrations in this area for the selected filters.', 'ไม่พบยอดจดทะเบียนในพื้นที่ตามตัวกรองที่เลือก')));
+        : el('p', { class: 'note empty-state' }, L('No registrations in this area for the selected filters.', 'ไม่พบยอดจดทะเบียนในพื้นที่ตามตัวกรองที่เลือก')));
     }
     var gt = groupTotals(groups, kind, months, cats), bt = groupTotals(groups, 'b', months, cats);
     var nat = sumById(all, kind, months, cats), natTot = sumValues(sumById(all, 'b', months, cats));
@@ -1983,7 +2845,7 @@
       exportTo: all[all.length - 1], exportNote: prov ? L('Latest month provisional, national totals only', 'เดือนล่าสุดเป็นยอดรวมเบื้องต้นทั่วประเทศ') : '' });
     function yearColor(i) { return i === recent.length - 1 ? css('--accent') : css('--ink-2'); }
     if (withEndLabels(o, seasonCanvas, recent.map(function (y) { return String(yearOf(+y)); }))) o.plugins.legend.display = false;
-    charts.season = new Chart(seasonCanvas, {
+    charts.season = createChart(seasonCanvas, {
       type: 'line', options: o, plugins: [endLabels],
       data: { labels: TH_MONTHS, datasets: recent.map(function (y, i) {
         var last = i === recent.length - 1;
@@ -1995,12 +2857,602 @@
   }
 
   // ----- prices page: registrations by starting-price band, and price vs units -----
+  // Use the same verified starting prices as the price distribution.
+  var finder;
+  function verifiedRanges() {
+    if (!D.verifiedRanges) D.verifiedRanges = Object.fromEntries(Object.keys(D.pricesBy).map(function (id) {
+      return [id, priceRange(id, true)];
+    }).filter(function (entry) { return entry[1]; }));
+    return D.verifiedRanges;
+  }
+  function bodyName(type) {
+    if (type === 'wagon') return L('Wagon', 'สเตชันแวกอน');
+    var group = SEGMENTS.find(function (s) { return s[0] === type; });
+    return group ? group[1] : type === 'sports' ? L('Sports car', 'รถสปอร์ต') : L('Unknown', 'ไม่ระบุ');
+  }
+  function finderQuery(q) {
+    function amount(key) {
+      var v = q.get(key);
+      return v && budgetLimit(+v) !== null ? String(+v) : '';
+    }
+    var min = amount('min'), max = amount('max');
+    if (min && max && +min > +max) [min, max] = [max, min];
+    return { min: min, max: max, make: Object.hasOwn(D.brandName, q.get('make')) ? q.get('make') : '',
+      body: Object.values(D.modelInfo).some(function (m) { return m.body_type === q.get('body'); }) ? q.get('body') : '',
+      use: Object.hasOwn(driving, q.get('use')) ? q.get('use') : '',
+      order: ['price', 'popular'].includes(q.get('order')) ? q.get('order') : '' };
+  }
+  function rivals(ids) {
+    var id = ids[0], ranges = verifiedRanges(), model = D.modelInfo[id];
+    if (!model || !model.body_type || !ranges[id]) return [];
+    var base = ranges[id][0];
+    function gap(k) { return Math.abs(ranges[k][0] - base); }
+    return Object.keys(ranges).filter(function (k) {
+      var other = D.modelInfo[k];
+      return other && other.body_type === model.body_type && other.brand_id !== model.brand_id &&
+        !ids.includes(k) && gap(k) <= base * 0.2;
+    }).sort(function (a, b) { return gap(a) - gap(b) || a.localeCompare(b); }).slice(0, MAX_COMPARE - ids.length);
+  }
+  function showRivals(root, ids) {
+    var matches = rivals(ids), ranges = verifiedRanges();
+    if (!matches.length) return;
+    var box = card(L('Compare competitors', 'เปรียบเทียบคู่แข่ง'), '', modelName(ids[0]) + ' · ' + baht(ranges[ids[0]][0]) +
+      L(' · Other brands with the same body type and verified starting price within ±20%', ' · ต่างยี่ห้อ ตัวถังประเภทเดียวกัน ราคาเริ่มต้นที่ยืนยันแล้วต่างกันไม่เกิน 20%'));
+    var list = el('div', { class: 'rival-list' });
+    matches.forEach(function (id) {
+      var a = link(compareHref('m', ids.concat(id)), '', 'rival');
+      add(list, add(a, el('strong', {}, modelName(id)), el('span', {}, baht(ranges[id][0]) + ' →')));
+    });
+    add(root, add(box, list, matches.length > 1 && link(compareHref('m', ids.concat(matches)), L('Compare all', 'เปรียบเทียบทั้งหมด'), 'btn discover-action')));
+  }
+  // Buying tools use editable scenarios, independent of registration filters.
+  var costModel, scenario = {};
+  function amountField(parent, state, key, label, initial, max, min, step) {
+    var input = el('input', { type: 'number', name: key, min: min || 0, max: max || 100000000,
+      step: step || 'any', required: '', inputmode: step === 1 ? 'numeric' : 'decimal' });
+    input.value = state[key] === undefined ? initial : state[key];
+    input.oninput = function () { state[key] = input.value; };
+    add(parent, add(el('label', { class: 'field' }, label), input));
+    return input;
+  }
+  function money(n) { return baht(Math.round(n)); }
+  function renderCosts() {
+    var root = document.getElementById('costs');
+    var loan = card(L('Car loan', 'คำนวณสินเชื่อรถยนต์'), '', L('Illustrative inputs only. Excludes taxes and fees. Select a verified starting price or enter your own.',
+      'ตัวเลขตั้งต้นเป็นตัวอย่าง ไม่รวมภาษีและค่าธรรมเนียม เลือกราคาเริ่มต้นที่ยืนยันแล้วหรือระบุราคาเอง'));
+    var form = el('form', { class: 'scenario' });
+    form.onsubmit = function (e) { e.preventDefault(); };
+    var catalog = verifiedRanges(), choose = el('select', { id: 'costCar' });
+    choose.add(new Option(L('Enter a price', 'กำหนดราคาเอง'), ''));
+    Object.keys(catalog).sort(function (a,b) { return modelName(a).localeCompare(modelName(b)); }).forEach(function (id) {
+      choose.add(new Option(modelName(id), id));
+    });
+    if (!Object.hasOwn(catalog, costModel)) costModel = '';
+    choose.value = costModel;
+    var price = amountField(form, scenario, 'price', L('Car price (฿)', 'ราคารถ (บาท)'), 800000, null, 1);
+    if (costModel) price.value = catalog[costModel][0];
+    form.prepend(add(el('label', { class: 'field' }, L('Model', 'รุ่นรถ')), choose));
+    choose.onchange = function () {
+      costModel = choose.value;
+      if (costModel) price.value = catalog[costModel][0];
+      else price.value = scenario.price || 800000;
+      syncHash(); calculate();
+    };
+    price.addEventListener('input', function () { choose.value = costModel = ''; syncHash(); });
+    amountField(form, scenario, 'down', L('Down payment (%)', 'เงินดาวน์ (%)'), 20, 100);
+    amountField(form, scenario, 'rate', L('Annual interest (%)', 'ดอกเบี้ยต่อปี (%)'), 3, 100);
+    amountField(form, scenario, 'term', L('Months', 'จำนวนงวด (เดือน)'), 60, 120, 1, 1);
+    var method = el('select', { name: 'method' });
+    method.add(new Option(L('Flat rate', 'เงินต้นคงที่'), 'flat'));
+    method.add(new Option(L('Reducing balance', 'ลดต้นลดดอก'), 'reducing'));
+    method.value = scenario.method || 'flat';
+    method.onchange = function () { scenario.method = method.value; calculate(); };
+    add(form, add(el('label', { class: 'field' }, L('Interest method', 'วิธีคิดดอกเบี้ย')), method));
+    var payments = el('div', { class: 'tiles', 'aria-live': 'polite' });
+    add(loan, form, payments);
+    var own = card(L('Ownership cost', 'ต้นทุนการถือครอง'), '', L('Purchase price less resale value, plus full contract interest, energy and annual expenses. Assumes the full loan is paid even if you sell early.',
+      'ราคารถหักราคาขายต่อ บวกดอกเบี้ยเต็มสัญญา ค่าพลังงาน และค่าใช้จ่ายรายปี แม้ขายก่อนหมดสัญญาก็รวมดอกเบี้ยเต็มจำนวน'));
+    var inputs = el('div', { class: 'scenario' });
+    amountField(inputs, scenario, 'km', L('Distance (km/year)', 'ระยะทาง (กม./ปี)'), 15000, 1000000);
+    amountField(inputs, scenario, 'fixed', L('Insurance, tax & service (฿/year)', 'ประกัน ภาษี บำรุงรักษา (บาท/ปี)'), 20000);
+    amountField(inputs, scenario, 'energy', L('Energy (฿/km)', 'พลังงาน (บาท/กม.)'), 2.5, 10000);
+    [3, 5, 7].forEach(function (years, i) {
+      amountField(inputs, scenario, 'resale' + years, L('Resale at year ', 'ราคาขายต่อปีที่ ') + years + ' (%)', [65, 50, 35][i], 100);
+    });
+    var costs = el('div', { class: 'tiles', 'aria-live': 'polite' });
+    add(own, inputs, costs);
+    var power = card(L('EV vs ICE', 'รถไฟฟ้าเทียบรถน้ำมัน'), '', L('Uses annual distance above. Payback covers the purchase premium from energy savings alone.',
+      'ใช้ระยะทางต่อปีจากด้านบน คิดเวลาคืนส่วนต่างราคารถจากค่าพลังงานที่ประหยัดได้เท่านั้น'));
+    var rates = el('div', { class: 'scenario' });
+    amountField(rates, scenario, 'ev', L('EV price (฿)', 'ราคารถไฟฟ้า (บาท)'), 900000, null, 1);
+    amountField(rates, scenario, 'kwh', L('Electricity (kWh/100 km)', 'การใช้ไฟ (kWh/100 กม.)'), 16, 1000, .01);
+    amountField(rates, scenario, 'tariff', L('Electricity (฿/kWh)', 'ค่าไฟ (บาท/kWh)'), 5, 1000);
+    amountField(rates, scenario, 'ice', L('ICE price (฿)', 'ราคารถน้ำมัน (บาท)'), 800000, null, 1);
+    amountField(rates, scenario, 'eff', L('Fuel economy (km/L)', 'อัตราสิ้นเปลือง (กม./ลิตร)'), 14, 1000, .1);
+    amountField(rates, scenario, 'fuel', L('Fuel (฿/L)', 'น้ำมัน (บาท/ลิตร)'), 36, 1000);
+    var savings = el('div', { class: 'tiles', 'aria-live': 'polite' });
+    add(power, rates, savings);
+    root.replaceChildren(loan, own, power);
+    function calculate() {
+      var v = {}, invalid = L('Check the highlighted fields.', 'ตรวจสอบช่องที่ระบุค่าไม่ถูกต้อง');
+      root.querySelectorAll('input').forEach(function (input) { v[input.name] = input.valueAsNumber; });
+      function ready(box, error) {
+        if (!error) return true;
+        box.replaceChildren(el('p', { class: 'note empty-state' }, invalid));
+        return false;
+      }
+      if (ready(payments, form.querySelector(':invalid'))) {
+        var plan = CarCosts.loan(v.price, v.down, v.rate, v.term, method.value === 'reducing');
+        payments.replaceChildren(tile(L('Per month', 'ค่างวดต่อเดือน'), money(plan.monthly), v.term + L(' payments', ' งวด')),
+          tile(L('Down payment', 'เงินดาวน์'), money(plan.down), L('Financed ', 'ยอดจัด ') + money(plan.principal)),
+          tile(L('Interest', 'ดอกเบี้ยรวม'), money(plan.interest)), tile(L('Total incl. down payment', 'ยอดชำระรวมเงินดาวน์'), money(plan.total)));
+      }
+      if (ready(costs, !plan || inputs.querySelector(':invalid'))) {
+        costs.replaceChildren(...[3, 5, 7].map(function (y) {
+          var total = CarCosts.ownership(v.price, plan.interest, y, v.km, v.energy, v.fixed, v['resale' + y]);
+          return tile(y + L(' years', ' ปี'), money(total), money(total / (12 * y)) + L('/month', '/เดือน'));
+        }));
+      }
+      if (ready(savings, inputs.querySelector('[name=km]:invalid') || rates.querySelector(':invalid'))) {
+        var r = CarCosts.energy(v.km, v.kwh, v.tariff, v.eff, v.fuel, v.ev, v.ice);
+        savings.replaceChildren(tile(L('Electricity/year', 'ค่าไฟ/ปี'), money(r.ev)), tile(L('Fuel/year', 'ค่าน้ำมัน/ปี'), money(r.ice)),
+          tile(L('Savings/year', 'ประหยัด/ปี'), money(r.saving)),
+          tile(L('Payback', 'คืนส่วนต่าง'), r.years === null ? L('No payback', 'ไม่คืนทุน') : r.years === 0 ? L('No premium', 'ไม่มีส่วนต่างเพิ่ม') : r.years.toFixed(1) + L(' years', ' ปี')));
+      }
+    }
+    root.oninput = calculate;
+    calculate();
+  }
+
+  function popularity(idx, months, cats, counts) {
+    var end = months[months.length - 1], recent = [end, shiftMonth(end, -1), shiftMonth(end, -2)];
+    var base = recent.map(function (p) { return shiftMonth(p, -3); });
+    var valid = recent.concat(base).every(function (p) { return D.okSet[p]; });
+    var now = sumById(idx, 'm', recent, cats), prev = sumById(idx, 'm', base, cats);
+    var peak = Math.max(1, ...Object.values(counts));
+    return function (id) {
+      if (!counts[id]) return 0;
+      var a = now[id] || 0, b = prev[id] || 0;
+      var momentum = valid && a + b ? a / (a + b) : .5;
+      return Math.round(70 * Math.sqrt(counts[id] / peak) + 30 * momentum);
+    };
+  }
+  function scoreInfo() {
+    return add(el('details'), el('summary', {}, L('How popularity is scored', 'วิธีคิดคะแนนความนิยม')),
+      el('p', { class: 'note' }, L('70 × √(units / leading model units) in the selection + 30 × last 3 months / last 6 months through the selected end month. Missing history or zero six-month volume gives 15 trend points. Zero selected units scores 0. This measures registrations, not quality.',
+        '70 × รากที่สองของ (ยอดรุ่นนี้ ÷ ยอดรุ่นอันดับหนึ่ง) ตามตัวกรอง บวก 30 × ยอด 3 เดือนล่าสุด ÷ ยอด 6 เดือนล่าสุดถึงเดือนสิ้นสุดที่เลือก ประวัติไม่ครบหรือยอด 6 เดือนเป็นศูนย์ให้ส่วนแนวโน้ม 15 คะแนน หากยอดช่วงที่เลือกเป็นศูนย์ให้ 0 คะแนน คะแนนสะท้อนยอดจดทะเบียน ไม่ได้วัดคุณภาพรถ')));
+  }
+
+  var driving = {
+    city: [L('Urban driving', 'ขับในเมือง'), ['hatchback', 'sedan']],
+    family: [L('Family travel', 'เดินทางกับครอบครัว'), ['mpv', 'suv', 'ppv', 'wagon']],
+    haul: [L('Hauling cargo', 'บรรทุกของ'), ['pickup', 'van']]
+  };
+  function shortlist(root, ids, score) {
+    var box = card(L('Shortlist · 5-year spending', 'รถที่เลือก · ค่าใช้จ่าย 5 ปี'), '',
+      L('Starting price plus five years of editable running costs, before interest and resale. Fill missing prices to compare.',
+        'ราคาเริ่มต้นบวกค่าใช้จ่ายรายปีที่ระบุเอง 5 ปี ยังไม่รวมดอกเบี้ยและราคาขายต่อ กรอกราคาที่ขาดเพื่อเปรียบเทียบ'));
+    var grid = el('div', { class: 'car-grid' }), summary = el('p', { role: 'status' });
+    var options = ids.map(function (id) {
+      var item = el('section', { class: 'car-item scenario-item' }), r = verifiedRanges()[id];
+      add(grid, add(item, el('h3', {}, modelName(id)), el('span', { class: 'note' },
+        bodyName(D.modelInfo[id].body_type) + ' · ' + L('Popularity ', 'ความนิยม ') + score(id) + '/100')));
+      var price = amountField(item, scenario, 'buy-'+id, L('Price (฿)', 'ราคา (บาท)'), r ? r[0] : '', null, 1);
+      var run = amountField(item, scenario, 'run-'+id, L('Running cost (฿/year)', 'ค่าใช้จ่าย (บาท/ปี)'), 50000);
+      var output = el('strong');
+      add(item, output, r && link('#/costs?car=' + id + '&lang=' + LANG, L('Estimate payments', 'คำนวณค่างวด'), 'btn'));
+      return { id: id, price: price, run: run, output: output };
+    });
+    function update() {
+      var valid = options.filter(function (r) {
+        r.total = r.price.valueAsNumber + 5 * r.run.valueAsNumber;
+        var ok = r.price.validity.valid && r.run.validity.valid;
+        r.output.textContent = ok ? money(r.total) : '—';
+        return ok;
+      }).sort(function (a,b) { return a.total - b.total; });
+      var gap = valid.length && valid[valid.length-1].total - valid[0].total;
+      summary.textContent = valid.length !== ids.length ? L('Complete all prices and costs.', 'กรอกราคาและค่าใช้จ่ายให้ครบ') :
+        gap ? modelName(valid[0].id) + L(' has the lowest estimate. Range · ', ' มีต้นทุนต่ำสุด ส่วนต่างกับคันสูงสุด ') + money(gap) :
+        L('Equal estimated costs', 'ค่าใช้จ่ายโดยประมาณเท่ากัน');
+    }
+    grid.oninput = update; update();
+    add(root, add(box, grid, summary, scoreInfo()));
+  }
+
+  function renderFinder(idx) {
+    var root = document.getElementById('finder'), ranges = verifiedRanges(), units = sumById(idx, 'm', selectedMonths(), selCats());
+    var score = popularity(idx, selectedMonths(), selCats(), units);
+    var catalog = Object.keys(ranges).filter(function (id) { return D.modelInfo[id]; });
+    var box = card(L('Find a car', 'เลือกรถตามงบ'), '', L('Latest verified starting list prices, excluding promotions. Area, period and vehicle category apply to registration counts only.',
+      'ใช้ราคาเริ่มต้นล่าสุดที่ยืนยันแล้ว ไม่รวมโปรโมชัน พื้นที่ ช่วงเวลา และประเภทรถจดทะเบียนมีผลเฉพาะยอดจดทะเบียน'));
+    var form = el('form', { class: 'finder-form' });
+    function field(label, control) {
+      control.value = finder[control.name];
+      add(form, add(el('label', { class: 'field' }, label), control));
+      return control;
+    }
+    function amount(key, label) {
+      return field(label, el('input', { name: key, type: 'number', min: 0, step: 1, max: Number.MAX_SAFE_INTEGER,
+        placeholder: L('Any', 'ไม่จำกัด'), inputmode: 'numeric' }));
+    }
+    function select(key, label, prop, name) {
+      var values = Array.from(new Set(catalog.map(function (id) { return D.modelInfo[id][prop]; }).filter(Boolean)));
+      var input = el('select', { name: key });
+      input.add(new Option(L('All', 'ทั้งหมด'), ''));
+      values.sort(function (a, b) { return name(a).localeCompare(name(b), LANG); }).forEach(function (v) { input.add(new Option(name(v), v)); });
+      field(label, input);
+    }
+    var min = amount('min', L('Min (฿)', 'ราคาต่ำสุด (บาท)')), max = amount('max', L('Max (฿)', 'ราคาสูงสุด (บาท)'));
+    select('body', L('Body type', 'ประเภทตัวถัง'), 'body_type', bodyName);
+    select('make', L('Brand', 'ยี่ห้อ'), 'brand_id', brandLabel);
+    var use = el('select', { name: 'use' });
+    use.add(new Option(L('Any', 'ทั้งหมด'), ''));
+    Object.keys(driving).forEach(function (k) { use.add(new Option(driving[k][0], k)); });
+    field(L('Driving needs', 'รูปแบบการใช้งาน'), use);
+    add(form, el('button', { class: 'btn discover-action', type: 'submit' }, L('Find cars', 'ค้นหารถ')));
+    var head = el('div', { class: 'card-head' }), count = el('h2', { role: 'status' }), order = el('select', { 'aria-label': L('Sort by', 'เรียงตาม') });
+    order.add(new Option(L('Most registered', 'จดทะเบียนมากที่สุด'), ''));
+    order.add(new Option(L('Lowest price first', 'ราคาต่ำสุดก่อน'), 'price'));
+    order.add(new Option(L('Popularity score', 'คะแนนความนิยม'), 'popular'));
+    order.value = finder.order;
+    add(head, count, order);
+    var grid = el('div', { class: 'car-grid' }), more = el('button', { class: 'btn', type: 'button' }, L('Show more', 'แสดงเพิ่มเติม'));
+    var recover = el('button', { type: 'button', class: 'btn' }, L('Clear car search', 'ล้างเงื่อนไขค้นหารถ'));
+    recover.onclick = function () {
+      finder = finderQuery(new URLSearchParams());
+      renderExplorer();
+    };
+    var results = [];
+    function appendCars() {
+      var start = grid.childElementCount;
+      results.slice(start, start + 12).forEach(function (id) {
+        var model = D.modelInfo[id], matches = rivals([id]);
+        var item = el('article', { class: 'car-item' });
+        add(grid, add(item, add(el('div', { class: 'card-head' }), add(el('h3'), link(hrefFor('m', id), modelName(id))), favoriteButton('m', id)),
+          el('span', { class: 'note' }, bodyName(model.body_type) + ' · ' + L('Popularity ', 'ความนิยม ') + score(id) + '/100'),
+          link('#/costs?car=' + id + '&lang=' + LANG, L('Estimate payments', 'คำนวณค่างวด')),
+          el('strong', {}, L('From ', 'เริ่มต้น ') + baht(ranges[id][0])),
+          el('span', { class: 'note' }, L('Registrations · ', 'จดทะเบียน · ') + fmt(units[id] || 0) + L(' units', ' คัน')),
+          link(compareHref('m', [id].concat(matches)), matches.length ? L('Compare competitors', 'เทียบคู่แข่ง') + ' (' + matches.length + ') →' : L('Choose a comparison →', 'เลือกรุ่นเปรียบเทียบ →'), 'btn')));
+      });
+      more.hidden = grid.childElementCount >= results.length;
+      if (start) grid.children[start].querySelector('a').focus({ preventScroll: true });
+    }
+    function update() {
+      results = catalog.filter(function (id) {
+        var p = ranges[id][0], m = D.modelInfo[id];
+        return (!finder.use || driving[finder.use][1].includes(m.body_type)) && (!finder.make || finder.make === m.brand_id) && (!finder.body || finder.body === m.body_type) &&
+          (!finder.min || p >= +finder.min) && (!finder.max || p <= +finder.max);
+      }).sort(function (a, b) {
+        return (finder.order === 'popular' && score(b) - score(a)) || (!finder.order && (units[b] || 0) - (units[a] || 0)) || ranges[a][0] - ranges[b][0] || a.localeCompare(b);
+      });
+      recover.hidden = !!results.length;
+      count.classList.toggle('empty-state', !results.length);
+      count.textContent = results.length ? fmt(results.length) + L(' models', ' รุ่นที่ตรงเงื่อนไข') : L('No matches. Try a wider budget or another brand.', 'ไม่พบรถที่ตรงเงื่อนไข ลองขยายงบหรือเปลี่ยนยี่ห้อ');
+      grid.replaceChildren();
+      appendCars();
+    }
+    form.oninput = function () { max.setCustomValidity(''); };
+    form.onsubmit = function (event) {
+      event.preventDefault();
+      if (min.valueAsNumber > max.valueAsNumber) {
+        max.setCustomValidity(L('Maximum must be at least the minimum', 'ราคาสูงสุดต้องไม่น้อยกว่าราคาต่ำสุด'));
+        max.reportValidity(); return;
+      }
+      finder = finderQuery(new FormData(form));
+      finder.order = order.value;
+      syncHash(); update();
+    };
+    order.onchange = function () { finder.order = order.value; syncHash(); update(); };
+    more.onclick = appendCars;
+    var hint = el('p', { class: 'note' }, L('Compare up to 3 models from other brands with the same body type and starting prices within 20% of your chosen model, including cars outside the search filters.',
+      'เทียบคู่แข่งได้สูงสุด 3 รุ่นจากยี่ห้ออื่น ตัวถังประเภทเดียวกัน ราคาเริ่มต้นต่างจากรุ่นที่เลือกไม่เกิน 20% รวมรถที่อยู่นอกตัวกรองค้นหา'));
+    head.appendChild(recover);
+    var why = el('p', { class: 'note' }, L('Driving needs filter by body type. City · hatchback or sedan. Family · SUV, wagon, MPV or PPV. Cargo · pickup or van.',
+      'แนะนำตามประเภทตัวถัง ในเมืองเลือกแฮทช์แบ็กหรือซีดาน ครอบครัวเลือก SUV สเตชันแวกอน MPV หรือ PPV บรรทุกเลือกกระบะหรือรถตู้'));
+    root.replaceChildren(add(box, form, why, scoreInfo(), head, hint, grid, more));
+    update();
+  }
+
+  // Dashboard layouts in shared URLs never overwrite a visitor's personal layout.
+  var layoutKey = 'thai-auto-data.dashboard', layout;
+  var widgetTitles = {
+    market: L('New registrations', 'ยอดจดทะเบียนใหม่'),
+    brands: L('Top 8 brands', '8 อันดับยี่ห้อ'),
+    models: L('Top 8 models', '8 อันดับรุ่นรถ'),
+    electric: L('Battery electric registrations', 'ยอดจดทะเบียนรถไฟฟ้าล้วน'),
+    mix: L('Powertrain share', 'สัดส่วนตามชนิดพลังงาน'),
+    bevBrands: L('Top 8 BEV brands', '8 อันดับยี่ห้อรถไฟฟ้าล้วน')
+  };
+  var defaultLayout = ['market', 'brands', 'models', 'electric'];
+  function dashboardLayout(value) {
+    if (!value) {
+      try { value = localStorage.getItem(layoutKey); } catch (e) {}
+    }
+    var keys = Array.from(new Set((value || '').split(',').filter(function (key) { return Object.hasOwn(widgetTitles, key); })));
+    return keys.length ? keys : defaultLayout.slice();
+  }
+  document.getElementById('editDashboard').onclick = function () {
+    var list = el('div', { class: 'widget-list' });
+    var save = el('button', { type: 'button', class: 'btn discover-action' }, L('Save layout', 'บันทึกการจัดวาง'));
+    var reset = el('button', { type: 'button', class: 'btn' }, L('Restore defaults', 'คืนค่าเริ่มต้น'));
+    function selected() {
+      return Array.from(list.querySelectorAll('input:checked'), function (input) { return input.value; });
+    }
+    function refresh() {
+      save.disabled = !selected().length;
+      Array.from(list.children).forEach(function (row) {
+        row.children[1].disabled = !row.previousElementSibling;
+        row.children[2].disabled = !row.nextElementSibling;
+      });
+    }
+    function populate(keys) {
+      list.replaceChildren();
+      keys.concat(Object.keys(widgetTitles).filter(function (k) { return !keys.includes(k); })).forEach(function (k) {
+        var check = el('input', { type: 'checkbox', value: k });
+        check.checked = keys.includes(k);
+        var row = add(el('div'), add(el('label'), check, document.createTextNode(widgetTitles[k])));
+        [-1, 1].forEach(function (dir) {
+          var label = dir < 0 ? L('Move up', 'เลื่อนขึ้น') : L('Move down', 'เลื่อนลง');
+          var move = el('button', { type: 'button', class: 'btn', 'aria-label': label + ' · ' + widgetTitles[k] }, dir < 0 ? '↑' : '↓');
+          move.onclick = function () {
+            if (dir < 0) row.previousElementSibling.before(row);
+            else row.nextElementSibling.after(row);
+            refresh();
+            (move.disabled ? check : move).focus();
+          };
+          add(row, move);
+        });
+        add(list, row);
+      });
+      refresh();
+    }
+    populate(layout);
+    list.onchange = refresh;
+    reset.onclick = function () { populate(defaultLayout); };
+    save.onclick = function () {
+      layout = selected();
+      try { localStorage.setItem(layoutKey, layout.join(',')); }
+      catch (e) { flash(L('Layout saved only in this URL', 'บันทึกได้เฉพาะในลิงก์นี้')); }
+      appDialog.close();
+      renderExplorer();
+    };
+    openPanel(L('Customize dashboard', 'จัดแดชบอร์ด'), el('p', { class: 'note' },
+      L('Choose at least one chart. Use the arrows to set display order on this browser.', 'เลือกอย่างน้อยหนึ่งกราฟ ใช้ลูกศรจัดลำดับ แล้วบันทึกไว้ในเบราว์เซอร์นี้')),
+      list, add(el('div', { class: 'controls' }), save, reset));
+  };
+
+  function renderDashboard(idx) {
+    destroyCharts('dash-');
+    var months = selectedMonths(), cats = selCats(), bucketsByDate = buckets();
+    var fuels = fuelMix(idx, months, cats), total = sumValues(fuels);
+    var brands = sumById(idx, 'b', months, cats), models = sumById(idx, 'm', months, cats);
+    var lead = sortedIds(brands)[0], model = sortedIds(models)[0];
+    var stats = [
+      [L('Registrations', 'ยอดจดทะเบียน'), fmt(total), L('vehicles', 'คัน')],
+      [L('BEV share', 'สัดส่วน BEV'), shareText(fuels.bev, total), fmt(fuels.bev) + L(' units', ' คัน')],
+      [L('Top brand', 'ยี่ห้ออันดับหนึ่ง'), lead ? brandLabel(lead) : '—', lead ? fmt(brands[lead]) : ''],
+      [L('Top model', 'รุ่นอันดับหนึ่ง'), model ? modelName(model) : '—', model ? fmt(models[model]) : '']
+    ];
+    var data = monthlyKpis(idx, months, cats, lead, model);
+    var targets = ['#/ranking' + filterQuery(), '#/ev' + filterQuery(), lead && hrefFor('b', lead), model && hrefFor('m', model)];
+    document.getElementById('dashStats').replaceChildren(...stats.map(function (s, i) {
+      return kpiTrend(tile(...s), targets[i], data[i], months, i === 1);
+    }));
+    var grid = document.getElementById('dashCharts');
+    grid.replaceChildren();
+    var per = bucketsByDate.order.map(function (k) { return fuelMix(idx, bucketsByDate.months[k], cats); });
+    var totals = per.map(sumValues);
+    layout.forEach(function (k) {
+      var key = 'dash-' + k, title = widgetTitles[k], box = card(title);
+      var canvas = el('canvas', { id: key, 'aria-label': title });
+      add(grid, add(box, add(el('div', { class: 'chart-box' }), canvas)));
+      if (k === 'market' || k === 'electric') {
+        var values = k === 'market' ? totals : per.map(function (m) { return m.bev; });
+        var options = baseOptions();
+        options.plugins.legend.display = false;
+        charts[key] = createChart(canvas, { type: 'line', options: options, data: { labels: bucketsByDate.labels,
+          datasets: [{ label: title, data: values, borderColor: css('--primary'), backgroundColor: css('--accent-soft'),
+            fill: true, pointRadius: values.length > 36 ? 1 : 3, borderWidth: 2.5 }] } });
+      } else if (k === 'mix') {
+        drawFuelMix(key, canvas, bucketsByDate.labels, per, totals);
+      } else {
+        var kind = k === 'models' ? 'm' : 'b', counts = kind === 'm' ? models : brands;
+        if (k === 'bevBrands') counts = bevByBrand(sumById(idx, 'bf', months, cats));
+        var top = sortedIds(counts).slice(0, 8);
+        if (!top.length) {
+          canvas.parentNode.replaceWith(el('p', { class: 'note empty-state' }, L('No registrations for these filters', 'ไม่พบยอดจดทะเบียนตามตัวกรองนี้')));
+          return;
+        }
+        canvas.dataset.dimension = kind === 'b' ? 'brand' : 'model';
+        hbar(key, canvas, top.map(function (id) { return nameFor(kind, id); }),
+          top.map(function (id) { return counts[id]; }), top.map(function (id) { return fmt(counts[id]); }),
+          function (i) { location.hash = hrefFor(kind, top[i]); });
+      }
+    });
+    document.getElementById('shareDashboard').onclick = function () {
+      previewImage(snapshot(Array.from(grid.querySelectorAll('canvas')), stats), 'thai-auto-data-' + months[0] + '-' + months[months.length - 1]);
+    };
+  }
+
+  function bevByBrand(bf) {
+    var brands = {};
+    Object.keys(bf).forEach(function (k) { if (k.endsWith('|bev')) brands[k.split('|')[0]] = bf[k]; });
+    return brands;
+  }
+  var evMode = 'units', evPair = [], provinceData;
+  function evRegions(container, months, cats) {
+    var token = A.token;
+    container.replaceChildren(el('p', { role: 'status', class: 'status loading' }, L('Loading provinces…', 'กำลังโหลดข้อมูลจังหวัด…')));
+    if (!provinceData) provinceData = load('summaries/province_bev.csv').catch(function (e) { provinceData = null; throw e; });
+    provinceData.then(function (rows) {
+      if (token !== A.token || !container.isConnected) return;
+      var totals = {}, counts = {}, selected = {}, periods = new Set(months);
+      var ids = Object.keys(D.provinceInfo);
+      ids.forEach(function (id) {
+        counts[id] = 0; totals[id] = 0;
+        months.forEach(function (p) { cats.forEach(function (cat) { totals[id] += unitsFor(p, [id], cat); }); });
+        selected[id] = areaKey(M.area) === id;
+      });
+      rows.forEach(function (r) {
+        if (periods.has(r.period)) cats.forEach(function (cat) { counts[r.province_iso] += +r[cat]; });
+      });
+      function metric(id) { return totals[id] ? 100 * counts[id] / totals[id] : 0; }
+      ids.sort(function (a,b) { return Number(!!totals[b]) - Number(!!totals[a]) || metric(b) - metric(a) || counts[b] - counts[a]; });
+      var trs = ids.map(function (id, i) {
+        var q = new URLSearchParams(filterQuery()); q.set('area', 'prov:' + id);
+        return add(el('tr'), el('td', {}, totals[id] ? i + 1 : '—'),
+          add(el('td'), link('#/ev?' + q, provName(id))), el('td', { class: 'n' }, fmt(counts[id])),
+          el('td', { class: 'n' }, fmt(totals[id])), heatCell(shareText(counts[id], totals[id]), Math.min(85, metric(id))));
+      });
+      var map = el('div', { class: 'map-wrap', id: 'evMap' }), legend = el('div', { class: 'map-legend' });
+      var left = add(el('div'), map, legend);
+      container.replaceChildren(add(el('div', { class: 'two' }), left, add(el('div', { class: 'table-wrap' }),
+        table([['#'], [L('Province', 'จังหวัด')], ['BEV', 1], [L('Total', 'รวม'),1], ['BEV %',1]], trs))));
+      function draw() {
+        if (!D.map) {
+          map.replaceChildren(el('span', { class: 'status loading' }, L('Loading map…', 'กำลังโหลดแผนที่…')));
+          fetchGeometry().then(function () { if (map.isConnected && token === A.token) draw(); }).catch(function () {
+            var retry = el('button', { class: 'btn', type: 'button' }, L('Retry map', 'โหลดแผนที่อีกครั้ง'));
+            retry.onclick = draw; map.replaceChildren(retry);
+          });
+          return;
+        }
+        renderProvinceMap({ totals: counts, selected: selected, metric: metric, wrap: map, legend: legend,
+          label: function (id) { return provName(id) + ' · ' + fmt(counts[id]) + ' BEV · ' + shareText(counts[id], totals[id]); } });
+      }
+      draw();
+    }).catch(function (e) {
+      var retry = el('button', { class: 'btn' }, L('Retry provinces', 'โหลดจังหวัดอีกครั้ง'));
+      retry.onclick = function () { evRegions(container, months, cats); };
+      container.replaceChildren(retry); console.error(e);
+    });
+  }
+
+  function evExplorer(root, idx, months, cats, b, ids, per, prior) {
+    var tracker = card(L('Growth tracker', 'ติดตามการเติบโต'), '', prior ? priorText(months, 'title') : L('No comparison period', 'ไม่มีช่วงเปรียบเทียบ'));
+    var current = fuelMix(idx, months, cats);
+    var fuels = ['bev','phev','hev'];
+    add(tracker, add(el('div', { class: 'tiles' }), ...fuels.map(function (f) {
+      return tile(f.toUpperCase(), fmt(current[f]), prior ? signedUnits(current[f] - prior[f]) + L(' units · ', ' คัน · ') + pctText(rate(current[f], prior[f])) : '—');
+    })));
+    var view = card(L('EV trends & brand comparison', 'แนวโน้มและการแข่งขันในตลาด EV'), '', filterText());
+    var controls = el('div', { class: 'seg', role: 'group', 'aria-label': L('EV chart', 'กราฟ EV') });
+    var labels = { share: L('Market penetration', 'ส่วนแบ่งตลาด'), growth: L('YoY growth', 'เติบโตเทียบปีก่อน'), battle: L('BEV brands', 'เทียบยี่ห้อ BEV') };
+    var picks = el('div', { class: 'controls' }), note = el('p', { class: 'note' }), plot = el('div');
+    add(view, controls, picks, note, plot);
+    var geo = card(L('BEV adoption by province', 'สัดส่วนรถไฟฟ้าล้วนรายจังหวัด'), '',
+      L('BEV registrations divided by all registrations in each province. Includes all provinces for the selected months and categories. Select a province to filter the dashboard.',
+        'ยอด BEV หารด้วยยอดจดทะเบียนทั้งหมดในแต่ละจังหวัด แสดงทุกจังหวัดตามช่วงเวลาและประเภทรถที่เลือก กดจังหวัดเพื่อกรองแดชบอร์ด'));
+    var region = el('div');
+    add(root, tracker, view, add(geo, region));
+    var totals = per.map(sumValues);
+    var before = b.order.map(function (k) {
+      var p = b.months[k].map(function (m) { return shiftMonth(m,-12); });
+      return p.every(function (m) { return D.okSet[m]; }) ? fuelMix(idx,p,cats) : null;
+    });
+    var mode = evMode === 'units' ? 'share' : evMode;
+    Object.keys(labels).forEach(function (key) {
+      var button = el('button', { type: 'button', 'data-mode': key }, labels[key]);
+      button.onclick = function () { mode = key; draw(); };
+      add(controls, button);
+    });
+    function draw() {
+      destroyCharts('evCompare');
+      evMode = mode;
+      Array.from(controls.children).forEach(function (btn) { btn.setAttribute('aria-pressed', btn.dataset.mode === mode); });
+      picks.replaceChildren(); plot.replaceChildren();
+      var series = [], battle = mode === 'battle';
+      note.textContent = mode === 'growth' ? L('Same months one year earlier. Gaps indicate missing or zero baselines.', 'เทียบเดือนเดียวกันของปีก่อน เว้นว่างเมื่อไม่มีฐานหรือฐานเป็นศูนย์') :
+        battle ? L('Percentage of all BEV registrations', 'ส่วนแบ่งภายในตลาดรถไฟฟ้าล้วน') : L('Percentage of all registrations', 'ส่วนแบ่งจากยอดจดทะเบียนทุกชนิดพลังงาน');
+      if (battle) {
+        evPair = [...new Set(evPair.concat(ids).filter(function (id) { return ids.includes(id); }))].slice(0,2);
+        if (evPair.length < 2) {
+          note.textContent = L('Select a broader range with at least two BEV brands.', 'ขยายช่วงเวลาให้มียอด BEV อย่างน้อยสองยี่ห้อ'); syncHash(); return;
+        }
+        evPair.forEach(function (id, i) {
+          var select = el('select');
+          ids.forEach(function (k) { if (k !== evPair[1-i]) select.add(new Option(brandLabel(k), k)); });
+          select.value = id;
+          select.onchange = function () { evPair[i] = select.value; draw(); picks.querySelectorAll('select')[i].focus({ preventScroll: true }); };
+          add(picks, add(el('label', { class: 'field' }, L('Brand ', 'ยี่ห้อ ') + (i+1)), select));
+          series.push([brandLabel(id), seriesFor(idx,'bf',id+'|bev',b,cats).map(function (v,j) { return per[j].bev ? 100*v/per[j].bev : null; })]);
+        });
+      } else fuels.forEach(function (f) {
+        series.push([f.toUpperCase(), per.map(function (m,i) {
+          return mode === 'growth' ? before[i] && rate(m[f], before[i][f]) : totals[i] ? 100*m[f]/totals[i] : null;
+        })]);
+      });
+      syncHash();
+      if (!series.some(function (s) { return s[1].some(Number.isFinite); })) return add(plot, el('p',{class:'empty-state'},L('No comparable data','ไม่มีข้อมูลให้เปรียบเทียบ')));
+      var canvas = el('canvas', { id: 'evCompareChart', 'aria-label': labels[mode], 'data-unit': mode === 'growth' ? 'growth' : 'share', 'data-export-note': note.textContent });
+      add(plot, add(el('div', { class: 'chart-box' }), canvas));
+      var options = baseOptions();
+      options.scales.y.ticks.callback = function (v) { return v + '%'; };
+      charts.evCompare = createChart(canvas, { type: 'line', options: options, data: { labels: b.labels,
+        datasets: series.map(function (s,i) {
+          var color = battle ? (i ? seriesColor(0) : css('--primary')) : fuelColor(fuels[i]);
+          return { label: s[0], data: s[1].map(function (v) { return v === null ? null : +v.toFixed(2); }), borderColor: color, backgroundColor: color, borderWidth: 2.5 };
+        }) } });
+    }
+    draw();
+    evRegions(region, months, cats);
+  }
+
+  function renderEV(idx) {
+    destroyCharts('evTrend');
+    var root = document.getElementById('ev'), months = selectedMonths(), cats = selCats(), b = buckets();
+    var mix = fuelMix(idx, months, cats), total = sumValues(mix);
+    var prior = priorOk(months) ? fuelMix(idx, priorMonths(months), cats) : null;
+    var before = prior && sumValues(prior), share = total && 100 * mix.bev / total;
+    var head = card(L('Battery electric vehicles (BEV)', 'รถไฟฟ้าล้วน (BEV)'), '', filterText());
+    var brands = bevByBrand(sumById(idx, 'bf', months, cats));
+    var ids = sortedIds(brands), top = ids[0];
+    add(head, add(el('div', { class: 'tiles' }),
+      tile(L('BEV registrations', 'ยอดจดทะเบียน BEV'), fmt(mix.bev), L('vehicles', 'คัน')),
+      tile(L('Market share', 'ส่วนแบ่งตลาด'), shareText(mix.bev, total), L('Of all registrations', 'ของยอดจดทะเบียนทั้งหมด')),
+      tile(L('Share change', 'ส่วนแบ่งที่เปลี่ยนไป'), before && total ? ptsText(share - 100 * prior.bev / before) : '—', priorText(months, 'title')),
+      tile(L('Leading brand', 'ยี่ห้ออันดับหนึ่ง'), top ? brandLabel(top) : '—', top ? shareText(brands[top], mix.bev) + L(' of BEVs', ' ของ BEV') : '')));
+    var trends = monthlyKpis(idx, months, cats);
+    var bevSeries = months.map(function (p) { return fuelMix(idx, [p], cats).bev; });
+    var tiles = head.querySelectorAll('.tile');
+    kpiTrend(tiles[0], '#/powertrain' + filterQuery(), bevSeries, months);
+    kpiTrend(tiles[1], '#/powertrain' + filterQuery(), trends[1], months, true);
+    if (top) kpiTrend(tiles[3], hrefFor('b', top), months.map(function (p) {
+      return sumById(idx, 'bf', [p], cats)[top + '|bev'] || 0;
+    }), months);
+    var title = L('BEV, PHEV and HEV registrations', 'ยอดจดทะเบียน BEV, PHEV และ HEV');
+    var trend = card(title, '', L('Plug-in hybrids (PHEV) and hybrids (HEV) are shown separately from BEVs.', 'แยกรถปลั๊กอินไฮบริด (PHEV) และไฮบริด (HEV) ออกจากยอดรถไฟฟ้าล้วน'));
+    var canvas = el('canvas', { id: 'evTrendChart', 'aria-label': title });
+    add(trend, add(el('div', { class: 'chart-box' }), canvas));
+    var ranking = card(L('Top BEV brands', 'อันดับยี่ห้อรถไฟฟ้าล้วน'), '', L('The source identifies fuel by brand, without model-level fuel data.', 'ข้อมูลเชื้อเพลิงแยกตามยี่ห้อ ไม่มีข้อมูลแยกตามรุ่น'));
+    if (ids.length) {
+      var all = sumById(idx, 'b', months, cats);
+      var rows = ids.slice(0, 12).map(function (id, i) {
+        return add(el('tr'), el('td', {}, i + 1), add(el('td'), link(hrefFor('b', id), brandLabel(id))),
+          el('td', { class: 'n' }, fmt(brands[id])), heatCell(shareText(brands[id], mix.bev), 100 * brands[id] / mix.bev),
+          el('td', { class: 'n' }, shareText(brands[id], all[id])));
+      });
+      if (ids.length > 1) add(ranking.head, link(compareHref('b', ids.slice(0, MAX_COMPARE)), L('Compare leading brands', 'เทียบยี่ห้อชั้นนำ'), 'btn'));
+      add(ranking, add(el('div', { class: 'table-wrap' }), table([['#'], [L('Brand', 'ยี่ห้อ')], [L('BEV units', 'BEV (คัน)'), 1],
+        [L('Share of BEVs', 'ส่วนแบ่งในตลาด BEV'), 1], [L('BEV share within brand', 'สัดส่วน BEV ในยี่ห้อ'), 1]], rows)));
+    } else add(ranking, el('p', { class: 'note empty-state' }, L('No BEV registrations in this selection.', 'ไม่พบยอดจดทะเบียน BEV ตามตัวกรองนี้')));
+    root.replaceChildren(head, trend, ranking);
+    var per = b.order.map(function (k) { return fuelMix(idx, b.months[k], cats); });
+    evExplorer(root, idx, months, cats, b, ids, per, prior);
+    charts.evTrend = createChart(canvas, { type: 'line', options: baseOptions(), data: {
+      labels: b.labels, datasets: ['bev', 'phev', 'hev'].map(function (key) {
+        var color = key === 'bev' ? css('--primary') : fuelColor(key);
+        return { label: key.toUpperCase(), data: per.map(function (m) { return m[key]; }),
+          borderColor: color, backgroundColor: color, borderWidth: 2.5, pointRadius: per.length > 36 ? 1 : 3 };
+      })
+    } });
+  }
+
   function renderPricePage(idx) {
     var months = selectedMonths(), cats = selCats();
     var units = sumById(idx, 'm', months, cats), total = sumValues(sumById(idx, 'b', months, cats));
-    var ranges = Object.fromEntries(Object.keys(D.pricesBy).map(function (id) {
-      return [id, priceRange(id, true)];
-    }).filter(function (entry) { return entry[1]; }));
+    var ranges = verifiedRanges();
     var priced = Object.keys(ranges);
     var band = PRICE_BANDS.map(function () { return { units: 0, models: [] }; }), covered = 0;
     priced.forEach(function (id) {
@@ -2028,7 +3480,7 @@
     priceCanvas.dataset.dimension = 'band';
     priceCanvas.dataset.exportNote = L('Grouped by latest verified official starting prices. Promotions excluded.', 'จัดกลุ่มตามราคาเริ่มต้นล่าสุดที่ยืนยันจากเว็บไซต์ทางการ ไม่รวมโปรโมชัน');
     if (charts.priceBand) charts.priceBand.destroy();
-    charts.priceBand = new Chart(priceCanvas, {
+    charts.priceBand = createChart(priceCanvas, {
       type: 'bar', options: o,
       data: { labels: PRICE_BANDS.map(function (b) { return b[2]; }).concat(L('No verified price', 'ยังไม่มีราคายืนยัน')), datasets: [{ data: band.map(function (b) { return b.units; }),
         backgroundColor: band.map(function (b) { return b === missing ? css('--hatch') : css('--accent'); }), borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'start', maxBarThickness: 56 }] },
@@ -2055,7 +3507,7 @@
     so.onClick = function (e, els) { if (els.length) location.hash = '#/model/' + pts[els[0].index].id + filterQuery(); };
     document.getElementById('priceScatter').dataset.exportNote = priceCanvas.dataset.exportNote;
     if (charts.priceScatter) charts.priceScatter.destroy();
-    charts.priceScatter = new Chart(document.getElementById('priceScatter'), {
+    charts.priceScatter = createChart(document.getElementById('priceScatter'), {
       type: 'scatter', options: so, plugins: [{ id: 'ptLabels', afterDatasetsDraw: function (ch) {
         var ctx = ch.ctx, meta = ch.getDatasetMeta(0), area = ch.chartArea, boxes = [];
         var dots = meta.data.map(function (pt) { return { l: pt.x - 7, r: pt.x + 7, t: pt.y - 7, b: pt.y + 7 }; });   // labels avoid other models' dots too
@@ -2089,6 +3541,13 @@
     showBudget();
 
     function showBudget() {
+      var q = new URLSearchParams(filterQuery()), limits = PRICE_BANDS[+budget.band] || [0, Infinity];
+      var cap = Math.min(limits[1] - 1, budget.max === null ? Infinity : budget.max);
+      var find = document.getElementById('openFinder');
+      find.hidden = cap < limits[0];
+      if (limits[0]) q.set('min', limits[0]);
+      if (isFinite(cap)) q.set('max', cap);
+      find.href = '#/finder?' + q;
       var scope = budget.band === 'all' ? priced : band[+budget.band].models;
       var ids = scope.filter(function (id) { return units[id] > 0 && (budget.max === null || ranges[id][0] <= budget.max); })
         .sort(function (a, b) { return units[b] - units[a]; });
@@ -2164,7 +3623,7 @@
       : L('No model launched in the selected period; try a longer range', 'ไม่มีรุ่นที่เริ่มมีทะเบียนในช่วงที่เลือก ลองเลือกช่วงที่ยาวขึ้น');
     canvas.dataset.dimension = 'launch';
     canvas.dataset.exportNote = LA.mode === 'cum' ? L('Cumulative since first registration', 'สะสมตั้งแต่เริ่มจดทะเบียน') : L('Monthly since first registration', 'รายเดือนนับจากเริ่มจดทะเบียน');
-    if (top.length) charts.launch = new Chart(canvas, {
+    if (top.length) charts.launch = createChart(canvas, {
       type: 'line', options: o,
       data: { labels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], datasets: top.map(function (x, i) {
         var run = 0, data = cum ? x.curve.map(function (v) { return (run += v); }) : x.curve;
@@ -2189,7 +3648,7 @@
     var box = document.getElementById('launchTable');
     box.textContent = '';
     box.appendChild(trs.length ? table([[L('Model', 'รุ่น')], [L('Launch month', 'เดือนเปิดตัว')], [L('Months', 'จำนวนเดือน'), 1], [L('First 3 months', '3 เดือนแรก'), 1], [L('First 6 months', '6 เดือนแรก'), 1], [L('Total to date', 'รวมถึงปัจจุบัน'), 1], [L('Registered before launch', 'ทะเบียนก่อนเปิดตัว'), 1], [L('Price', 'ราคา'), 1]], trs)
-      : el('p', { class: 'note' }, L('No model launched in the selected period; try a longer range', 'ไม่มีรุ่นที่เริ่มมีทะเบียนในช่วงที่เลือก ลองเลือกช่วงที่ยาวขึ้น')));
+      : el('p', { class: 'note empty-state' }, L('No model launched in the selected period; try a longer range', 'ไม่มีรุ่นที่เริ่มมีทะเบียนในช่วงที่เลือก ลองเลือกช่วงที่ยาวขึ้น')));
   }
 
   // ----- powertrain page: fuel types from the DLT brand x fuel file -----
@@ -2199,16 +3658,20 @@
     FUELS.forEach(function (f) { o[f[0]] = s[f[0]] || 0; });
     return o;
   }
+  function drawFuelMix(key, canvas, labels, per, tot) {
+    stackedArea(key, canvas, labels, FUELS.map(function (f, i) {
+      return { label: f[1], color: fuelColor(f[0]), data: per.map(function (o, j) { return tot[j] ? 100 * o[f[0]] / tot[j] : 0; }) };
+    }), { units: FUELS.map(function (f) { return per.map(function (o) { return o[f[0]]; }); }) });
+  }
   function renderPowertrain(idx) {
     var b = buckets(), cats = selCats(), months = selectedMonths();
     var per = b.order.map(function (k) { return fuelMix(idx, b.months[k], cats); }), tot = per.map(sumValues);
-    stackedArea('fuel', document.getElementById('fuelChart'), b.labels, FUELS.map(function (f, i) {
-      return { label: f[1], color: fuelColor(f[0]), data: per.map(function (o, j) { return tot[j] ? 100 * o[f[0]] / tot[j] : 0; }) };
-    }), { units: FUELS.map(function (f) { return per.map(function (o) { return o[f[0]]; }); }) });
+    drawFuelMix('fuel', document.getElementById('fuelChart'), b.labels, per, tot);
 
     var cur = fuelMix(idx, months, cats), pm = priorMonths(months);
     var prevOk = priorOk(months), prev = prevOk ? fuelMix(idx, pm, cats) : null;
     var ct = sumValues(cur), pt = prev ? sumValues(prev) : 0;
+    document.getElementById('openEV').href = '#/ev' + filterQuery();
     document.getElementById('fuelCompare').href = compareHref('m', []);
     var first = per[0], last = per[per.length - 1];
     document.getElementById('bevTrend').textContent = tot[0] && tot[tot.length - 1]
@@ -2229,8 +3692,7 @@
     basisNote(box, months, prevOk);
 
     // BEV brands: top 10 by battery-electric registrations in the range
-    var bf = sumById(idx, 'bf', months, cats), bev = {}, bevTot = 0;
-    Object.keys(bf).forEach(function (k) { var p = k.split('|'); if (p[1] === 'bev') { bev[p[0]] = bf[k]; bevTot += bf[k]; } });
+    var bf = sumById(idx, 'bf', months, cats), bev = bevByBrand(bf), bevTot = sumValues(bev);
     var topBev = sortedIds(bev).slice(0, 12);
     document.getElementById('bevChart').dataset.dimension = 'brand';
     hbar('bevRank', document.getElementById('bevChart'), topBev.map(brandLabel), topBev.map(function (id) { return bev[id]; }),
@@ -2250,7 +3712,7 @@
     Object.assign(document.getElementById('brandFuelChart').dataset, { dimension: 'brand', unit: 'share' });
     if (charts.brandFuel) charts.brandFuel.destroy();
     document.getElementById('brandFuelChart').parentNode.style.height = (60 + 30 * top.length) + 'px';
-    charts.brandFuel = new Chart(document.getElementById('brandFuelChart'), {
+    charts.brandFuel = createChart(document.getElementById('brandFuelChart'), {
       type: 'bar', options: o, plugins: [segLabels],
       data: { labels: top.map(brandLabel), datasets: FUELS.map(function (f, i) {
         return { label: f[1], backgroundColor: fuelColor(f[0]), borderColor: css('--surface'), borderWidth: { right: 1 }, borderSkipped: false, barPercentage: 0.75,
@@ -2270,7 +3732,7 @@
       ro.plugins.tooltip.callbacks.label = function (c) { return ' ' + c.dataset.label + ': ' + c.raw.toFixed(1) + '%'; };
       document.getElementById('fuelRegionChart').dataset.unit = 'share';
       if (charts.fuelRegion) charts.fuelRegion.destroy();
-      charts.fuelRegion = new Chart(document.getElementById('fuelRegionChart'), {
+      charts.fuelRegion = createChart(document.getElementById('fuelRegionChart'), {
         type: 'bar', options: ro, plugins: [segLabels],
         data: { labels: REGION_GROUPS.map(function (r) { return r[1]; }), datasets: FUELS.map(function (f, i) {
           return { label: f[1], backgroundColor: fuelColor(f[0]), borderColor: css('--surface'), borderWidth: { right: 1 }, borderSkipped: false, barPercentage: 0.75,
@@ -2312,7 +3774,7 @@
     var o = baseOptions();
     o.scales.y.ticks.callback = kTicks;
     o.plugins.tooltip.callbacks.label = function (ctx) { return ctx.raw === null ? null : ' ' + ctx.dataset.label + ': ' + fmt(ctx.raw) + L(' units', ' คัน'); };
-    charts[key] = new Chart(box.firstChild, {
+    charts[key] = createChart(box.firstChild, {
       data: { labels: labels, datasets: [
         { type: 'bar', label: name, data: values, backgroundColor: css('--accent'), borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'start', maxBarThickness: 34, order: 2 },
         { type: 'line', label: L('Same period last year', 'ช่วงเดียวกันปีก่อน'), data: prev, showLine: false, pointStyle: 'line',
@@ -2342,11 +3804,358 @@
     return t;
   }
 
+  // Personal workspace. Keep saved filters and dashboards as shareable routes.
+  var boardsKey = 'thai-auto-data.boards', recentKey = 'thai-auto-data.recent';
+  var monthKey = 'thai-auto-data.seenMonth', introKey = 'thai-auto-data.intro';
+  function readList(key) {
+    try {
+      var items = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(items)) return items.filter(function (v) {
+        return v && typeof v.name === 'string' && typeof v.hash === 'string' && v.hash.startsWith('#/');
+      });
+    } catch (e) {}
+    return [];
+  }
+  function writeList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); return true; }
+    catch (e) { flash(L('Browser storage unavailable', 'ไม่สามารถบันทึกในเบราว์เซอร์นี้')); return false; }
+  }
+  function action(text, fn, primary) {
+    var btn = el('button', { type: 'button', class: primary ? 'btn discover-action' : 'btn' }, text);
+    btn.onclick = fn;
+    return btn;
+  }
+  function rememberPage(page) {
+    if (page === 'personal' || !location.hash.startsWith('#/')) return;
+    var nav = document.querySelector('.side-nav [data-nav="' + page + '"]');
+    var name = nav ? nav.textContent : page === 'brand' ? brandLabel(D.detailArg) : modelName(D.detailArg);
+    if (page === 'compare' && D.detailArg) {
+      var req = parseCompareArg(D.detailArg);
+      name = req.ids.filter(function (id) { return cmpKnown(req.kind,id); }).slice(0,MAX_COMPARE)
+        .map(function (id) { return nameFor(req.kind,id); }).join(' / ') || name;
+    }
+    var hash = viewHash(location.hash);
+    var list = readList(recentKey).filter(function (entry) { return entry.hash.split('?')[0] !== hash.split('?')[0]; });
+    list.unshift({ name: name, hash: hash });
+    try { localStorage.setItem(recentKey, JSON.stringify(list.slice(0,12))); } catch (e) {}
+  }
+  function routeList(key) {
+    var box = el('div', { class: 'route-list' });
+    function draw() {
+      box.replaceChildren();
+      var list = readList(key);
+      if (!list.length) add(box, el('p', { class: 'note' }, L('No saved items yet', 'ยังไม่มีรายการ')));
+      list.forEach(function (v) {
+        var a = link(v.hash + (v.hash.includes('?') ? '&' : '?') + 'lang=' + LANG, v.name);
+        a.onclick = function () { if (appDialog.open) appDialog.close(); };
+        add(box, add(el('div', { class: 'controls' }), a, action(L('Remove','ลบ'), function () {
+          if (!confirm(L('Remove ', 'ลบ ') + v.name + '?')) return;
+          writeList(key, readList(key).filter(function (r) { return r.hash !== v.hash || r.name !== v.name; }));
+          draw();
+        })));
+      });
+    }
+    draw(); return box;
+  }
+  document.getElementById('manageBoards').onclick = function () {
+    var input = el('input', { required: '', maxlength: 60, placeholder: L('Dashboard name', 'ชื่อแดชบอร์ด'), 'aria-label': L('Dashboard name', 'ชื่อแดชบอร์ด') });
+    var form = el('form', { class: 'controls' });
+    add(form, input, el('button', { class: 'btn discover-action' }, L('Save current', 'บันทึกชุดนี้')));
+    var list = routeList(boardsKey);
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var name = input.value.trim(), existing = readList(boardsKey);
+      if (!name) return input.focus();
+      if (existing.some(function (v) { return v.name === name; }) && !confirm(L('Replace ', 'แทนที่ ') + name + '?')) return;
+      var next = existing.filter(function (v) { return v.name !== name; });
+      next.unshift({ name: name, hash: viewHash(location.hash) });
+      if (!writeList(boardsKey,next)) { appStatus.textContent = L('Could not save', 'บันทึกไม่สำเร็จ'); return; }
+      var fresh = routeList(boardsKey); list.replaceWith(fresh); list = fresh; input.value = '';
+    };
+    openPanel(L('My dashboards', 'ชุดแดชบอร์ดของฉัน'), el('p', { class: 'note' }, L('Save chart order and filters together. Use the same name to update.', 'บันทึกลำดับกราฟพร้อมตัวกรอง ใช้ชื่อเดิมเพื่ออัปเดต')), form, list);
+  };
+  function tour() {
+    var steps = [
+      ['overview', L('Find brands or models with search. Preview market totals in Filters before applying.', 'ใช้ช่องค้นหายี่ห้อหรือรุ่น กดตัวกรองเพื่อดูยอดก่อนเลือกใช้')],
+      ['finder', L('Choose a budget and driving needs. Star vehicles to compare them on your watchlist.', 'ระบุงบกับรูปแบบการใช้รถ แล้วกดดาวเพื่อเปรียบเทียบในรายการโปรด')],
+      ['dashboard', L('Customize your chart order and save named dashboards for different filters.', 'จัดลำดับกราฟและบันทึกชื่อแดชบอร์ดหลายชุดพร้อมตัวกรอง')],
+      ['personal', L('Check monthly changes and export a backup before moving browsers.', 'ดูความเปลี่ยนแปลงรายเดือนและสำรองการตั้งค่าก่อนเปลี่ยนเบราว์เซอร์')]
+    ];
+    var i = 0;
+    function draw() {
+      var step = steps[i], nav = document.querySelector('[data-nav="' + step[0] + '"]');
+      var open = link(nav.getAttribute('href'), nav.textContent + ' →', 'btn');
+      open.onclick = function () { appDialog.close(); };
+      var next = action(i === steps.length-1 ? L('Finish','เสร็จสิ้น') : L('Next','ถัดไป'), function () {
+        if (++i === steps.length) appDialog.close(); else draw();
+      }, true);
+      openPanel((i+1) + ' / ' + steps.length + ' · ' + nav.textContent, el('p', {}, step[1]),
+        add(el('div',{class:'controls'}), i && action(L('Back','ย้อนกลับ'),function () { i--; draw(); }), open, next));
+      next.focus();
+    }
+    draw();
+  }
+  function initPersonal() {
+    var notice = document.getElementById('dataUpdate'), last = lastOk();
+    try {
+      var seen = localStorage.getItem(monthKey);
+      if (!seen) localStorage.setItem(monthKey, last);
+      if (seen && seen < last) {
+        notice.hidden = false;
+        notice.firstChild.textContent += ' · ' + monthLabel(last,true) + ' →';
+      }
+      if (!localStorage.getItem(introKey)) {
+        var start = action(L('Quick tour', 'แนะนำการใช้งาน'), tour);
+        start.id = 'startTour';
+        document.getElementById('homeHeading').appendChild(start);
+        localStorage.setItem(introKey,'1');
+      }
+    } catch (e) {}
+  }
+  function preferences() {
+    var box = card(L('Preferences backup', 'สำรองการตั้งค่า'), '', L('Favorites, saved views, dashboards, theme, language and navigation. A restore replaces these settings. History is excluded.',
+      'สำรองรายการโปรด มุมมอง แดชบอร์ด ธีม ภาษา และเมนู การนำเข้าจะแทนที่การตั้งค่าเหล่านี้ ไม่รวมประวัติการเข้าชม'));
+    var status = el('p', { class: 'note', role: 'status' });
+    var file = el('input', { type: 'file', accept: '.json,application/json', hidden: '' });
+    var themeKey = 'thai-auto-data.theme', sideKey = 'thai-auto-data.sidebar';
+    var keys = [favoriteKey, viewKey, boardsKey, layoutKey, themeKey, sideKey, navKey, 'lang'];
+    function snapshotSettings() {
+      return Object.fromEntries(keys.map(function (key) { return [key, key === 'lang' ? LANG : localStorage.getItem(key)]; }));
+    }
+    function invalid() { status.textContent = L('Check the backup file and browser storage.', 'ตรวจสอบไฟล์สำรองและสิทธิ์จัดเก็บของเบราว์เซอร์'); }
+    var save = action(L('Export JSON', 'ส่งออก JSON'), function () {
+      try {
+        var data = JSON.stringify({ version: 1, settings: snapshotSettings() }, null, 2);
+        var url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+        var a = el('a', { href: url, download: 'thai-auto-preferences.json' });
+        a.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      } catch (e) { invalid(); }
+    }, true);
+    function validate(key, value) {
+      if (value === null && key !== 'lang') return true;
+      if (typeof value !== 'string') return false;
+      if (key === themeKey) return ['light','dark'].includes(value);
+      if (key === sideKey) return ['compact','full'].includes(value);
+      if (key === 'lang') return ['th','en'].includes(value);
+      if (key === navKey) return !value || value.split(',').every(function (k) { return /^nav-(home|market|cars|energy|data)$/.test(k); });
+      if (key === layoutKey) return value.split(',').every(function (k) { return Object.hasOwn(widgetTitles,k); });
+      var entries = JSON.parse(value);
+      return Array.isArray(entries) && entries.every(function (v) {
+        if (key === favoriteKey) return typeof v === 'string' && /^[bm]:/.test(v) && cmpKnown(v[0],v.slice(2));
+        return v && typeof v.name === 'string' && v.name.length <= 80 && typeof v.hash === 'string' &&
+          v.hash.startsWith('#/') && (key !== boardsKey || v.hash.startsWith('#/dashboard?'));
+      });
+    }
+    function restore(settings) {
+      keys.forEach(function (k) {
+        if (settings[k] === null) localStorage.removeItem(k); else localStorage.setItem(k,settings[k]);
+      });
+    }
+    file.onchange = async function () {
+      var f = file.files[0]; file.value = '';
+      if (!f) return;
+      try {
+        if (f.size > 2000000) return invalid();
+        var backup = JSON.parse(await f.text());
+        if (backup.version !== 1 || !keys.every(function (k) { return validate(k,backup.settings[k]); })) return invalid();
+        if (!confirm(L('Replace saved preferences and reload?', 'แทนที่การตั้งค่าและโหลดหน้าใหม่หรือไม่'))) return;
+        var old = snapshotSettings();
+        try { restore(backup.settings); } catch (e) { restore(old); throw e; }
+        setLang(backup.settings.lang);
+      } catch (e) { invalid(); }
+    };
+    return add(box, add(el('div',{class:'controls'}), save, action(L('Import JSON','นำเข้า JSON'), function () { file.click(); }), file),status);
+  }
+  function renderPersonal(idx) {
+    var last = lastOk(), previous = shiftMonth(last,-1), current = D.marketBy[last];
+    var root = document.getElementById('personal');
+    var update = card(L('Monthly updates','อัปเดตประจำเดือน'), monthLabel(last,true),
+      L('National registrations · All categories · Compared with the previous month','ยอดทั่วประเทศ รวมทุกหมวด เทียบกับเดือนก่อน'));
+    add(update.head, action(L('Quick tour','แนะนำการใช้งาน'),tour));
+    add(update, add(el('div',{class:'tiles'}),
+      tile(L('Registrations','จดทะเบียนใหม่'),fmt(current.total),monthLabel(last,true)),
+      tile(L('Monthly change','เทียบเดือนก่อน'),pctText(current.mom_pct)),
+      tile(L('Annual change','เทียบปีก่อน'),pctText(current.yoy_pct))),
+      link('#/report?month='+last+'&lang='+LANG,L('Monthly report →','เปิดรายงานรายเดือน →'),'btn'));
+    var alerts = card(L('Watchlist alerts','ความเคลื่อนไหวรายการโปรด'),'',L('National · Latest complete month vs previous month','ทั่วประเทศ · เดือนล่าสุดที่ข้อมูลครบเทียบเดือนก่อน'));
+    var values = {};
+    ['b','m'].forEach(function (kind) {
+      var cats = Object.keys(M.cats);
+      values[kind] = [sumById(idx,kind,[previous],cats),sumById(idx,kind,[last],cats)];
+    });
+    var rows = Array.from(favorites,function (key) {
+      var kind = key[0], id = key.slice(2), counts = values[kind], x = counts[0][id] || 0, y = counts[1][id] || 0;
+      var href = (kind === 'b' ? '#/brand/' : '#/model/') + id + '?lang=' + LANG + '&range=custom&from=' + last + '&to=' + last;
+      return add(el('tr'),add(el('td'),link(href,nameFor(kind,id))),el('td',{class:'n'},D.okSet[previous] ? fmt(x) : '—'),
+        el('td',{class:'n'},fmt(y)),el('td',{class:'n '+ptsClass(y-x)},D.okSet[previous] ? signedUnits(y-x) : '—'),pctCell(x ? rate(y,x) : ''));
+    });
+    if (rows.length) add(alerts, add(el('div',{class:'table-wrap'}), table([[L('Favorite','รายการโปรด')],[monthLabel(previous),1],[monthLabel(last),1],['Δ',1],['%',1]],rows)));
+    else add(alerts, link('#/ranking',L('Star brands or models to track them →','กดดาวที่ยี่ห้อหรือรุ่นเพื่อเริ่มติดตาม →')));
+    var history = card(L('Recently viewed','ดูล่าสุด'));
+    add(history.head, action(L('Clear history','ล้างประวัติ'),function () {
+      if (confirm(L('Clear recent history?', 'ล้างประวัติการเข้าชมหรือไม่')) && writeList(recentKey,[])) renderPersonal(idx);
+    }));
+    add(history,routeList(recentKey));
+    var boards = card(L('Dashboards','ชุดแดชบอร์ด'));
+    add(boards,routeList(boardsKey),link('#/dashboard',L('Manage dashboards →','จัดการชุดแดชบอร์ด →'),'btn'));
+    root.replaceChildren(update,alerts,boards,history,preferences());
+    try {
+      if ((localStorage.getItem(monthKey) || '') < last) localStorage.setItem(monthKey,last);
+      document.getElementById('dataUpdate').hidden = true;
+    } catch (e) {}
+  }
+
+  function renderQuality(idx) {
+    var root = document.getElementById('quality'), last = lastOk(), current = D.marketBy[last];
+    var filled = okPeriods(), models = Object.keys(D.modelInfo), verified = Object.keys(verifiedRanges()).length;
+    var scope = L('National · All categories','ทั่วประเทศ · ทุกประเภทรถ');
+    var head = card(L('Data coverage','ความครบถ้วนของข้อมูล'),monthLabel(last,true),scope);
+    add(head,add(el('div',{class:'tiles'}),
+      tile(L('Complete months','เดือนที่ข้อมูลครบ'),filled.length + ' / ' + (D.market.length + D.provisional.length),monthLabel(filled[0],true)+' – '+monthLabel(last,true)),
+      tile(L('Model match','จับคู่รุ่นสำเร็จ'),shareText(+current.total - +current.unmatched_model_units,+current.total),fmt(current.unmatched_model_units)+L(' unmatched',' คันที่ไม่พบรุ่น')),
+      tile(L('Verified list prices','มีราคายืนยัน'),verified+' / '+models.length,L('Models in catalog','รุ่นในฐานข้อมูล')),
+      tile(L('Provinces','จังหวัด'),Object.keys(D.provBy[last] || {}).length + ' / ' + Object.keys(D.provinceInfo).length,monthLabel(last,true))));
+    var audit = card(L('Monthly checks','ผลตรวจรายเดือน'),'',L('Complete requires published data and matching brand, fuel and provincial totals. Fuel is not available by model.',
+      'ตรวจว่าข้อมูลเผยแพร่ครบ และยอดรวมรายยี่ห้อ เชื้อเพลิง และจังหวัดตรงกับยอดตลาด ไม่มีข้อมูลเชื้อเพลิงรายรุ่น'));
+    var cats = Object.keys(M.cats);
+    var rows = D.market.concat(D.provisional).slice().sort(function (a,b) { return b.period.localeCompare(a.period); }).map(function (r) {
+      var p = r.period, source = D.sources[r.source_id];
+      var check = ['b','f'].every(function (k) { return sumValues(sumById(idx,k,[p],cats)) === +r.total; }) &&
+        Object.keys(D.provBy[p] || {}).length === Object.keys(D.provinceInfo).length &&
+        Object.values(D.provBy[p] || {}).reduce(function (s,v) { return s + sumValues(v); },0) === +r.total;
+      var ok = r.status === 'ok' && check;
+      var src = source && /^https?:/.test(source.url) ? link(source.url,L('Source','ต้นทาง')+' · '+(source.retrieved_on || r.source_id)) : el('span',{},r.source_id || '—');
+      return add(el('tr'),el('td',{'data-sort':p},monthLabel(p,true)),el('td',{class:ok?'up':'down'},ok?L('Checked','ผ่าน'):r.status==='ok'?L('Review','ตรวจสอบ'):r.status),
+        el('td',{class:'n'},r.total ? fmt(r.total) : '—'),el('td',{class:'n'},r.unmatched_model_units ? fmt(r.unmatched_model_units) : '—'),add(el('td'),src));
+    });
+    add(audit,add(el('div',{class:'table-wrap'}),table([[L('Month','เดือน')],[L('Status','สถานะ')],[L('Units','คัน'),1],[L('Unmatched','ไม่พบรุ่น'),1],[L('DLT · Retrieved','กรมการขนส่งทางบก · วันที่เก็บ')]],rows)),
+      link('#/data',L('Sources and downloads →','แหล่งข้อมูลและดาวน์โหลด →'),'btn'));
+    root.replaceChildren(head,audit);
+  }
+
+  // ---------- local watchlist ----------
+  var favoriteKey = 'thai-auto-data.favorites', favorites = new Set();
+  var watchNav = document.querySelector('[data-nav="watchlist"]');
+  function initFavorites() {
+    function readSaved() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(favoriteKey) || '[]');
+        favorites = new Set(Array.isArray(saved) ? saved.filter(function (key) {
+          return typeof key === 'string' && /^[bm]:/.test(key) && cmpKnown(key[0], key.slice(2));
+        }) : []);
+      } catch (e) { favorites = new Set(); }
+      syncFavorites();
+    }
+    readSaved();
+    window.addEventListener('storage', function (event) {
+      if (event.key !== favoriteKey && event.key !== null) return;
+      readSaved();
+      if (D.page === 'watchlist') renderExplorer();
+    });
+  }
+  function syncFavorites() {
+    watchNav.dataset.count = String(favorites.size);
+    document.querySelectorAll('[data-favorite]').forEach(updateFavoriteButton);
+  }
+  function updateFavoriteButton(button) {
+    var key = button.dataset.favorite, saved = favorites.has(key);
+    var label = saved ? L('Saved', 'บันทึกแล้ว') : L('Save', 'บันทึก');
+    button.setAttribute('aria-pressed', String(saved));
+    button.title = (saved ? L('Remove from watchlist: ', 'นำออกจากรายการโปรด: ') : L('Add to watchlist: ', 'เพิ่มในรายการโปรด: ')) + nameFor(key[0], key.slice(2));
+    var caption = button.querySelector('span');
+    if (caption) caption.textContent = label;
+  }
+  function favoriteButton(kind, id, withText) {
+    var key = kind + ':' + id;
+    var button = el('button', { type: 'button', class: 'btn favorite', 'data-favorite': key,
+      'aria-label': L('Watchlist: ', 'รายการโปรด: ') + nameFor(kind, id) });
+    button.appendChild(watchNav.querySelector('svg').cloneNode(true));
+    if (withText) button.appendChild(el('span'));
+    updateFavoriteButton(button);
+    button.onclick = function () {
+      var removing = favorites.has(key);
+      if (removing) favorites.delete(key); else favorites.add(key);
+      try {
+        localStorage.setItem(favoriteKey, JSON.stringify(Array.from(favorites)));
+        document.getElementById('saveWarning').hidden = true;
+      } catch (e) {
+        var warning = document.getElementById('saveWarning');
+        warning.hidden = false;
+        warning.textContent = L('Storage unavailable. Watchlist changes last until this page reloads.', 'เบราว์เซอร์บันทึกไม่ได้ การเปลี่ยนแปลงรายการโปรดจะอยู่จนกว่าจะโหลดหน้าใหม่');
+      }
+      syncFavorites();
+      document.getElementById('viewNotice').textContent = nameFor(kind, id) + (removing ? L(' removed from watchlist', ' ถูกนำออกจากรายการโปรดแล้ว') : L(' saved to watchlist', ' เพิ่มในรายการโปรดแล้ว'));
+      if (D.page === 'watchlist') {
+        var root = document.getElementById('watchlist');
+        var buttons = Array.from(root.querySelectorAll('.favorite')), pos = buttons.indexOf(button);
+        renderWatchlist(D.watchIndex);
+        buttons = root.querySelectorAll('.favorite');
+        focusTarget(buttons[Math.min(pos, buttons.length - 1)] || root.querySelector('h2'));
+      }
+    };
+    return button;
+  }
+  function detailHeading(kind, id, name) {
+    return add(el('div', { class: 'card-head' }), el('h2', { class: 'page-title' }, name), favoriteButton(kind, id, true));
+  }
+  function renderWatchlist(idx) {
+    var root = document.getElementById('watchlist');
+    root.replaceChildren();
+    D.watchIndex = idx;
+    if (!favorites.size) {
+      var empty = card(L('Your watchlist is empty', 'ยังไม่มีรายการโปรด'), '',
+        L('Select the star on a brand, model or ranking table to save it here.', 'กดดาวในหน้ายี่ห้อ รุ่นรถ หรือตารางอันดับ เพื่อเก็บไว้ดูที่นี่'));
+      empty.classList.add('empty-state');
+      empty.appendChild(link('#/ranking' + filterQuery(), L('Browse rankings', 'ดูอันดับรถ'), 'btn'));
+      root.appendChild(empty);
+      return;
+    }
+    add(root,link('#/personal', L('Monthly watchlist alerts →','ดูความเคลื่อนไหวรายเดือน →'),'btn'));
+    var months = selectedMonths(), cats = selCats();
+    ['b', 'm'].forEach(function (kind) {
+      var ids = Array.from(favorites).filter(function (key) { return key[0] === kind; }).map(function (key) { return key.slice(2); });
+      if (!ids.length) return;
+      var units = sumById(idx, kind, months, cats);
+      var prev = priorOk(months) ? sumById(idx, kind, priorMonths(months), cats) : null;
+      var section = card(kind === 'b' ? L('Brands', 'ยี่ห้อ') : L('Models', 'รุ่น'), String(ids.length),
+        L('Registrations vs ', 'ยอดจดทะเบียนเทียบ') + priorText(months, 'noun'));
+      var compare = link('#/compare/', '', 'btn'), checks = [];
+      function updateCompare() {
+        var selected = checks.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+        checks.forEach(function (c) { c.disabled = !c.checked && selected.length >= MAX_COMPARE; });
+        compare.textContent = L('Compare', 'เปรียบเทียบ') + ' (' + selected.length + '/' + MAX_COMPARE + ')';
+        compare.classList.toggle('disabled', selected.length < 2);
+        compare.setAttribute('aria-disabled', String(selected.length < 2));
+        if (selected.length >= 2) compare.href = compareHref(kind, selected);
+        else compare.removeAttribute('href');
+      }
+      if (ids.length > 1) section.head.appendChild(compare);
+      var list = el('ul', { class: 'saved-list' });
+      ids.forEach(function (id) {
+        var name = nameFor(kind, id), value = units[id] || 0;
+        var row = el('li');
+        if (ids.length > 1) {
+          var check = el('input', { type: 'checkbox', value: id, 'aria-label': L('Compare ', 'เปรียบเทียบ ') + name });
+          checks.push(check);
+          check.onchange = updateCompare;
+          row.appendChild(check);
+        }
+        var change = prev && prev[id] ? 100 * (value - prev[id]) / prev[id] : null;
+        add(row, link(hrefFor(kind, id), name), el('strong', {}, fmt(value) + L(' units', ' คัน')),
+          el('span', { class: change > 0 ? 'up' : change < 0 ? 'down' : 'na' }, pctText(change)), favoriteButton(kind, id));
+        list.appendChild(row);
+      });
+      updateCompare();
+      section.appendChild(list);
+      root.appendChild(section);
+    });
+  }
+
   // ---------- brand page ----------
   function renderBrand(root, brandId, idx) {
     if (!Object.hasOwn(D.brandName, brandId)) { notFound(root, L('Brand not found', 'ไม่พบยี่ห้อ')); return; }
     var name = brandLabel(brandId), months = selectedMonths(), cats = selCats(), b = buckets(), area = areaLabel(M.area);
-    add(root, crumbs([[name]]), el('h2', { class: 'page-title' }, name), el('p', { class: 'note filter-echo' }, filterText()));
+    add(root, crumbs([[name]]), detailHeading('b', brandId, name), el('p', { class: 'note filter-echo' }, filterText()));
     var s = standing(idx, 'b', brandId, months, cats);
     var models = Object.keys(D.modelInfo).filter(function (id) { return D.modelInfo[id].brand_id === brandId; });
     var mUnits = sumById(idx, 'm', months, cats), active = models.filter(function (id) { return mUnits[id]; });
@@ -2369,7 +4178,7 @@
     var fo = baseOptions();
     fo.scales.x.stacked = true; fo.scales.y.stacked = true; fo.scales.y.ticks.callback = kTicks;
     fo.plugins.tooltip.callbacks.label = function (ctx) { return ctx.raw ? ' ' + ctx.dataset.label + ': ' + fmt(ctx.raw) + L(' units', ' คัน') : null; };
-    charts['d-brandFuel'] = new Chart(fbox.firstChild, {
+    charts['d-brandFuel'] = createChart(fbox.firstChild, {
       type: 'bar', options: fo,
       data: { labels: b.labels, datasets: FUELS.map(function (f, i) {
         return { label: f[1], backgroundColor: fuelColor(f[0]), borderColor: css('--surface'), borderWidth: { top: 1 }, borderSkipped: 'start', maxBarThickness: 34,
@@ -2403,14 +4212,14 @@
         else picked.splice(picked.indexOf(id), 1);
         updateCompare();
       });
-      add(tr, add(el('td'), cb), add(el('td', { class: 'name' }), link('#/model/' + id + filterQuery(), modelName(id))),
+      add(tr, add(el('td'), cb), add(el('td', { class: 'name' }), favoriteButton('m', id), link('#/model/' + id + filterQuery(), modelName(id))),
         el('td', { class: 'n' }, fmt(mUnits[id])), el('td', { class: 'n' }, base ? (100 * mUnits[id] / base).toFixed(1) + '%' : '—'),
         el('td', { class: 'n' }, String(allRank.indexOf(id) + 1)),
         pctCell(prev && prev[id] ? (100 * (mUnits[id] - prev[id]) / prev[id]).toFixed(2) : ''), el('td', { class: 'n' }, rangeText(priceRange(id))));
       return tr;
     });
     wrap.appendChild(trs.length ? table([[L('Select', 'เลือก')], [L('Model', 'รุ่น')], [L('Units', 'คัน'), 1], [L('% of brand', '% ของยี่ห้อ'), 1], [L('Model rank', 'อันดับรุ่น'), 1], [priorText(months, 'short'), 1], [L('Sourced price', 'ราคาที่มีแหล่งอ้างอิง'), 1]], trs)
-      : el('p', { class: 'note' }, L('No matched model has units under these filters', 'ไม่มียอดจดทะเบียนของรุ่นที่จับคู่ได้ในตัวกรองนี้')));
+      : el('p', { class: 'note empty-state' }, L('No matched model has units under these filters', 'ไม่มียอดจดทะเบียนของรุ่นที่จับคู่ได้ในตัวกรองนี้')));
     updateCompare();
 
     var totals = b.order.map(function (k) { return sumValues(sumById(idx, 'b', b.months[k], cats)); });
@@ -2433,7 +4242,7 @@
     var info = D.modelInfo[modelId];
     if (!Object.hasOwn(D.modelInfo, modelId)) { notFound(root, L('Model not found', 'ไม่พบรุ่น')); return; }
     var name = modelName(modelId), months = selectedMonths(), cats = selCats(), b = buckets(), area = areaLabel(M.area);
-    add(root, crumbs([[brandLabel(info.brand_id), '#/brand/' + info.brand_id + filterQuery()], [info.name]]), el('h2', { class: 'page-title' }, name),
+    add(root, crumbs([[brandLabel(info.brand_id), '#/brand/' + info.brand_id + filterQuery()], [info.name]]), detailHeading('m', modelId, name),
       el('p', { class: 'note filter-echo' }, filterText()));
     var s = standing(idx, 'm', modelId, months, cats), brandUnits = brandBase(info.brand_id, sumById(idx, 'b', months, cats), sumById(idx, 'm', months, cats));
     var range = priceRange(modelId), last = months[months.length - 1];
@@ -2444,6 +4253,8 @@
       tile(L('Price (sourced)', 'ราคา (มีแหล่งอ้างอิง)'), range ? rangeText(range) : L('No data yet', 'ยังไม่มีข้อมูล'), range ? range[2] + L(' variants', ' รุ่นย่อย') : L('Help add it on GitHub', 'ช่วยเพิ่มได้ที่ GitHub'))));
     root.appendChild(add(el('div', { class: 'controls' }), link(compareHref('m', [modelId]), L('Compare with other models →', 'เปรียบเทียบกับรุ่นอื่น →'), 'btn')));
 
+    if (verifiedRanges()[modelId]) add(root, link('#/costs?car=' + modelId + '&lang=' + LANG, L('Estimate ownership costs', 'คำนวณค่าใช้จ่ายในการถือครอง'), 'btn discover-action'));
+    showRivals(root, [modelId]);
     var totals = b.order.map(function (k) { return sumValues(sumById(idx, 'b', b.months[k], cats)); }), cache = {};
     makeTrend(root, {
       key: 'd-model', title: L('Registrations', 'ยอดจดทะเบียน'), subtitle: L('Add other models to compare', 'เพิ่มรุ่นอื่นเพื่อเปรียบเทียบ'), nameOf: modelName,
@@ -2466,12 +4277,13 @@
     vc.appendChild(vbox); root.appendChild(vc);
     showVariants();
     function showVariants() {
-      var message = el('p', { class: 'status', role: 'status', tabindex: '-1' }, L('Loading registered variant names…', 'กำลังโหลดชื่อรุ่นย่อยในทะเบียน…'));
+      var message = el('p', { class: 'status loading', role: 'status', tabindex: '-1' }, L('Loading registered variant names…', 'กำลังโหลดชื่อรุ่นย่อยในทะเบียน…'));
       var hadFocus = vbox.contains(document.activeElement);
       vbox.replaceChildren(message);
       if (hadFocus) message.focus();
       loadVariants().then(drawVariants).catch(function () {
         if (!vbox.isConnected) return;
+        message.className = 'status error';
         message.textContent = L('Variant names could not load. Try again.', 'โหลดชื่อรุ่นย่อยไม่สำเร็จ กรุณาลองใหม่');
         var retry = el('button', { type: 'button', class: 'btn' }, L('Retry variant names', 'ลองโหลดชื่อรุ่นย่อยอีกครั้ง'));
         retry.onclick = showVariants;
@@ -2497,7 +4309,7 @@
         return add(el('tr'), add(el('td'), sourceLabel(x.variant || L('(blank)', '(ว่าง)'))), el('td', {}, CAT_LABEL[x.category] || x.category),
           el('td', { class: 'n' }, fmt(x.units)), el('td', { class: 'n' }, (100 * x.units / total).toFixed(1) + '%'),
           el('td', { class: 'n' }, monthLabel(x.last)));
-      })) : el('p', { class: 'note' }, L('No registrations in the selected period', 'ไม่มีการจดทะเบียนในช่วงที่เลือก')));
+      })) : el('p', { class: 'note empty-state' }, L('No registrations in the selected period', 'ไม่มีการจดทะเบียนในช่วงที่เลือก')));
     }
   }
 
@@ -2588,73 +4400,6 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
-  // Search box: the WAI-ARIA APG combobox with list autocomplete (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/),
-  // keyboard behaviour after Downshift (MIT): arrows move, Enter picks, Escape closes then clears; focus stays in the box.
-  // o: { id, label, placeholder, disabled, items: () => [{ id, label, sub, units }], onPick: id => void }
-  function comboBox(o) {
-    var wrap = el('div', { class: 'combo' }), listId = o.id + '-list';
-    var input = el('input', { type: 'text', id: o.id, role: 'combobox', autocomplete: 'off', spellcheck: 'false', 'aria-autocomplete': 'list',
-      'aria-expanded': 'false', 'aria-controls': listId, 'aria-label': o.label, placeholder: o.placeholder });
-    input.disabled = !!o.disabled;
-    var list = el('ul', { role: 'listbox', id: listId, class: 'combo-list', 'aria-label': o.label });
-    var live = el('span', { class: 'sr-only', 'aria-live': 'polite' });
-    var shown = [], active = -1;
-    list.hidden = true;
-    function filter(q) {
-      var all = o.items(), toks = q.toLowerCase().split(/\s+/).map(function (t) { return t.replace(/[-_.()]/g, ''); }).filter(Boolean);
-      if (!toks.length) return all.sort(function (a, b) { return b.units - a.units; }).slice(0, 8);   // empty box: biggest first
-      var whole = toks.join('');
-      return all.map(function (it) {
-        var flat = it.label.toLowerCase().replace(/[\s\-_.()]+/g, '');
-        if (!toks.every(function (t) { return flat.indexOf(t) >= 0; })) return null;
-        var starts = flat.indexOf(whole) === 0 || it.label.toLowerCase().split(/[\s\-]+/).some(function (w) { return w.indexOf(toks[0]) === 0; });
-        return { it: it, score: starts ? 0 : 1 };
-      }).filter(Boolean)
-        .sort(function (a, b) { return a.score - b.score || b.it.units - a.it.units || a.it.label.localeCompare(b.it.label); })
-        .slice(0, 8).map(function (x) { return x.it; });
-    }
-    function setActive(i) {
-      active = i;
-      Array.prototype.forEach.call(list.children, function (li, k) { li.setAttribute('aria-selected', String(k === i)); });
-      if (i >= 0) { input.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({ block: 'nearest' }); }
-      else input.removeAttribute('aria-activedescendant');
-    }
-    function open() {
-      shown = filter(input.value);
-      list.textContent = '';
-      shown.forEach(function (it, k) {
-        var li = add(el('li', { role: 'option', id: o.id + '-opt-' + k, 'aria-selected': 'false' }), el('span', {}, it.label), el('span', { class: 'sub' }, it.sub || ''));
-        li.addEventListener('mousedown', function (e) { e.preventDefault(); pick(k); });   // keep focus in the box
-        list.appendChild(li);
-      });
-      if (!shown.length) list.appendChild(el('li', { class: 'empty', role: 'option', 'aria-disabled': 'true' }, L('No match', 'ไม่พบ')));
-      list.hidden = false;
-      input.setAttribute('aria-expanded', 'true');
-      live.textContent = shown.length ? shown.length + L(' results', ' รายการ') : L('No match', 'ไม่พบ');
-      setActive(input.value.trim() && shown.length ? 0 : -1);
-    }
-    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); setActive(-1); }
-    function pick(k) { var it = shown[k]; if (!it) return; input.value = ''; close(); o.onPick(it.id); }
-    input.addEventListener('input', open);
-    input.addEventListener('click', function () { if (list.hidden) open(); });
-    input.addEventListener('blur', close);
-    input.addEventListener('keydown', function (e) {
-      var n = shown.length;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (list.hidden) { open(); return; }
-        if (n) setActive(e.key === 'ArrowDown' ? (active + 1) % n : (active <= 0 ? n - 1 : active - 1));
-      } else if (e.key === 'Enter') {
-        if (!list.hidden && active >= 0) { e.preventDefault(); pick(active); }
-      } else if (e.key === 'Escape') {
-        if (!list.hidden) { e.preventDefault(); close(); } else input.value = '';
-      }
-    });
-    add(wrap, input, list, live);
-    wrap.input = input;
-    return wrap;
-  }
-
   function renderCompare(root, arg, idx) {
     var req = parseCompareArg(arg), kind = req.kind;
     var ids = Array.from(new Set(req.ids.filter(function (id) { return cmpKnown(kind, id); }))).slice(0, MAX_COMPARE);
@@ -2663,8 +4408,7 @@
     var cur = sumById(idx, kind, months, cats);
     var what = kind === 'b' ? L('brands', 'ยี่ห้อ') : L('models', 'รุ่น');
     var heading = kind === 'b' ? L('Compare brands', 'เปรียบเทียบยี่ห้อ') : L('Compare models', 'เปรียบเทียบรุ่น');
-    add(root, crumbs([[heading]]),
-      el('h2', { class: 'page-title' }, ids.length > 1 ? ids.map(function (id) { return nameFor(kind, id); }).join(L(' vs ', ' เทียบกับ ')) : heading),
+    add(root, el('h2', { class: 'page-title' }, ids.length > 1 ? ids.map(function (id) { return nameFor(kind, id); }).join(L(' vs ', ' เทียบกับ ')) : heading),
       el('p', { class: 'note filter-echo' }, filterText()));
     function go(next) {
       CMP.focus = true;
@@ -2728,8 +4472,7 @@
       pick.appendChild(sug);
     }
     var mUnits = sumById(idx, 'm', months, cats), bUnits = kind === 'b' ? cur : sumById(idx, 'b', months, cats);
-    var bf = sumById(idx, 'bf', months, cats), bev = {};
-    Object.keys(bf).forEach(function (k) { var p = k.split('|'); if (p[1] === 'bev') bev[p[0]] = bf[k]; });
+    var bf = sumById(idx, 'bf', months, cats), bev = bevByBrand(bf);
     var sets = [
       [L('Top 4 models', '4 รุ่นยอดสูงสุด'), 'm', sortedIds(mUnits).filter(function (id) { return D.modelInfo[id]; }).slice(0, 4)],
       [L('Top 4 brands', '4 ยี่ห้อยอดสูงสุด'), 'b', sortedIds(bUnits).slice(0, 4)],
@@ -2745,12 +4488,14 @@
       'This dataset records fuel by brand and province. A fuel breakdown by model is unavailable here.',
       'ชุดข้อมูลนี้แยกชนิดเชื้อเพลิงตามยี่ห้อและจังหวัด จึงแสดงรายละเอียดแยกตามรุ่นไม่ได้')));
     root.appendChild(pick);
+    if (kind === 'm' && ids.length && !full) showRivals(root, ids);
     if (CMP.focus) {
       CMP.focus = false;
       (full ? chips.querySelector('.chip:last-of-type button') : combo.input).focus();
     }
     if (!ids.length) { pick.appendChild(el('p', { class: 'note' }, L('Nothing chosen yet. Pick at least 2 to compare', 'ยังไม่ได้เลือก เลือกอย่างน้อย 2 รายการเพื่อเปรียบเทียบ'))); return; }
 
+    if (kind === 'm' && ids.length >= 2) shortlist(root, ids, popularity(idx, months, cats, mUnits));
     // ----- side-by-side table -----
     var all = okPeriods(), b = buckets(), span = monthLabel(months[0]) + '–' + monthLabel(last), monthCache = {};
     function monthUnits(p) { return monthCache[p] || (monthCache[p] = sumById(idx, kind, [p], cats)); }
@@ -2853,6 +4598,7 @@
         csv.push(row);
       });
     });
+    if (AutoUI.enhanceTable) AutoUI.enhanceTable(t);
     tc.appendChild(add(el('div', { class: 'table-wrap' }), t));
     var stem = 'thai-auto-data-compare-' + ids.join('-');
     var dlTable = el('button', { type: 'button', class: 'btn' }, L('Download table (CSV)', 'ดาวน์โหลดตาราง (CSV)'));
@@ -2877,7 +4623,7 @@
         return ' ' + ctx.dataset.label + ': ' + (units ? fmt(ctx.raw) + L(' units', ' คัน') : ctx.raw.toFixed(2) + '%');
       };
       if (charts['d-cmp']) charts['d-cmp'].destroy();
-      charts['d-cmp'] = new Chart(rbox.firstChild, {
+      charts['d-cmp'] = createChart(rbox.firstChild, {
         type: 'line', options: opt, plugins: [endLabels],
         data: { labels: b.labels, datasets: ids.map(function (id, i) {
           return { label: nameFor(kind, id), borderColor: seriesColor(i), backgroundColor: seriesColor(i), borderWidth: 2,
@@ -2928,7 +4674,7 @@
       o.scales.y.grid = { display: false };
       o.interaction = { mode: 'index', intersect: false, axis: 'y' };
       o.plugins.tooltip.callbacks.label = function (ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.raw.toFixed(2) + '%'; };
-      charts['d-cmpRegion'] = new Chart(box.firstChild, {
+      charts['d-cmpRegion'] = createChart(box.firstChild, {
         type: 'bar', options: o,
         data: { labels: REGION_GROUPS.map(function (r) { return r[1]; }), datasets: ids.map(function (id, i) {
           return { label: nameFor(kind, id), backgroundColor: seriesColor(i), borderRadius: 3, borderSkipped: 'start', barPercentage: 0.85,
@@ -2951,7 +4697,7 @@
     o.scales.y.grid = { display: false };
     o.interaction = { mode: 'index', intersect: false, axis: 'y' };
     o.plugins.tooltip.callbacks.label = function (ctx) { return ctx.raw ? ' ' + ctx.dataset.label + ': ' + ctx.raw.toFixed(1) + '%' : null; };
-    charts['d-cmpFuel'] = new Chart(box.firstChild, {
+    charts['d-cmpFuel'] = createChart(box.firstChild, {
       type: 'bar', options: o, plugins: [segLabels],
       data: { labels: ids.map(brandLabel), datasets: FUELS.map(function (f, i) {
         return { label: f[1], backgroundColor: fuelColor(f[0]), borderColor: css('--surface'), borderWidth: { right: 1 }, borderSkipped: false, barPercentage: 0.7,
@@ -2979,7 +4725,7 @@
     po.scales.x.ticks.callback = function (v) { return '฿' + (v / 1000) + 'k'; };
     po.scales.y.grid = { display: false }; po.scales.y.beginAtZero = false;
     po.plugins.tooltip.callbacks.label = function (ctx) { return ' ' + rangeText(priceRange(priced[ctx.dataIndex])); };
-    charts['d-price'] = new Chart(pbox.firstChild, {
+    charts['d-price'] = createChart(pbox.firstChild, {
       type: 'bar', options: po,
       data: {
         labels: priced.map(modelName),
@@ -2996,7 +4742,7 @@
   }
 
   function notFound(root, msg) {
-    add(root, crumbs([[msg]]), add(el('section', { class: 'card' }), el('h2', { class: 'page-title' }, msg),
+    add(root, crumbs([[msg]]), add(el('section', { class: 'card empty-state' }), el('h2', { class: 'page-title' }, msg),
       el('p', { class: 'note' }, L('The link may be old or mistyped; try the ranking page', 'ลิงก์อาจเก่าหรือพิมพ์ผิด ลองดูจากหน้าอันดับ')), link('#/ranking' + filterQuery(), L('Go to the ranking', 'ไปหน้าอันดับ'), 'btn')));
   }
   function crumbs(items) {
@@ -3021,8 +4767,11 @@
   }
 
   // ---------- router ----------
-  var PAGES = ['overview', 'ranking', 'trends', 'powertrain', 'segments', 'origin', 'regions', 'seasonality', 'prices', 'launches', 'data'];
+  var PAGES = ['costs', 'personal', 'quality', 'analytics', 'dashboard', 'finder', 'ev', 'periods', 'report', 'overview', 'watchlist', 'ranking', 'trends', 'powertrain', 'segments', 'origin', 'regions', 'seasonality', 'prices', 'launches', 'data'];
   function route() {
+    if (appDialog.open) appDialog.close();
+    if (views.open) views.close();
+    closeChart();
     var h = location.hash || '#/';
     if (h.indexOf('#/') !== 0) return;   // in-page anchors such as #cite
     var parts = h.slice(2).split('?'), path = parts[0].replace(/\/$/, '');
@@ -3045,6 +4794,16 @@
       A.kind = 'b';
       D.controlsBuilt = false;
     }
+    if (page === 'ev') {
+      var evParams = new URLSearchParams(parts[1]);
+      evMode = ['growth', 'battle'].includes(evParams.get('mode')) ? evParams.get('mode') : 'share';
+      evPair = (evParams.get('brands') || '').split(',').filter(function (id) { return Object.hasOwn(D.brandName, id); }).slice(0,2);
+    }
+    if (page === 'costs') costModel = new URLSearchParams(parts[1]).get('car');
+    if (page === 'analytics') readAnalytics(new URLSearchParams(parts[1]));
+    if (page === 'dashboard') layout = dashboardLayout(new URLSearchParams(parts[1]).get('charts'));
+    if (page === 'finder') finder = finderQuery(new URLSearchParams(parts[1]));
+    if (page === 'periods' || page === 'report') readAnalysis(page, new URLSearchParams(parts[1]));
     buildControlsOnce();
     var changed = page !== D.page || (m && D.lastArg !== D.detailArg);
     var drawerOpen = document.body.classList.contains('nav-open');
@@ -3053,7 +4812,7 @@
     document.getElementById('status').hidden = page === 'overview';
     if (changed) {
       destroyCharts('');
-      if (page !== D.page) document.getElementById('viewNotice').textContent = '';
+      document.getElementById('viewNotice').textContent = '';
     }
     document.querySelectorAll('[data-page]').forEach(function (sec) { sec.hidden = true; });
     var detail = document.getElementById('detail');
@@ -3062,7 +4821,10 @@
     document.querySelectorAll('[data-page~="' + page + '"]').forEach(function (sec) { sec.hidden = false; });
     delete document.documentElement.dataset.deepLink;
     var pf = pageFilters(page);
-    document.getElementById('filterbar').hidden = !Object.keys(pf).length;
+    filterBar.hidden = false;
+    document.getElementById('shareLink').hidden = page === 'watchlist';
+    document.querySelector('.filter-actions').hidden = !Object.keys(pf).length;
+    if (panel.open) setFilterPanel(false);
     document.getElementById('fRange').hidden = !pf.range;
     document.getElementById('fCustom').hidden = !pf.range || M.range !== 'custom';
     document.getElementById('fGrain').hidden = !pf.grain;
@@ -3071,14 +4833,52 @@
     document.getElementById('fArea').parentNode.hidden = !pf.area;
     setNav(page === 'brand' || page === 'model' ? '' : page);
     var title = document.querySelector('.side-nav a[data-nav="' + page + '"]');
+    updateHeading(page, title);
     if (page === 'overview') document.title = overviewTitle;
     else if (!m) document.title = (title ? title.textContent : L('Thai Car Market', 'ตลาดรถยนต์ไทย')) + ' · thai-auto-data';
     renderExplorer();
+    rememberPage(page);
+  }
+  function updateHeading(page, nav) {
+    var heading = document.getElementById('sectionHeading');
+    document.getElementById('homeHeading').hidden = page !== 'overview';
+    heading.hidden = page === 'overview';
+    if (heading.hidden) return;
+
+    // Reuse the localized navigation and overview copy.
+    var title = heading.querySelector('h1'), description = heading.querySelector('p');
+    var entry = nav && document.querySelector('.explore-card[href="' + nav.getAttribute('href') + '"] span');
+    var label = nav ? nav.textContent : page === 'brand' ? L('Brand profile', 'ข้อมูลยี่ห้อ') : L('Model profile', 'ข้อมูลรุ่นรถ');
+    var icon = nav || document.querySelector('[data-nav="segments"]');
+    title.replaceChildren(icon.querySelector('svg').cloneNode(true), label);
+    description.textContent = page === 'watchlist' ? L('Saved brands and models on this browser', 'ยี่ห้อและรุ่นรถที่บันทึกในเบราว์เซอร์นี้') : entry ? entry.textContent : '';
+    description.hidden = !description.textContent;
+  }
+  var navKey = 'thai-auto-data.navGroups';
+  var navGroups = Array.from(document.querySelectorAll('.side-group button'));
+  function expandGroup(button, expanded) {
+    button.setAttribute('aria-expanded', String(expanded));
+    document.getElementById(button.getAttribute('aria-controls')).classList.toggle('folded', !expanded);
+  }
+  function setupGroups() {
+    var saved = [];
+    try { saved = (localStorage.getItem(navKey) || '').split(','); } catch (e) {}
+    navGroups.forEach(function (button) {
+      expandGroup(button, !saved.includes(button.getAttribute('aria-controls')));
+      button.onclick = function () {
+        expandGroup(button, button.getAttribute('aria-expanded') !== 'true');
+        var folded = navGroups.filter(function (b) { return b.getAttribute('aria-expanded') === 'false'; });
+        try { localStorage.setItem(navKey, folded.map(function (b) { return b.getAttribute('aria-controls'); }).join(',')); } catch (e) {}
+      };
+    });
   }
   function setNav(page) {
     setDrawer(false);
-    document.querySelectorAll('.side-nav a').forEach(function (a) {
-      if (a.getAttribute('data-nav') === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    document.querySelectorAll('.side-nav a, .bottom-nav a').forEach(function (a) {
+      if ((a.dataset.nav || a.dataset.tab) === page) {
+        a.setAttribute('aria-current', 'page');
+        if (a.dataset.nav) expandGroup(a.parentNode.previousElementSibling.querySelector('button'), true);
+      } else a.removeAttribute('aria-current');
     });
   }
 
@@ -3097,11 +4897,13 @@
   var menu = document.getElementById('menuBtn'), side = document.getElementById('side');
   var backdrop = document.getElementById('navBackdrop'), skip = document.getElementById('skipLink');
   var closeDrawer = document.getElementById('drawerClose');
+  var bottomMenu = document.querySelector('.bottom-nav button'), menuOpener = menu;
   function setDrawer(open, restoreFocus) {
     document.body.classList.toggle('nav-open', open);
     document.querySelector('.page').inert = open;
     skip.inert = open;
     menu.setAttribute('aria-expanded', String(open));
+    bottomMenu.setAttribute('aria-expanded', String(open));
     backdrop.hidden = !open;
     if (open) {
       side.setAttribute('role', 'dialog');
@@ -3110,10 +4912,17 @@
       closeDrawer.focus();
     } else {
       ['role', 'aria-modal', 'aria-label'].forEach(function (a) { side.removeAttribute(a); });
-      if (restoreFocus) menu.focus();
+      if (restoreFocus) menuOpener.focus();
     }
   }
-  menu.onclick = function () { setDrawer(true); };
+  menu.onclick = bottomMenu.onclick = function () { menuOpener = this; setDrawer(true); };
+  document.querySelector('.bottom-nav').addEventListener('click', function (event) {
+    var link = event.target.closest('a');
+    if (link && link.getAttribute('aria-current') && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault();
+      window.scrollTo(0, 0);
+    }
+  });
   backdrop.onclick = closeDrawer.onclick = function () { setDrawer(false, true); };
   skip.onclick = function (e) { e.preventDefault(); focusTarget(document.getElementById('main')); };
   document.addEventListener('keydown', function (e) {
@@ -3122,7 +4931,7 @@
       e.preventDefault();
       setDrawer(false, true);
     } else if (e.key === 'Tab') {
-      var links = side.querySelectorAll('a[href]'), last = links[links.length - 1];
+      var links = side.querySelectorAll('a[href], .side-group button, #installApp:not([hidden])'), last = Array.from(links).filter(function (link) { return link.getClientRects().length; }).pop();
       if ((e.shiftKey && document.activeElement === closeDrawer) || (!e.shiftKey && document.activeElement === last)) {
         e.preventDefault();
         (e.shiftKey ? last : closeDrawer).focus();
@@ -3150,12 +4959,79 @@
     }
   });
   translateStatic();
+  setupGroups();
+  var sidebarToggle = document.getElementById('sidebarToggle');
+  function syncSidebar() {
+    var compact = document.documentElement.classList.contains('compact');
+    sidebarToggle.setAttribute('aria-expanded', String(!compact));
+    sidebarToggle.title = compact ? L('Expand sidebar', 'ขยายเมนู') : L('Collapse sidebar', 'ย่อเมนู');
+    sidebarToggle.setAttribute('aria-label', sidebarToggle.title);
+  }
+  side.querySelectorAll('[data-nav]').forEach(function (a) { a.title = a.textContent; });
+  syncSidebar();
+  sidebarToggle.hidden = false;
+  sidebarToggle.onclick = function () {
+    var compact = document.documentElement.classList.toggle('compact');
+    syncSidebar();
+    try { localStorage.setItem('thai-auto-data.sidebar', compact ? 'compact' : 'full'); } catch (e) {}
+  };
+  document.getElementById('insights').setAttribute('aria-label', L('Quick insights', 'สรุปตามตัวกรอง'));
+  var install = document.getElementById('installApp'), installPrompt;
+  var standalone = window.matchMedia('(display-mode: standalone)');
+  function updateInstall() {
+    install.hidden = standalone.matches || !!navigator.standalone || !window.isSecureContext;
+  }
+  updateInstall();
+  standalone.addEventListener('change', updateInstall);
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    installPrompt = event;
+    updateInstall();
+  });
+  window.addEventListener('appinstalled', function () {
+    installPrompt = null; install.hidden = true;
+  });
+  install.onclick = function () {
+    if (document.body.classList.contains('nav-open')) setDrawer(false, true);
+    if (installPrompt) {
+      var prompt = installPrompt;
+      installPrompt = null;
+      prompt.prompt().catch(installGuide);
+    } else installGuide();
+  };
+  function installGuide() {
+    openPanel(L('Install Thai Auto Data', 'ติดตั้ง Thai Auto Data'),
+      el('p', {}, L('On iPhone or iPad, open in Safari, tap Share and choose Add to Home Screen.', 'บน iPhone หรือ iPad เปิดใน Safari แตะแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม')),
+      el('p', {}, L('In other browsers, look for Install app or Add to Home Screen in the browser menu. Availability varies by browser.', 'ในเบราว์เซอร์อื่น เปิดเมนูแล้วมองหาติดตั้งแอปหรือเพิ่มไปยังหน้าจอหลัก ตัวเลือกขึ้นอยู่กับเบราว์เซอร์')),
+      el('p', { class: 'note' }, L('Load each area online first to use its cached data offline.', 'เปิดข้อมูลพื้นที่ที่ต้องการขณะออนไลน์ก่อน เพื่อเก็บข้อมูลไว้ใช้ออฟไลน์')));
+  }
   function showOfflineStatus() { document.getElementById('offlineNotice').hidden = navigator.onLine; }
   window.addEventListener('online', showOfflineStatus);
   window.addEventListener('offline', showOfflineStatus);
   showOfflineStatus();
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    window.addEventListener('load', function () {
+      var sw = navigator.serviceWorker, applying = false;
+      sw.addEventListener('controllerchange', function () { if (applying) location.reload(); });
+      sw.register('sw.js').then(function (registration) {
+        function offer() {
+          if (!sw.controller || !registration.waiting) return;
+          document.getElementById('appUpdate').hidden = false;
+          document.getElementById('applyUpdate').onclick = function () {
+            if (!registration.waiting) return location.reload();
+            applying = true;
+            registration.waiting.postMessage('ACTIVATE_UPDATE');
+          };
+        }
+        function track() {
+          var worker = registration.installing;
+          if (worker) worker.addEventListener('statechange', offer);
+          offer();
+        }
+        track();
+        registration.addEventListener('updatefound', track);
+      }).catch(function (error) { console.warn(error); });
+    });
   }
   var bootRetry = document.getElementById('bootRetry');
   bootRetry.onclick = function () { location.reload(); };
@@ -3187,14 +5063,16 @@
     D.brandName = {}; D.brandCountry = {};
     res[1].forEach(function (b) { D.brandName[b.brand_id] = b.name; D.brandCountry[b.brand_id] = b.parent_country; });
     D.modelInfo = {}; res[2].forEach(function (m) { D.modelInfo[m.model_id] = m; });
+    initFavorites();
+    initPersonal();
+    AutoUI.setupSearch(res[1], res[2], hrefFor);
     D.statusText = L('Latest complete data: ', 'ข้อมูลครบล่าสุด: ') + monthLabel(lastOk(), true) + L(' · Source: Department of Land Transport', ' · แหล่งข้อมูล: กรมการขนส่งทางบก');
     var stEl = document.getElementById('status');
     stEl.className = 'status';
     stEl.textContent = D.statusText;
     window.addEventListener('hashchange', route);
     route();
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { renderExplorer(); });
+    window.addEventListener('themechange', function () { renderExplorer(); });
   }).catch(function (e) {
     var st = document.getElementById('status');
     st.hidden = false;
@@ -3208,7 +5086,8 @@
     var button = this;
     var url = D.page === 'ranking' ? new URL((A.kind === 'b' ? 'pages/brands/' : 'pages/models/') + location.hash, location.href).href : location.href;
     function done() {
-      button.textContent = L('Link copied', 'คัดลอกลิงก์แล้ว');
+      button.classList.add('copied');
+      button.querySelector('span').textContent = L('Link copied', 'คัดลอกลิงก์แล้ว');
       document.getElementById('viewNotice').textContent = L('Link copied.', 'คัดลอกลิงก์แล้ว');
     }
     if (!navigator.clipboard) { window.prompt(L('Copy this link', 'คัดลอกลิงก์นี้'), url); return; }
