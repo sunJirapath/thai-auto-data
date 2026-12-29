@@ -100,8 +100,9 @@ def static_html(f):
     previous = f"{int(per[:4]) - 1}{per[4:]}"
     prev_th, prev_en = month_names(previous)
     yoy = pct(complete["yoy_pct"])
-    compare_th = f"{yoy} เทียบกับ {prev_th}" if complete["yoy_pct"] else "ไม่มีข้อมูลเทียบกับปีก่อน"
-    compare_en = f"{yoy} vs {prev_en}" if complete["yoy_pct"] else "Year-over-year comparison unavailable"
+    change = f'<b class="change{" decline" if float(complete["yoy_pct"] or 0) < 0 else ""}">{yoy}</b>'
+    compare_th = f"{change} เทียบกับ {prev_th}" if complete["yoy_pct"] else "ไม่มีข้อมูลเทียบกับปีก่อน"
+    compare_en = f"{change} vs {prev_en}" if complete["yoy_pct"] else "Year-over-year comparison unavailable"
     leader = f["top_b"][0]
     leader_name = escape(f["brands"][leader["brand_id"]])
     leader_units = n(leader["units"])
@@ -119,15 +120,13 @@ def static_html(f):
       <p class="note locale-copy" lang="en"><time datetime="{pending_period}">{pending_en}</time> · Provisional national total <strong>{pending_total} registrations</strong> · Brand and model detail pending</p>
     </div>"""
     return f"""<section class="card" id="seoStatic" data-page="overview" aria-labelledby="seoStaticH">
-    <h2 id="seoStaticH"><span class="locale-copy" lang="th">เดือนล่าสุดที่ข้อมูลครบ · <time datetime="{per}">{th}</time></span><span class="locale-copy" lang="en">Latest complete month · <time datetime="{per}">{en}</time></span></h2>
-    <p class="note locale-copy" lang="th"><strong class="latest-count">{total} คัน</strong> จดทะเบียนใหม่ทั่วประเทศ · {compare_th}</p>
-    <p class="note locale-copy" lang="en"><strong class="latest-count">{total} vehicles</strong> newly registered nationwide · {compare_en}</p>
-    <p class="note locale-copy" lang="th">ที่มา <a href="https://web.dlt.go.th/statistics/">กรมการขนส่งทางบก</a> · <a href="data/sources.csv">ทะเบียนแหล่งข้อมูล</a></p>
-    <p class="note locale-copy" lang="en">Source <a href="https://web.dlt.go.th/statistics/">Department of Land Transport</a> · <a href="data/sources.csv">Source register</a></p>{provisional}
-    <p class="note locale-copy" lang="th">ยี่ห้อที่จดทะเบียนมากที่สุด <strong>{leader_name} · {leader_units} คัน</strong></p>
-    <p class="note locale-copy" lang="en">Most-registered brand <strong>{leader_name} · {leader_units} vehicles</strong></p>
-    <p class="note locale-copy" lang="th">อัปเดตข้อมูลล่าสุด <time datetime="{f['modified']}">{mod_th}</time></p>
-    <p class="note locale-copy" lang="en">Data last updated <time datetime="{f['modified']}">{mod_en}</time></p>
+    <div class="snapshot">
+      <h2 id="seoStaticH">{locale_copy("ยอดจดทะเบียนทั่วประเทศ", "Nationwide registrations")} · <time datetime="{per}">{locale_copy(th, en)}</time></h2>
+      <p class="locale-copy" lang="th"><strong class="latest-count">{total} <small>คัน</small></strong>{compare_th}</p>
+      <p class="locale-copy" lang="en"><strong class="latest-count">{total} <small>vehicles</small></strong>{compare_en}</p>
+      <p class="note locale-copy" lang="th">ยี่ห้อที่จดทะเบียนมากที่สุด <strong>{leader_name} · {leader_units} คัน</strong></p>
+      <p class="note locale-copy" lang="en">Most-registered brand <strong>{leader_name} · {leader_units} vehicles</strong></p>
+    </div>{provisional}
     <div class="controls">
       <a class="btn" href="#/ranking?range=custom&amp;from={per}&amp;to={per}"><span class="locale-copy" lang="th">ดูอันดับ</span><span class="locale-copy" lang="en">View rankings</span></a>
       <a class="btn" href="#/compare/"><span class="locale-copy" lang="th">เปรียบเทียบรุ่น</span><span class="locale-copy" lang="en">Compare models</span></a>
@@ -136,6 +135,10 @@ def static_html(f):
     </div>
     <details>
       <summary><span class="locale-copy" lang="th">10 อันดับยี่ห้อและรุ่น เดือน{f['th']}</span><span class="locale-copy" lang="en">Top 10 brands and models in {f['en']}</span></summary>
+      <p class="note locale-copy" lang="th">ที่มา <a href="https://web.dlt.go.th/statistics/">กรมการขนส่งทางบก</a> · <a href="data/sources.csv">ทะเบียนแหล่งข้อมูล</a></p>
+      <p class="note locale-copy" lang="en">Source <a href="https://web.dlt.go.th/statistics/">Department of Land Transport</a> · <a href="data/sources.csv">Source register</a></p>
+      <p class="note locale-copy" lang="th">อัปเดตข้อมูลล่าสุด <time datetime="{f['modified']}">{mod_th}</time></p>
+      <p class="note locale-copy" lang="en">Data last updated <time datetime="{f['modified']}">{mod_en}</time></p>
       <p class="note locale-copy" lang="th"><a href="pages/brands/">อันดับยี่ห้อ</a> · <a href="pages/models/">อันดับรุ่น</a> · <a href="pages/ev/">ยอดจดทะเบียน EV</a> · <a href="pages/monthly/">ยอดจดทะเบียนรายเดือนย้อนหลัง</a> · <a href="summaries/market_monthly.csv">ยอดรายเดือน CSV</a></p>
       <p class="note locale-copy" lang="en"><a href="#/ranking?rank=brand&amp;range=custom&amp;from={per}&amp;to={per}&amp;lang=en">Brand rankings</a> · <a href="#/ranking?rank=model&amp;range=custom&amp;from={per}&amp;to={per}&amp;lang=en">Model rankings</a> · <a href="#/powertrain?range=custom&amp;from={per}&amp;to={per}&amp;lang=en">EV registrations</a> · <a href="pages/monthly/">Monthly archive (Thai and English)</a> · <a href="summaries/market_monthly.csv">Monthly totals CSV</a></p>
       <div class="two">
@@ -296,13 +299,19 @@ def page_html(slug, p):
 <meta name="twitter:image" content="{SITE}site/og-image.png">
 <meta name="twitter:image:alt" content="Thai new-vehicle registrations · ยอดจดทะเบียนรถใหม่ในไทย">
 <meta property="og:locale" content="th_TH">
-<link rel="stylesheet" href="{up}site/style.css?v=33">
+<script src="{up}site/theme.js"></script>
+<script defer src="{up}site/mobile-nav.js" data-root="{up}"></script>
+<script defer src="{up}site/search.js" data-root="{up}"></script>
+<script defer src="{up}site/tables.js?v=2"></script>
+<link rel="stylesheet" href="{up}site/style.css?v=46">
 {share_script}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
 <main style="max-width:1000px;margin:0 auto;padding:16px">
 <section class="card">
+  <div class="global-search" id="globalSearch" role="search" hidden></div>
+  <button type="button" id="themeToggle" hidden></button>
   <h1>{p['h1']}</h1>
   <p>{p['th']}</p>
   <p lang="en">{p['en']}</p>
@@ -343,6 +352,29 @@ def build_sitemap(xml, urls, changed, today):
     return re.sub(r"(<urlset[^>]*>\n).*?(</urlset>)", lambda m: m.group(1) + body + m.group(2), xml, count=1, flags=re.S)
 
 
+def province_ev():
+    """Build a compact province breakdown with the rest of each data refresh."""
+    totals = Counter()
+    lines = ["period,province_iso,RY1,RY2,RY3"]
+    for province in rows("data/provinces.csv"):
+        iso = province["province_iso"]
+        counts = Counter()
+        periods = set()
+        with (ROOT / "summaries/areas" / f"{iso}.csv").open(encoding="utf-8") as src:
+            for r in csv.DictReader(src):
+                if r["kind"] == "f":
+                    periods.add(r["period"])
+                    if r["id"] == "bev":
+                        counts[r["period"], r["category"]] += int(r["units"])
+                        totals[r["period"], r["category"]] += int(r["units"])
+        for p in sorted(periods):
+            lines.append(",".join([p, iso] + [str(counts[p, c]) for c in ("RY1", "RY2", "RY3")]))
+    national = Counter({(r["period"], r["category"]): int(r["units"])
+                        for r in rows("summaries/areas/all.csv") if r["kind"] == "f" and r["id"] == "bev"})
+    assert totals == national, "Provincial BEV totals differ from national data"
+    return "\n".join(lines) + "\n"
+
+
 def main():
     check = "--check" in sys.argv
     f = build_facts()
@@ -370,6 +402,9 @@ def main():
     old = {p_: p_.read_text(encoding="utf-8") if p_.exists() else "" for p_ in out}
     # lastmod = data month's release date is unknown here, so use the build date; only touch it when content changed
     changed = {urls[p_] for p_ in out if out[p_] != old[p_]}
+    ev_path = ROOT / "summaries/province_bev.csv"
+    out[ev_path] = province_ev()
+    old[ev_path] = ev_path.read_text(encoding="utf-8") if ev_path.exists() else ""
     sm = map_p.read_text(encoding="utf-8")
     out[map_p], old[map_p] = build_sitemap(sm, list(urls.values()), changed, date.today().isoformat()), sm
     stale = [p_.relative_to(ROOT).as_posix() for p_ in out if out[p_] != old[p_]]

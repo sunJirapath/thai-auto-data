@@ -25,7 +25,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sunjirapath.github.io/thai-auto-data/site/og-image.png">
 <meta name="twitter:image:alt" content="Thai Car Market: monthly new vehicle registrations in Thailand">
-<meta name="theme-color" content="#2a78d6">
+<meta name="theme-color" content="#202124">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="site/icon-192.png">
 <link rel="icon" href="site/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 <script type="application/ld+json">
@@ -141,12 +143,16 @@
   const hashLang = new URLSearchParams(hashQuery).get('lang');
   const queryLang = new URLSearchParams(location.search).get('lang');
   let savedLang;
-  try { savedLang = localStorage.getItem('lang'); } catch {}
+  try {
+    savedLang = localStorage.getItem('lang');
+    if (localStorage.getItem('thai-auto-data.sidebar') === 'compact') document.documentElement.classList.add('compact');
+  } catch {}
   document.documentElement.lang = [hashLang, queryLang, savedLang].find(lang => lang === 'th' || lang === 'en') || 'th';
   if (document.documentElement.lang === 'en') document.title = 'New Car Registrations in Thailand | thai-auto-data';
 }
 </script>
-<link rel="stylesheet" href="site/style.css?v=33">
+<script src="site/theme.js"></script>
+<link rel="stylesheet" href="site/style.css?v=46">
 <noscript><style>#status{display:none}#status.loading ~ .foot{display:block}</style></noscript>
 </head>
 <body>
@@ -154,54 +160,102 @@
 <div class="shell">
 <div class="side" id="side">
   <button class="btn drawer-close" id="drawerClose" type="button">Close menu</button>
-  <nav class="side-nav" aria-label="Pages">
-    <h2 class="side-group">Market</h2>
-    <a href="#/" data-nav="overview">Overview</a>
-    <a href="#/ranking" data-nav="ranking">Ranking</a>
-    <a href="#/trends" data-nav="trends">Trends</a>
-    <a href="#/seasonality" data-nav="seasonality">Seasonality</a>
-    <h2 class="side-group">Cars</h2>
-    <a href="#/segments" data-nav="segments">Segments</a>
-    <a href="#/powertrain" data-nav="powertrain">Powertrain / EV</a>
-    <a href="#/prices" data-nav="prices">Price bands</a>
-    <a href="#/launches" data-nav="launches">New models</a>
-    <h2 class="side-group">Brands & places</h2>
-    <a href="#/origin" data-nav="origin">Brand origin</a>
-    <a href="#/regions" data-nav="regions">Regions</a>
-    <a href="#/compare/" data-nav="compare">Compare</a>
-    <h2 class="side-group">Data</h2>
-    <a href="#/data" data-nav="data">Data</a>
+  <div class="side-head">
+    <a class="brand" href="#/" aria-label="Thai Auto Data"><img src="site/favicon.svg" width="32" height="32" alt=""><span>Thai Auto Data</span></a>
+    <button type="button" id="sidebarToggle" aria-controls="pageNav" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 4v16m7-11-3 3 3 3"/></svg></button>
+  </div>
+  <nav id="pageNav" class="side-nav" aria-label="Pages">
+    <h2 class="side-group"><button type="button" aria-expanded="true" aria-controls="nav-home">Workspace</button></h2>
+    <div class="nav-items" id="nav-home">
+      <a href="#/" data-nav="overview"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+      <a href="#/dashboard" data-nav="dashboard"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 10h18M10 10v11M14 17v-2m3 2v-4"/></svg>My dashboard</a>
+      <a href="#/personal" data-nav="personal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>My workspace</a>
+      <a href="#/watchlist" data-nav="watchlist"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5l3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/></svg>Watchlist</a>
+    </div>
+    <h2 class="side-group"><button type="button" aria-expanded="true" aria-controls="nav-market">Market</button></h2>
+    <div class="nav-items" id="nav-market">
+      <a href="#/analytics" data-nav="analytics"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-6 4 3 6-7M8 18v-2m5 2v-5m5 5v-7"/></svg>Market analytics</a>
+      <a href="#/ranking" data-nav="ranking"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V10h6v10m0 0V4h6v16m0 0v-7h6v7H3"/></svg>Ranking</a>
+      <a href="#/periods" data-nav="periods"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4M4 12h16"/></svg>Period comparison</a>
+      <a href="#/trends" data-nav="trends"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18l7-8 4 4 7-9m-6 0h6v6"/></svg>Trends</a>
+      <a href="#/seasonality" data-nav="seasonality"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15h1m5 0h1"/></svg>Seasonality</a>
+      <a href="#/report" data-nav="report"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 16v-3m3 3V9m3 7v-5"/></svg>Monthly report</a>
+    </div>
+    <h2 class="side-group"><button type="button" aria-expanded="true" aria-controls="nav-cars">Cars</button></h2>
+    <div class="nav-items" id="nav-cars">
+      <a href="#/costs" data-nav="costs"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg>Car costs</a>
+      <a href="#/finder" data-nav="finder"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 12v-2l2-3h4l2 3v2M6 10h8"/></svg>Car finder</a>
+      <a href="#/compare/" data-nav="compare"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18l-4-4m4 14H3l4 4"/></svg>Compare</a>
+      <a href="#/prices" data-nav="prices"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12zM8 8h.1"/></svg>Price bands</a>
+      <a href="#/launches" data-nav="launches"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 2v6m-3-3h6"/></svg>New models</a>
+      <a href="#/segments" data-nav="segments"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17v-5l3-7h12l3 7v5H3zm1-6h16M6 14h2m8 0h2M5 17v3m14-3v3"/></svg>Segments</a>
+    </div>
+    <h2 class="side-group"><button type="button" aria-expanded="true" aria-controls="nav-energy">Energy & places</button></h2>
+    <div class="nav-items" id="nav-energy">
+      <a href="#/ev" data-nav="ev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h16v12H3zM21 10v4M12 8l-3 4h4l-3 4"/></svg>EV dashboard</a>
+      <a href="#/powertrain" data-nav="powertrain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2L4 14h7l-1 8 10-12h-7z"/></svg>Powertrain / EV</a>
+      <a href="#/origin" data-nav="origin"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>Brand origin</a>
+      <a href="#/regions" data-nav="regions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>Regions</a>
+    </div>
+    <h2 class="side-group"><button type="button" aria-expanded="true" aria-controls="nav-data">Data</button></h2>
+    <div class="nav-items" id="nav-data">
+      <a href="#/quality" data-nav="quality"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"/></svg>Data quality</a>
+      <a href="#/data" data-nav="data"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg>Data</a>
+    </div>
+    <button type="button" id="installApp" class="btn" title="Install app" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h9M4 4v16h16v-6M17 2v10m-4-4 4 4 4-4M8 16h5"/></svg>Install app</button>
   </nav>
 </div>
 <div class="nav-backdrop" id="navBackdrop" hidden></div>
 <div class="page">
   <header class="top">
     <button type="button" class="menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false">☰ Menu</button>
-    <div>
+    <div id="homeHeading">
       <h1><a class="home-link" href="#/"><span class="locale-copy" lang="th">ยอดจดทะเบียนรถยนต์ล่าสุดในไทย</span><span class="locale-copy" lang="en">New Car Registrations in Thailand</span></a></h1>
       <p class="lede locale-copy" lang="th">สถิติรถจดทะเบียนใหม่รายเดือน แยกยี่ห้อ รุ่น จังหวัด และเชื้อเพลิง <strong>ตัวเลขเป็นยอดจดทะเบียน ไม่ใช่ยอดขาย</strong></p>
       <p class="lede locale-copy" lang="en">Monthly new registrations by brand, model, province and fuel. <strong>All figures are registrations, not sales.</strong></p>
     </div>
+    <div id="sectionHeading" hidden>
+      <a href="#/">Thai Auto Data</a>
+      <h1></h1>
+      <p></p>
+    </div>
     <nav class="links">
+      <button type="button" id="themeToggle" hidden></button>
       <span class="lang-switch" role="group" aria-label="Language"><a href="?lang=en" data-lang="en" lang="en" hreflang="en">English</a><a href="?lang=th" data-lang="th" lang="th" hreflang="th">ไทย</a></span>
-      <a href="https://github.com/sunJirapath/thai-auto-data">GitHub</a>
-      <a href="#/data">Cite & download</a>
+      <a href="https://github.com/sunJirapath/thai-auto-data" aria-label="GitHub"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span>GitHub</span></a>
+      <a href="#/data"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></svg><span>Cite & download</span></a>
     </nav>
   </header>
 
+  <dialog class="app-dialog" id="appDialog" aria-labelledby="appTitle">
+    <div class="card-head"><h2 id="appTitle"></h2><button type="button" class="btn" aria-label="Close">×</button></div>
+    <div id="appContent"></div>
+    <p class="note" role="status"></p>
+  </dialog>
+  <dialog id="views" aria-labelledby="viewsTitle">
+    <div class="card-head"><h2 id="viewsTitle">Saved views</h2><button type="button" class="btn" aria-label="Close">×</button></div>
+    <form class="controls"><input required maxlength="80" aria-label="View name" placeholder="View name"><button class="btn">Save view</button></form>
+    <p class="note" role="status"></p>
+    <div id="viewList"></div>
+  </dialog>
+  <dialog id="chartViewer" aria-labelledby="viewerTitle">
+    <div class="viewer-head">
+      <div><h2 id="viewerTitle"></h2><p id="viewerScope" class="note"></p></div>
+      <button type="button" class="btn" id="closeViewer" autofocus>×</button>
+    </div>
+    <div class="viewer-body"></div>
+  </dialog>
   <main id="main" tabindex="-1">
   <!-- Crawlable summary: regenerated by scripts/build_seo.py after each data refresh; do not edit by hand -->
   <!-- seo:static:start -->
   <section class="card" id="seoStatic" data-page="overview" aria-labelledby="seoStaticH">
-    <h2 id="seoStaticH"><span class="locale-copy" lang="th">เดือนล่าสุดที่ข้อมูลครบ · <time datetime="2026-11">พฤศจิกายน 2569</time></span><span class="locale-copy" lang="en">Latest complete month · <time datetime="2026-11">November 2026</time></span></h2>
-    <p class="note locale-copy" lang="th"><strong class="latest-count">52,850 คัน</strong> จดทะเบียนใหม่ทั่วประเทศ · +20.4% เทียบกับ พฤศจิกายน 2568</p>
-    <p class="note locale-copy" lang="en"><strong class="latest-count">52,850 vehicles</strong> newly registered nationwide · +20.4% vs November 2025</p>
-    <p class="note locale-copy" lang="th">ที่มา <a href="https://web.dlt.go.th/statistics/">กรมการขนส่งทางบก</a> · <a href="data/sources.csv">ทะเบียนแหล่งข้อมูล</a></p>
-    <p class="note locale-copy" lang="en">Source <a href="https://web.dlt.go.th/statistics/">Department of Land Transport</a> · <a href="data/sources.csv">Source register</a></p>
-    <p class="note locale-copy" lang="th">ยี่ห้อที่จดทะเบียนมากที่สุด <strong>Toyota · 16,081 คัน</strong></p>
-    <p class="note locale-copy" lang="en">Most-registered brand <strong>Toyota · 16,081 vehicles</strong></p>
-    <p class="note locale-copy" lang="th">อัปเดตข้อมูลล่าสุด <time datetime="2026-12-03">3 ธันวาคม 2569</time></p>
-    <p class="note locale-copy" lang="en">Data last updated <time datetime="2026-12-03">December 3, 2026</time></p>
+    <div class="snapshot">
+      <h2 id="seoStaticH"><span class="locale-copy" lang="th">ยอดจดทะเบียนทั่วประเทศ</span><span class="locale-copy" lang="en">Nationwide registrations</span> · <time datetime="2026-11"><span class="locale-copy" lang="th">พฤศจิกายน 2569</span><span class="locale-copy" lang="en">November 2026</span></time></h2>
+      <p class="locale-copy" lang="th"><strong class="latest-count">52,850 <small>คัน</small></strong><b class="change">+20.4%</b> เทียบกับ พฤศจิกายน 2568</p>
+      <p class="locale-copy" lang="en"><strong class="latest-count">52,850 <small>vehicles</small></strong><b class="change">+20.4%</b> vs November 2025</p>
+      <p class="note locale-copy" lang="th">ยี่ห้อที่จดทะเบียนมากที่สุด <strong>Toyota · 16,081 คัน</strong></p>
+      <p class="note locale-copy" lang="en">Most-registered brand <strong>Toyota · 16,081 vehicles</strong></p>
+    </div>
     <div class="controls">
       <a class="btn" href="#/ranking?range=custom&amp;from=2026-11&amp;to=2026-11"><span class="locale-copy" lang="th">ดูอันดับ</span><span class="locale-copy" lang="en">View rankings</span></a>
       <a class="btn" href="#/compare/"><span class="locale-copy" lang="th">เปรียบเทียบรุ่น</span><span class="locale-copy" lang="en">Compare models</span></a>
@@ -210,6 +264,10 @@
     </div>
     <details>
       <summary><span class="locale-copy" lang="th">10 อันดับยี่ห้อและรุ่น เดือนพฤศจิกายน 2569</span><span class="locale-copy" lang="en">Top 10 brands and models in November 2026</span></summary>
+      <p class="note locale-copy" lang="th">ที่มา <a href="https://web.dlt.go.th/statistics/">กรมการขนส่งทางบก</a> · <a href="data/sources.csv">ทะเบียนแหล่งข้อมูล</a></p>
+      <p class="note locale-copy" lang="en">Source <a href="https://web.dlt.go.th/statistics/">Department of Land Transport</a> · <a href="data/sources.csv">Source register</a></p>
+      <p class="note locale-copy" lang="th">อัปเดตข้อมูลล่าสุด <time datetime="2026-12-03">3 ธันวาคม 2569</time></p>
+      <p class="note locale-copy" lang="en">Data last updated <time datetime="2026-12-03">December 3, 2026</time></p>
       <p class="note locale-copy" lang="th"><a href="pages/brands/">อันดับยี่ห้อ</a> · <a href="pages/models/">อันดับรุ่น</a> · <a href="pages/ev/">ยอดจดทะเบียน EV</a> · <a href="pages/monthly/">ยอดจดทะเบียนรายเดือนย้อนหลัง</a> · <a href="summaries/market_monthly.csv">ยอดรายเดือน CSV</a></p>
       <p class="note locale-copy" lang="en"><a href="#/ranking?rank=brand&amp;range=custom&amp;from=2026-11&amp;to=2026-11&amp;lang=en">Brand rankings</a> · <a href="#/ranking?rank=model&amp;range=custom&amp;from=2026-11&amp;to=2026-11&amp;lang=en">Model rankings</a> · <a href="#/powertrain?range=custom&amp;from=2026-11&amp;to=2026-11&amp;lang=en">EV registrations</a> · <a href="pages/monthly/">Monthly archive (Thai and English)</a> · <a href="summaries/market_monthly.csv">Monthly totals CSV</a></p>
       <div class="two">
@@ -221,54 +279,86 @@
   <!-- seo:static:end -->
 
   <div id="status" class="status loading" role="status"><span class="locale-copy" lang="th">กำลังโหลดข้อมูล…</span><span class="locale-copy" lang="en">Loading data…</span></div>
+  <p class="status error" id="saveWarning" role="status" hidden></p>
   <p class="status" id="viewNotice" role="status"></p>
+  <div class="controls update-strip" id="appUpdate" role="status" hidden><span>App update available</span><button type="button" class="btn" id="applyUpdate">Update and reload</button></div>
+  <div class="controls update-strip" id="dataUpdate" role="status" hidden><a href="#/personal">New monthly data</a></div>
   <p class="status" id="offlineNotice" role="status" hidden>Offline. Previously loaded data may still be available. Reconnect to refresh it.</p>
   <button type="button" class="btn" id="bootRetry" hidden>Retry</button>
   <noscript><p class="status error">เปิด JavaScript เพื่อใช้กราฟ หรือดาวน์โหลดข้อมูล CSV จาก <a href="https://github.com/sunJirapath/thai-auto-data">GitHub</a></p></noscript>
 
-  <!-- Overview: what each page answers -->
-  <section class="explore" data-page="overview" aria-label="Explore the data" hidden>
-    <a class="explore-card" href="#/ranking"><h3>Ranking</h3><span>Top brands and models, biggest gains and declines</span></a>
-    <a class="explore-card" href="#/trends"><h3>Trends</h3><span>Market share and rank over time</span></a>
-    <a class="explore-card" href="#/seasonality"><h3>Seasonality</h3><span>Each year month by month</span></a>
-    <a class="explore-card" href="#/segments"><h3>Segments</h3><span>Pickup, SUV, sedan and other body types</span></a>
-    <a class="explore-card" href="#/powertrain"><h3>Powertrain / EV</h3><span>EV, hybrid, petrol and diesel share</span></a>
-    <a class="explore-card" href="#/prices"><h3>Price bands</h3><span>Registrations by verified starting price</span></a>
-    <a class="explore-card" href="#/launches"><h3>New models</h3><span>How new models did in their first months</span></a>
-    <a class="explore-card" href="#/origin"><h3>Brand origin</h3><span>Japanese, Chinese and other brands</span></a>
-    <a class="explore-card" href="#/regions"><h3>Regions</h3><span>Who leads in each region</span></a>
-    <a class="explore-card" href="#/compare/"><h3>Compare</h3><span>Up to 4 models or brands side by side</span></a>
-    <a class="explore-card" href="#/data"><h3>Data</h3><span>Download the CSV files and cite the dataset</span></a>
-  </section>
-
   <section class="filterbar" id="filterbar" aria-label="Filters for every page" hidden>
+    <div class="global-search" id="globalSearch" role="search" hidden></div>
     <p class="note filter-echo" id="appliedFilters" aria-live="polite"></p>
     <div class="controls filter-actions">
-      <button type="button" class="btn" id="filterToggle" aria-expanded="false" aria-controls="filterControls">Filters</button>
-      <button type="button" class="btn" id="resetFilters">Reset filters</button>
-      <button type="button" class="btn share" id="shareLink">Copy link to this view</button>
+      <button type="button" class="btn" id="filterToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="filterControls"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z"/></svg><span>Filters</span></button>
+      <button type="button" class="btn" id="resetFilters"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span>Reset filters</span></button>
+      <button type="button" class="btn" id="openViews" aria-haspopup="dialog" title="Saved views"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved views</span></button>
+      <button type="button" class="btn share" id="shareLink"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Copy link to this view</span></button>
     </div>
-    <div class="filters" id="filterControls">
-      <div class="seg" id="fRange" role="group" aria-label="Period"></div>
-      <div class="seg" id="fGrain" role="group" aria-label="Granularity"></div>
-      <div class="chips" id="fCats" role="group" aria-label="Vehicle category"></div>
-      <label class="field" for="fArea">Area <select id="fArea"></select></label>
-      <span class="custom-range" id="fCustom" hidden>
-        <label class="field" for="fFrom">From <select id="fFrom"></select></label>
-        <label class="field" for="fTo">To <select id="fTo"></select></label>
-      </span>
-    </div>
-    <details id="categoryHelp">
-      <summary>Vehicle categories explained</summary>
-      <p class="note">RY1 · Private passenger cars, up to 7 seats. RY2 · Private passenger cars, over 7 seats. RY3 · Private trucks.</p>
-    </details>
+    <div id="activeFilters" hidden></div>
   </section>
+  <dialog id="filterControls" closedby="any" aria-labelledby="filterTitle">
+    <div class="card-head">
+      <h2 id="filterTitle">Filters</h2>
+      <button type="button" id="cancelFilters" class="btn" aria-label="Close">×</button>
+    </div>
+    <div class="filter-body">
+      <div class="filters">
+        <div class="seg" id="fRange" role="group" aria-label="Period"></div>
+        <div class="seg" id="fGrain" role="group" aria-label="Granularity"></div>
+        <div class="chips" id="fCats" role="group" aria-label="Vehicle category"></div>
+        <label class="field" for="fArea">Area <select id="fArea"></select></label>
+        <span class="custom-range" id="fCustom" hidden>
+          <label class="field" for="fFrom">From <select id="fFrom"></select></label>
+          <label class="field" for="fTo">To <select id="fTo"></select></label>
+        </span>
+      </div>
+      <details id="categoryHelp">
+        <summary>Vehicle categories explained</summary>
+        <p class="note">RY1 · Private passenger cars, up to 7 seats. RY2 · Private passenger cars, over 7 seats. RY3 · Private trucks.</p>
+      </details>
+    </div>
+    <div class="filter-footer">
+      <p id="filterPreview" role="status"></p>
+      <div class="controls">
+        <button type="button" class="btn" id="draftReset">Reset filters</button>
+        <button type="button" class="btn discover-action" id="applyFilters">Apply filters</button>
+      </div>
+    </div>
+  </dialog>
   <div class="controls" id="areaState" hidden>
     <p class="status" id="areaMessage" role="status" tabindex="-1"></p>
     <button type="button" class="btn" id="areaRetry" hidden>Retry</button>
   </div>
 
+  <section id="dashboard" data-page="dashboard" hidden>
+    <div class="card">
+      <div class="card-head"><h2>Market snapshot</h2>
+        <div class="controls">
+          <button class="btn" id="manageBoards">Dashboards</button>
+          <button type="button" class="btn" id="editDashboard">Customize</button>
+          <button class="btn discover-action" id="shareDashboard" type="button">Share as image</button>
+        </div>
+      </div>
+      <div class="tiles" id="dashStats"></div>
+    </div>
+    <div id="dashCharts"></div>
+  </section>
+  <div class="feature-stack" id="costs" data-page="costs" hidden></div>
+  <div class="feature-stack" id="personal" data-page="personal" hidden></div>
+  <div class="feature-stack" id="quality" data-page="quality" hidden></div>
+  <div id="finder" data-page="finder" hidden></div>
+  <div id="ev" data-page="ev" hidden></div>
+  <section id="analytics" data-page="analytics" hidden>
+    <nav id="analyticsNav" aria-label="Market analytics"></nav>
+    <div id="analyticsBody"></div>
+  </section>
+  <div id="periods" data-page="periods" hidden></div>
+  <div id="report" data-page="report" hidden></div>
+
   <!-- Overview -->
+  <section id="insights" data-page="overview" aria-label="Quick insights" hidden></section>
   <section class="card" id="market" data-page="overview" hidden>
     <div class="card-head">
       <div>
@@ -277,8 +367,11 @@
       </div>
       <button type="button" class="btn" id="jumpMap">Province map ↓</button>
     </div>
-    <div class="stats" id="mStats"></div>
-    <div class="chart-box tall"><canvas id="marketChart" role="img" aria-label="Chart of new registrations for the selected filters"></canvas></div>
+    <p class="note" id="mInsight"></p>
+    <div class="chart-summary">
+      <div class="stats" id="mStats"></div>
+      <div class="chart-box tall"><canvas id="marketChart" role="img" aria-label="Chart of new registrations for the selected filters"></canvas></div>
+    </div>
     <p class="note" id="mNote"></p>
     <details><summary>Table</summary><div class="table-wrap" id="marketTable"></div></details>
   </section>
@@ -328,28 +421,30 @@
   </div>
 
   <!-- Trends -->
-  <section class="card" data-page="trends" hidden>
-    <div class="card-head">
-      <div>
-        <h2>Market share over time</h2>
-        <p class="note filter-echo"></p>
+  <div class="trend-grid" data-page="trends" hidden>
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Market share over time</h2>
+          <p class="note filter-echo"></p>
+        </div>
       </div>
-    </div>
-    <div class="chart-box tall"><canvas id="shareChart" role="img" aria-label="Market share of the top 8 brands over time"></canvas></div>
-    <p class="note">The 8 brands with the most units in the selected period; the rest are grouped as "Others" · each layer is the share in that period</p>
-  </section>
-  <section class="card" data-page="trends" hidden>
-    <div class="card-head">
-      <div>
-        <h2>Brand rank over time</h2>
-        <p class="note filter-echo"></p>
+      <div class="chart-box tall"><canvas id="shareChart" role="img" aria-label="Market share of the top 8 brands over time"></canvas></div>
+      <p class="note">The 8 brands with the most units in the selected period; the rest are grouped as "Others" · each layer is the share in that period</p>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Brand rank over time</h2>
+          <p class="note filter-echo"></p>
+        </div>
       </div>
-    </div>
-    <div class="chart-box tall"><canvas id="bumpChart" role="img" aria-label="Rank of the top 8 brands in each period"></canvas></div>
-    <p class="note">A gap means the brand fell out of the top 12 · point at a line to highlight it</p>
-  </section>
-  <section class="card" id="brandTrend" data-page="trends" hidden></section>
-  <section class="card" id="modelTrend" data-page="trends" hidden></section>
+      <div class="chart-box tall"><canvas id="bumpChart" role="img" aria-label="Rank of the top 8 brands in each period"></canvas></div>
+      <p class="note">A gap means the brand fell out of the top 12 · point at a line to highlight it</p>
+    </section>
+    <section class="card" id="brandTrend"></section>
+    <section class="card" id="modelTrend"></section>
+  </div>
 
   <!-- Powertrain -->
   <section class="card" data-page="powertrain" hidden>
@@ -361,9 +456,14 @@
     </div>
     <p class="note">BEV runs on a battery alone. PHEV combines an engine and a battery that can be plugged in. HEV charges its battery while driving. The DLT groups full and mild hybrids together.</p>
     <p class="note" id="bevTrend"></p>
-    <a class="btn" id="fuelCompare" href="#/compare/">Compare registrations by model</a>
-    <div class="stats" id="fuelStats"></div>
-    <div class="chart-box tall"><canvas id="fuelChart" role="img" aria-label="Share of registrations by fuel type over time"></canvas></div>
+    <div class="controls">
+      <a class="btn discover-action" id="openEV" href="#/ev">EV dashboard</a>
+      <a class="btn" id="fuelCompare" href="#/compare/">Compare registrations by model</a>
+    </div>
+    <div class="chart-summary">
+      <div class="stats" id="fuelStats"></div>
+      <div class="chart-box tall"><canvas id="fuelChart" role="img" aria-label="Share of registrations by fuel type over time"></canvas></div>
+    </div>
 
   </section>
   <div class="two wide-left" data-page="powertrain" hidden>
@@ -390,8 +490,10 @@
         <p class="note filter-echo"></p>
       </div>
     </div>
-    <div class="stats" id="segmentStats"></div>
-    <div class="chart-box tall"><canvas id="segmentChart" role="img" aria-label="Market share by body type over time"></canvas></div>
+    <div class="chart-summary">
+      <div class="stats" id="segmentStats"></div>
+      <div class="chart-box tall"><canvas id="segmentChart" role="img" aria-label="Market share by body type over time"></canvas></div>
+    </div>
     <p class="note">Body type is set per model in data/models.csv by this project, not by the DLT · PPV = SUV built on a pickup chassis (Fortuner, MU-X, Everest, Pajero Sport, Terra) · models sold in more than one body style (Mazda2, Mazda3, A-Class, 4 Series) and models not yet confirmed are in Unclassified, with the units whose DLT model name is not matched</p>
   </section>
   <section class="card" data-page="segments" hidden>
@@ -413,8 +515,10 @@
         <p class="note filter-echo"></p>
       </div>
     </div>
-    <div class="stats" id="originStats"></div>
-    <div class="chart-box tall"><canvas id="originChart" role="img" aria-label="Market share by parent-company country over time"></canvas></div>
+    <div class="chart-summary">
+      <div class="stats" id="originStats"></div>
+      <div class="chart-box tall"><canvas id="originChart" role="img" aria-label="Market share by parent-company country over time"></canvas></div>
+    </div>
     <p class="note">Grouped by where the parent company is headquartered (2026): MG (SAIC) and Volvo (Geely) count as China · Land Rover (Tata) is in Other · Europe includes Germany, Italy, France, the UK and Stellantis (Netherlands)</p>
   </section>
   <section class="card" data-page="origin" hidden>
@@ -429,19 +533,26 @@
   </section>
 
   <section class="card" id="geography" data-page="overview regions" hidden>
-    <h2>Registrations by province and region</h2>
-    <p class="note filter-echo"></p>
-    <div class="seg" id="geoMetric" role="group" aria-label="Unit for the map and regions"></div>
-    <p class="note" id="populationBasis"></p>
+    <div class="card-head">
+      <div>
+        <h2>Registrations by province and region</h2>
+        <p class="note filter-echo"></p>
+      </div>
+      <div class="seg" id="geoMetric" role="group" aria-label="Unit for the map and regions"></div>
+    </div>
+    <div class="area-summary">
+      <div>
+        <p class="note" id="mapAreaEcho"></p>
+        <p id="mapAreaSummary"></p>
+      </div>
+      <div class="controls">
+        <button type="button" class="btn" id="mapArea">Choose area</button>
+        <a class="btn" id="mapRankings" href="#/ranking">Rankings for this area</a>
+      </div>
+    </div>
     <div class="two">
       <div>
         <div class="geo-head"><h3>Province map <span class="sub">click a province to filter</span></h3></div>
-        <div class="controls">
-          <button type="button" class="btn" id="mapArea">Choose area</button>
-          <p class="note" id="mapAreaEcho"></p>
-        </div>
-        <p class="note" id="mapAreaSummary"></p>
-        <a class="btn" id="mapRankings" href="#/ranking">Rankings for this area</a>
         <p class="status" id="mapStatus" role="status"></p>
         <button type="button" class="btn" id="mapRetry" hidden>Retry map</button>
         <div class="map-wrap" id="mapWrap"></div>
@@ -456,6 +567,7 @@
         <div class="chart-box" id="regionBox"><canvas id="regionChart" role="img" aria-label="Registrations by region" aria-describedby="regionBasis"></canvas></div>
       </div>
     </div>
+    <p class="note" id="populationBasis"></p>
   </section>
   <section class="card" id="regionLocal" data-page="regions" hidden>
     <h2>Most-registered brands in the selected area</h2>
@@ -468,6 +580,7 @@
     <div class="card-head">
       <div>
         <h2>Brand/model × region</h2>
+        <a class="btn" id="compareAreas" href="#/analytics?view=areas">Compare provinces</a>
         <p class="note filter-echo"></p>
         <p class="note">This table compares all regions. The province map and local ranking above follow the area filter.</p>
       </div>
@@ -512,6 +625,7 @@
       <label class="field">Starting price range <select id="budgetBand"></select></label>
       <label class="field">Maximum starting price (THB) <input id="budgetMax" type="number" min="0" step="1" inputmode="numeric"></label>
     </div>
+    <a class="btn discover-action" id="openFinder" href="#/finder">Car finder</a>
     <p class="note" id="budgetResult" role="status"></p>
     <div id="budgetModels"></div>
     <div class="chart-box"><canvas id="priceBandChart" role="img" aria-label="Registrations by starting-price band"></canvas></div>
@@ -542,6 +656,7 @@
     <details open><summary>New models table</summary><div class="table-wrap stick-first" id="launchTable"></div></details>
   </section>
 
+  <section id="watchlist" data-page="watchlist" hidden></section>
   <div id="detail" hidden></div>
 
   <!-- Data -->
@@ -572,12 +687,40 @@ Original source: Department of Land Transport, Thailand (web.dlt.go.th/statistic
     <p class="note">Source details and how model names are matched: <a href="https://github.com/sunJirapath/thai-auto-data/blob/main/DATA_SOURCES.md">DATA_SOURCES.md</a></p>
   </section>
 
+  <!-- Overview: what each page answers -->
+  <section class="explore" data-page="overview" aria-label="Explore the data" hidden>
+    <a class="explore-card" href="#/dashboard"><h3>My dashboard</h3><span>Choose your charts, arrange them and share a market snapshot</span></a>
+    <a class="explore-card" href="#/analytics"><h3>Market analytics</h3><span>Explore share changes, market concentration, monthly trends and provincial differences</span></a>
+    <a class="explore-card" href="#/periods"><h3>Period comparison</h3><span>Compare two periods and see market movers by brand or model</span></a>
+    <a class="explore-card" href="#/report"><h3>Monthly report</h3><span>Monthly highlights, top brands and models, and a printable PDF</span></a>
+    <a class="explore-card" href="#/ranking"><h3>Ranking</h3><span>Top brands and models, biggest gains and declines</span></a>
+    <a class="explore-card" href="#/trends"><h3>Trends</h3><span>Market share and rank over time</span></a>
+    <a class="explore-card" href="#/seasonality"><h3>Seasonality</h3><span>Each year month by month</span></a>
+    <a class="explore-card" href="#/costs"><h3>Car costs</h3><span>Estimate instalments, ownership costs and EV savings</span></a>
+    <a class="explore-card" href="#/personal"><h3>My workspace</h3><span>Updates, watchlist alerts, history, dashboards and preferences</span></a>
+    <a class="explore-card" href="#/quality"><h3>Data quality</h3><span>Check coverage, missing models, sources and verified prices</span></a>
+    <a class="explore-card" href="#/finder"><h3>Car finder</h3><span>Find cars by budget, body type and brand, then compare rivals</span></a>
+    <a class="explore-card" href="#/ev"><h3>EV dashboard</h3><span>Battery electric market share, leading brands and hybrid trends</span></a>
+    <a class="explore-card" href="#/segments"><h3>Segments</h3><span>Pickup, SUV, sedan and other body types</span></a>
+    <a class="explore-card" href="#/powertrain"><h3>Powertrain / EV</h3><span>EV, hybrid, petrol and diesel share</span></a>
+    <a class="explore-card" href="#/prices"><h3>Price bands</h3><span>Registrations by verified starting price</span></a>
+    <a class="explore-card" href="#/launches"><h3>New models</h3><span>How new models did in their first months</span></a>
+    <a class="explore-card" href="#/origin"><h3>Brand origin</h3><span>Japanese, Chinese and other brands</span></a>
+    <a class="explore-card" href="#/regions"><h3>Regions</h3><span>Who leads in each region</span></a>
+    <a class="explore-card" href="#/compare/"><h3>Compare</h3><span>Up to 4 models or brands side by side</span></a>
+    <a class="explore-card" href="#/data"><h3>Data</h3><span>Download the CSV files and cite the dataset</span></a>
+  </section>
+
   <footer class="foot">Source: thai-auto-data / Department of Land Transport · CC BY 4.0 · <a href="#/data">Cite & download</a></footer>
   </main>
 </div>
 </div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script defer src="site/i18n-th.js?v=6"></script>
-<script defer src="site/app.js?v=41"></script>
+<script defer src="site/i18n-th.js?v=13"></script>
+<script defer src="site/mobile-nav.js" data-root=""></script>
+<script defer src="site/search.js"></script>
+<script defer src="site/tables.js?v=2"></script>
+<script defer src="site/costs.js"></script>
+<script defer src="site/app.js?v=53"></script>
 </body>
 </html>

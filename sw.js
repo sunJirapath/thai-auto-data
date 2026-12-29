@@ -1,19 +1,24 @@
 'use strict';
 
 const cachePrefix = 'thai-auto-data-offline-';
-const cacheName = cachePrefix + '2';
+const cacheName = cachePrefix + '15';
 const scope = new URL(self.registration.scope);
 const chart = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
 const shell = [
-  './', 'site/style.css', 'site/app.js', 'site/i18n-th.js', chart,
+  './', 'manifest.webmanifest', 'site/icon-192.png', 'site/icon-512.png',
+  'summaries/areas/all.csv', 'data/prices.csv', 'summaries/model_monthly.csv',
+  'site/drive.svg', 'site/favicon.svg', 'site/style.css', 'site/theme.js', 'site/search.js', 'site/tables.js', 'site/costs.js', 'site/th-provinces.geojson', 'summaries/province_bev.csv', 'data/sources.csv', 'site/mobile-nav.js', 'site/app.js', 'site/i18n-th.js', chart,
   'summaries/market_monthly.csv', 'summaries/province_monthly.csv',
   'data/brands.csv', 'data/models.csv', 'data/provinces.csv', 'data/population.csv'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName)
-    .then(cache => cache.addAll(shell.map(path => new URL(path, scope))))
-    .then(() => self.skipWaiting()));
+    .then(cache => cache.addAll(shell.map(path => new URL(path, scope)))));
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'ACTIVATE_UPDATE') event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', event => {
@@ -29,7 +34,7 @@ self.addEventListener('fetch', event => {
   const local = url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
   if (!local && url.href !== chart) return;
   const path = url.pathname.slice(scope.pathname.length);
-  if (local && !/^(?:$|pages\/(?:brands|models|ev)\/$|index\.html$|(?:site|summaries|data)\/)/.test(path)) return;
+  if (local && !/^(?:$|pages\/(?:brands|models|ev)\/$|index\.html$|manifest\.webmanifest$|(?:site|summaries|data)\/)/.test(path)) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);

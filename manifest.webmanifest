@@ -1,0 +1,21 @@
+{
+  "name": "Thai Auto Data",
+  "short_name": "Thai Auto",
+  "lang": "th",
+  "description": "สถิติรถจดทะเบียนใหม่ในไทยและแดชบอร์ดส่วนตัว",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#202124",
+  "theme_color": "#202124",
+  "icons": [
+    { "src": "site/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "site/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "แดชบอร์ดของฉัน", "url": "./#/dashboard" },
+    { "name": "ค้นหารถ", "url": "./#/finder" },
+    { "name": "รายการโปรด", "url": "./#/watchlist" }
+  ]
+}
