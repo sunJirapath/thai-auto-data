@@ -4,13 +4,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23348748.svg)](https://doi.org/10.5281/zenodo.23348748) [![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-blue.svg)](LICENSE) ![Data: 2021-01 to 2026-11](https://img.shields.io/badge/data-2021--01%20to%202026--11-green.svg) ![Format: CSV](https://img.shields.io/badge/format-CSV-orange.svg) [![Site](https://img.shields.io/badge/site-GitHub%20Pages-black.svg)](https://sunjirapath.github.io/thai-auto-data/)
 
-*Thailand new car registration open data (monthly, by brand, model, province and fuel type, 2021 to now) with official car prices, as CSV. English: [README.md](README.md)*
+ดาวน์โหลด CSV ยอดจดทะเบียนรถใหม่รายเดือนจากกรมการขนส่งทางบก แยกตามยี่ห้อ รุ่น และจังหวัด พร้อมข้อมูลราคา สเปก และอุปกรณ์รายรุ่นย่อย
 
-ข้อมูลเปิด (open data) ตลาดรถยนต์ไทย: ยอดรถจดทะเบียนใหม่รายเดือน แยกยี่ห้อและรุ่น และราคาจากเว็บไซต์ทางการของค่ายรถ (บางรุ่นใช้แหล่งไม่ทางการและระบุว่ายังไม่ยืนยัน) ในรูปแบบ CSV ที่ดาวน์โหลดและนำไปใช้ต่อได้ทันที
-
-ใช้ดูยอดจดทะเบียนรถยนต์ใหม่รายยี่ห้อและรายรุ่น ส่วนแบ่งตลาดรถยนต์ ยอดจดทะเบียนรถยนต์ไฟฟ้า (EV) และไฮบริด ยอดรายจังหวัดและรายภาค และราคารถยนต์ ข้อมูลเป็นยอดจดทะเบียน ไม่ใช่ยอดขาย แต่ใช้แทนยอดขายรถยนต์ได้ใกล้เคียง
-
-**ดูกราฟออนไลน์:** https://sunjirapath.github.io/thai-auto-data/ มีหน้า ภาพรวม (ยอดรวม ภูมิภาค แผนที่ทั้งแบบจำนวนคันและต่อประชากร), อันดับ รุ่นมาแรงและรุ่นที่ยอดลดลง, เทรนด์และส่วนแบ่งตามเวลา, พลังงาน/EV, กลุ่มรถ (ประเภทตัวถัง), สัญชาติแบรนด์, ยี่ห้อ×ภูมิภาค, ฤดูกาล, ช่วงราคา, รุ่นใหม่, เปรียบเทียบรุ่น และหน้ารายละเอียดยี่ห้อ/รุ่น ทุกหน้า (รวมหน้ายี่ห้อ รุ่น และเปรียบเทียบ) ใช้ตัวกรองช่วงเวลา ประเภทรถ และพื้นที่ชุดเดียวกัน และลิงก์ของแต่ละหน้าจำตัวกรองไว้ จึงแชร์มุมมองเดียวกันให้คนอื่นได้ หน้าเว็บมีภาษาไทย (ค่าเริ่มต้น) และภาษาอังกฤษ สลับได้ที่มุมขวาบน หรือเพิ่ม `lang=en` ในลิงก์
+[เปิดแดชบอร์ดภาษาไทย](https://sunjirapath.github.io/thai-auto-data/) เพื่อดูส่วนแบ่งตลาด แนวโน้มรถไฟฟ้า และอันดับรายพื้นที่ เปรียบเทียบรุ่นย่อย ดูประวัติราคา และคำนวณค่างวดกับค่าใช้จ่ายในการถือครองรถ แชร์ลิงก์เพื่อส่งต่อมุมมองพร้อมตัวกรองที่เลือกไว้
 
 > **กรุณาอ้างอิงเมื่อนำไปใช้** ข้อมูลชุดนี้เผยแพร่ภายใต้ [CC BY 4.0](LICENSE) หากนำข้อมูลไปใช้ เผยแพร่ต่อ หรือนำไปสร้างงานใหม่ ต้องระบุที่มาทั้ง **thai-auto-data** และ **กรมการขนส่งทางบก** ดู [การอ้างอิง](#การอ้างอิง)
 
@@ -22,7 +18,13 @@
 | [`summaries/brand_monthly.csv`](summaries/brand_monthly.csv) | ยอดรายยี่ห้อต่อเดือน ส่วนแบ่งตลาด อันดับ และ YoY |
 | [`summaries/model_monthly.csv`](summaries/model_monthly.csv) | ยอดรายรุ่น (ระดับ model) ต่อเดือน ส่วนแบ่งตลาด อันดับ และ YoY |
 | [`summaries/variant_monthly.csv`](summaries/variant_monthly.csv) | ยอดรายเดือนแยกตามชื่อรุ่นย่อยที่กรมฯ บันทึก (เฉพาะชื่อที่จับคู่กับรุ่นได้) |
-| [`data/prices.csv`](data/prices.csv) | ราคาแยกรุ่นย่อย บันทึกแบบต่อท้าย (ไม่ลบประวัติ) ทุกแถวมีลิงก์แหล่งที่มา แถว `status=verified` มาจากเว็บไซต์ทางการของค่ายรถ แถว `status=unverified` มาจากหน้าเว็บไม่ทางการที่ระบุไว้ใน `note` |
+| [`data/prices.csv`](data/prices.csv) | ราคาเป็นบาท ทั้งราคาป้ายและราคาโปรโมชัน พร้อมวันที่ แหล่งที่มา และสถานะการตรวจสอบ |
+| [`data/specs.csv`](data/specs.csv) | ระบบขับเคลื่อน ขนาดรถ ที่นั่ง ความจุแบตเตอรี่ และระยะทางพร้อมมาตรฐานการทดสอบ |
+| [`data/vehicle_details.csv`](data/vehicle_details.csv) | สมรรถนะ อุปกรณ์ความปลอดภัยและความสะดวกสบาย พร้อมแหล่งที่มาและระดับความเชื่อมั่น |
+| [`data/variant_aliases.csv`](data/variant_aliases.csv) | ชื่อรุ่นย่อยที่ตรงกันระหว่างไฟล์สเปกกับไฟล์ราคา |
+| [`data/price_years.csv`](data/price_years.csv) | ปีรุ่นของรถสำหรับราคาบางรายการ |
+| [`data/model_lifecycle.csv`](data/model_lifecycle.csv) | เหตุการณ์รายรุ่นพร้อมวันที่ รวมถึงข้อมูลการรับประกันและบริการเมื่อมีข้อมูล |
+| [`data/source_review.csv`](data/source_review.csv) | ระดับความเชื่อมั่นของแหล่งข้อมูลและบันทึกการตรวจสอบ แยกตามชุดข้อมูล รุ่น และรุ่นย่อย |
 | [`data/registrations_by_province/YYYY-MM.csv`](data/registrations_by_province) | ข้อมูลรายเดือนระดับแถวแยกจังหวัด (จังหวัด ประเภท ยี่ห้อ รุ่น) รวมทุกจังหวัดแล้วเท่ากับไฟล์ระดับประเทศทุกแถว |
 | [`summaries/province_monthly.csv`](summaries/province_monthly.csv) | ยอดรายเดือนแยกจังหวัดและประเภทรถ |
 | [`summaries/areas/`](summaries/areas) | ยอดรายยี่ห้อและรายรุ่นต่อเดือนแยกพื้นที่: ทั้งประเทศ (`all`), ต่างจังหวัด (`upcountry`), 6 ภาค (`region-*`) และ 77 จังหวัด (`TH-xx`) |
@@ -39,9 +41,15 @@
 
 <!-- pending --><!-- /pending -->
 
-**ราคา:** ตอนนี้มีราคาจากเว็บไซต์ทางการ 227 รุ่น 773 รายการ และราคาจากแหล่งไม่ทางการที่ยังไม่ยืนยันอีก 24 รุ่น 69 รายการ (Toyota, Lexus, Honda, Isuzu, Mitsubishi, Ford, Nissan, Mazda, Subaru, Suzuki, BYD, MG, GWM/Haval/ORA/Tank/POER, Changan/Deepal, Chery, Omoda/Jaecoo, AION, Wuling, Tesla, Hyundai, Kia, XPENG, Zeekr, Denza, BMW, MINI, Mercedes-Benz, Porsche, Volvo, AVATR, Geely, iCAUR, Maxus, Riddara, Lepas, Leapmotor, Foton, Audi, Land Rover, Lotus, Hongqi, NIO และ Forthing) ครอบคลุม 94% ของยอดจดทะเบียน 12 เดือนล่าสุด ทุกแถวมีลิงก์หน้าเว็บที่ใช้อ้างอิง ประวัติราคาเริ่มจากวันที่บันทึก จึงไม่ครบย้อนหลัง
-
 ถ้าเดือนใดไม่มีข้อมูลจากต้นทาง จะแสดงเป็น `status=missing` และเว้นตัวเลขว่าง **ไม่ใช่ 0** รายละเอียดอยู่ใน [DATA_SOURCES.md](DATA_SOURCES.md) เดือนที่กรมฯ ลงแค่ยอดรวมทั้งประเทศ (RY1-RY3) ก่อนไฟล์ยี่ห้อ-รุ่น จะอยู่ใน `summaries/market_monthly.csv` เป็น `status=provisional` ไม่มีแถวยี่ห้อหรือรุ่น แหล่งที่มาอยู่ใน `data/provisional_totals.csv` และจะเปลี่ยนเป็น `ok` เมื่อไฟล์เต็มมา
+
+### ราคาและสเปก
+
+ราคา 1,027 รายการครอบคลุมรถ **310 รุ่น** แบ่งเป็นราคาที่ตรวจสอบแล้ว 802 รายการ (235 รุ่น) และราคาที่ยังไม่ยืนยัน 225 รายการ (80 รุ่น) มี 5 รุ่นที่อยู่ทั้งสองกลุ่ม ส่วนไฟล์สเปกครอบคลุม 318 รุ่น และไฟล์รายละเอียดอุปกรณ์ครอบคลุม 248 รุ่น
+
+- หากต้องการราคาป้ายล่าสุดที่บันทึกไว้ ให้เลือก `price_type=list` และตัดแถวที่มี `[history-only]` ใน `note` ออก สำหรับแต่ละรุ่นย่อย ให้ใช้วันที่แรกที่มีค่าตามลำดับ `effective_from`, `published_on`, `observed_on` แล้วเลือกแถวที่วันที่ใหม่ที่สุด หากเท่ากันให้ใช้ `observed_on` ล่าสุด ประวัติราคาเริ่มจากวันที่พบข้อมูลครั้งแรก
+- จับคู่สเปกกับราคาด้วย `model_id` และ `variant` ก่อน หากชื่อรุ่นย่อยต่างกัน ให้ใช้ `variant_aliases.csv` เทียบ `spec_variant` กับ `price_variant` ภายในรุ่นเดียวกัน ถ้าจับคู่ไม่ได้ให้เว้นราคาว่าง ดู[โค้ดที่แดชบอร์ดใช้จับคู่](site/variants.js)
+- ชื่อที่กรมฯ บันทึกใน `variant_monthly.csv` บางครั้งระบุเพียงรุ่นหลัก จึงใช้สรุปยอดจดทะเบียนแยกตามรุ่นย่อยที่ขายจริงได้ไม่ครบ
 
 ## เริ่มใช้งาน
 
@@ -58,7 +66,8 @@ import pandas as pd
 
 base = "https://raw.githubusercontent.com/sunJirapath/thai-auto-data/main/"
 brands = pd.read_csv(base + "summaries/brand_monthly.csv")
-print(brands[brands.period == "2026-11"].head(10))   # 10 ยี่ห้อแรก พ.ย. 2569
+latest = brands[brands.period == brands.period.max()]
+print(latest.nsmallest(10, "rank"))
 ```
 
 DuckDB / SQL:
@@ -94,7 +103,12 @@ ORDER BY period;
 
 ข้อมูลมาจากเว็บไซต์กลุ่มสถิติการขนส่ง กรมการขนส่งทางบก (web.dlt.go.th/statistics) ซึ่งอัปเดตทุกเดือน ทุกครั้งที่นำเข้า ยอดรวมแต่ละประเภทรถต้องตรงกับไฟล์ยอดรวมรายเดือนของกรมฯ ทุกคัน ณ วันที่ 3 ธ.ค. 2569 ข้อมูลล่าสุดคือเดือนพฤศจิกายน 2569 (กรมฯ ประมวลผล 1 ธ.ค. 2569)
 
-**หลังอัปเดตข้อมูลทุกครั้ง** (ต่อจากขั้นสรุป summaries ในงานของ collector บน NAS ซึ่งอยู่นอก repo นี้) ให้รัน `python scripts/build_seo.py` เพื่อสร้างส่วน HTML ที่ crawler อ่านได้ หน้าสรุป `pages/brands/` `pages/models/` `pages/ev/` `pages/monthly/` และหน้ารายเดือน `pages/monthly/YYYY-MM/` ทุกเดือน กับ sitemap.xml ใหม่ แล้ว commit ไปพร้อมกัน (เดือนใหม่จะเพิ่มโฟลเดอร์ `pages/monthly/YYYY-MM/` ที่ยังไม่ถูก track ให้ใช้ `git add -A` ไม่ใช่ระบุชื่อไฟล์) ใช้ `python scripts/build_seo.py --check` ตรวจว่าไฟล์เหล่านี้ทันสมัยหรือไม่ (exit 1 ถ้าล้าสมัย)
+หลังอัปเดตไฟล์สรุป ให้สร้าง HTML และ sitemap ใหม่ แล้วรวมการเปลี่ยนแปลงใน `index.html`, `pages/` (รวมหน้ารายเดือน หน้ารุ่นรถ และหน้าเปรียบเทียบที่เพิ่มใหม่) และ `sitemap.xml` ไว้ใน commit เดียวกับข้อมูล คำสั่งที่สองตรวจว่าไฟล์เป็นปัจจุบันโดยไม่เขียนไฟล์
+
+```sh
+python scripts/build_seo.py
+python scripts/build_seo.py --check
+```
 
 ## ใช้ตอบคำถามแบบไหนได้บ้าง
 
@@ -107,7 +121,7 @@ ORDER BY period;
 
 **หมายเหตุ:** ข้อมูลนี้เป็นยอดจดทะเบียน ใช้แทน "ยอดขายรถยนต์" ได้โดยประมาณเท่านั้น ถ้าอ้างอิงตัวเลข ให้เรียกว่ายอดจดทะเบียน
 
-**สำหรับ AI และเครื่องมืออัตโนมัติ:** สรุปชุดข้อมูลและ URL ของทุกไฟล์อยู่ใน [`llms.txt`](llms.txt) และคำอธิบายคอลัมน์แบบเครื่องอ่านได้อยู่ใน [`datapackage.json`](datapackage.json) (Frictionless Data Package)
+ดูภาพรวมชุดข้อมูลใน [llms.txt](llms.txt) และคำอธิบายคอลัมน์สำหรับประมวลผลใน [datapackage.json](datapackage.json)
 
 **คำค้น:** ยอดขายรถยนต์ไทย, ยอดจดทะเบียนรถใหม่, สถิติรถยนต์, ส่วนแบ่งตลาดรถยนต์, รถยนต์ไฟฟ้า, ราคารถยนต์, กรมการขนส่งทางบก, ข้อมูลเปิด · Thailand car sales, Thai vehicle registrations, Thailand EV market, car market share Thailand, DLT open data
 

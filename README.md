@@ -6,9 +6,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23348748.svg)](https://doi.org/10.5281/zenodo.23348748) [![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-blue.svg)](LICENSE) ![Data: 2021-01 to 2026-11](https://img.shields.io/badge/data-2021--01%20to%202026--11-green.svg) ![Format: CSV](https://img.shields.io/badge/format-CSV-orange.svg) [![Site](https://img.shields.io/badge/site-GitHub%20Pages-black.svg)](https://sunjirapath.github.io/thai-auto-data/)
 
-Open data on the Thai car market: monthly new-vehicle registrations by brand and model, plus prices from official manufacturer websites (non-official sources are marked unverified), as plain CSV files you can download and use directly.
+Explore monthly new-vehicle registrations in Thailand by brand, model and province. Download the CSVs or compare prices, specifications and equipment by trim.
 
-**Interactive site:** https://sunjirapath.github.io/thai-auto-data/ with pages for the overview (totals, regions, map in units or per 1,000 people), rankings with the fastest-growing and fastest-declining models, trends and market share over time, powertrain / EV, segments (body type), parent-company country, brand × region, seasonality, price bands, new launches, model comparison, and brand and model detail. Every page, including brand, model and compare pages, uses the same date range, category and area filters, and each page's link keeps those filters, so a view can be shared. The site is in Thai by default and in English with the switch at the top right (or `lang=en` in the link).
+[Open the dashboard in English](https://sunjirapath.github.io/thai-auto-data/?lang=en) to explore market share, EV trends and regional rankings. Compare trims, review price history and estimate loan payments and ownership costs. Share the URL to keep the selected filters.
 
 > **Please cite this dataset when you use it.** It is published under [CC BY 4.0](LICENSE). If you use, republish or build on this data, you must credit both **thai-auto-data** and the **Department of Land Transport (กรมการขนส่งทางบก)**. See [How to cite](#how-to-cite).
 
@@ -20,7 +20,13 @@ Open data on the Thai car market: monthly new-vehicle registrations by brand and
 | [`summaries/brand_monthly.csv`](summaries/brand_monthly.csv) | Registrations per brand per month, market share, rank and YoY |
 | [`summaries/model_monthly.csv`](summaries/model_monthly.csv) | Registrations per model per month, market share, rank and YoY |
 | [`summaries/variant_monthly.csv`](summaries/variant_monthly.csv) | Registrations per month by the variant name the DLT records (matched models only) |
-| [`data/prices.csv`](data/prices.csv) | Prices by variant, append-only, every row linked to its source. `status=verified` rows come from official manufacturer websites; `status=unverified` rows come from a non-official page named in `note` |
+| [`data/prices.csv`](data/prices.csv) | Price observations in THB, including list and promotional prices, dates, sources and verification status |
+| [`data/specs.csv`](data/specs.csv) | Powertrain, dimensions, seats, battery capacity and range with test cycle |
+| [`data/vehicle_details.csv`](data/vehicle_details.csv) | Performance, safety and convenience features, with sources and confidence levels |
+| [`data/variant_aliases.csv`](data/variant_aliases.csv) | Equivalent trim names across specifications and prices |
+| [`data/price_years.csv`](data/price_years.csv) | Model years for selected price records |
+| [`data/model_lifecycle.csv`](data/model_lifecycle.csv) | Dated model events, warranty and service information where available |
+| [`data/source_review.csv`](data/source_review.csv) | Source confidence and review notes by dataset, model and trim |
 | [`data/registrations_by_province/YYYY-MM.csv`](data/registrations_by_province) | Row-level monthly data by province (province, category, brand, model); summed over provinces it equals the national file row by row |
 | [`summaries/province_monthly.csv`](summaries/province_monthly.csv) | Registrations per month by province and category |
 | [`summaries/areas/`](summaries/areas) | Brand and model units per month for one area: the whole country (`all`), everywhere but Bangkok (`upcountry`), 6 regions (`region-*`) and 77 provinces (`TH-xx`) |
@@ -37,9 +43,15 @@ Open data on the Thai car market: monthly new-vehicle registrations by brand and
 
 <!-- pending --><!-- /pending -->
 
-**Prices:** 773 official-website prices for 227 models so far, plus 69 unverified prices from non-official sources for 24 models (Toyota, Lexus, Honda, Isuzu, Mitsubishi, Ford, Nissan, Mazda, Subaru, Suzuki, BYD, MG, GWM/Haval/ORA/Tank/POER, Changan/Deepal, Chery, Omoda/Jaecoo, AION, Wuling, Tesla, Hyundai, Kia, XPENG, Zeekr, Denza, BMW, MINI, Mercedes-Benz, Porsche, Volvo, AVATR, Geely, iCAUR, Maxus, Riddara, Lepas, Leapmotor, Foton, Audi, Land Rover, Lotus, Hongqi, NIO and Forthing), covering 94% of the last 12 months' registrations, each linked to the page it came from. Price history starts from the first observation, so it is not complete back in time.
-
 If a month has no source data, it appears as `status=missing` with empty numbers, **not 0**. Details in [DATA_SOURCES.md](DATA_SOURCES.md). A month the DLT has published only as national totals (RY1-RY3, before the brand and model file) appears in `summaries/market_monthly.csv` as `status=provisional`, with no brand or model rows; the source is in `data/provisional_totals.csv`, and the row becomes `ok` when the full file arrives.
+
+### Prices and specifications
+
+The 1,027 price records cover **310 distinct models**. Of these records, 802 are verified (235 models) and 225 are unverified (80 models). Five models appear in both groups. Specifications cover 318 models and equipment details cover 248.
+
+- For the latest recorded list price, keep `price_type=list` and exclude rows marked `[history-only]` in `note`. Within each model and trim, sort by the first available date from `effective_from`, `published_on`, then `observed_on`, newest first. Break ties with `observed_on`. History starts at the first observation.
+- Match on `model_id` and `variant` first. If trim names differ, use `variant_aliases.csv` to map `spec_variant` to `price_variant` within the same model. Leave unmatched prices blank. The [dashboard matching code](site/variants.js) implements these rules.
+- DLT registration labels in `variant_monthly.csv` can refer to a whole model. They cannot reliably identify sales or registrations for each retail trim.
 
 ## Getting started
 
@@ -56,7 +68,8 @@ import pandas as pd
 
 base = "https://raw.githubusercontent.com/sunJirapath/thai-auto-data/main/"
 brands = pd.read_csv(base + "summaries/brand_monthly.csv")
-print(brands[brands.period == "2026-11"].head(10))   # top 10 brands, November 2026
+latest = brands[brands.period == brands.period.max()]
+print(latest.nsmallest(10, "rank"))
 ```
 
 DuckDB / SQL:
@@ -92,7 +105,12 @@ The data is updated when the DLT publishes a new monthly file. Every file is che
 
 The data comes from the DLT Transport Statistics website (web.dlt.go.th/statistics), which updates monthly. On every import, each category total must match the DLT's own monthly totals file to the vehicle. As of 3 December 2026, the latest month is November 2026 (processed by the DLT on 1 December 2026).
 
-**After every data refresh** (right after the summarize step of the collector job on the NAS, which lives outside this repo) run `python scripts/build_seo.py`. It rebuilds the crawlable HTML in `index.html`, the static summary pages `pages/brands/`, `pages/models/`, `pages/ev/`, `pages/monthly/` and one `pages/monthly/YYYY-MM/` page per data month, and `sitemap.xml`; commit them with the data (a new month adds a new untracked `pages/monthly/YYYY-MM/` folder, so stage with `git add -A`, not by file name). `python scripts/build_seo.py --check` exits 1 if any of them is out of date (no writes). There is no CI in this repo, so run it by hand.
+After refreshing the summaries, rebuild the crawlable HTML and sitemap. Include changes to `index.html`, `pages/` (including new monthly, model and comparison pages) and `sitemap.xml` with the data update. The second command checks for stale output without writing files.
+
+```sh
+python scripts/build_seo.py
+python scripts/build_seo.py --check
+```
 
 ## Questions this data can answer
 
@@ -105,7 +123,7 @@ The data comes from the DLT Transport Statistics website (web.dlt.go.th/statisti
 
 **Note:** these are registrations, a close proxy for "car sales in Thailand" but not the same thing. When quoting a number, call it registrations.
 
-**For AI assistants and tools:** a plain-text summary with every file URL is in [`llms.txt`](llms.txt), and machine-readable column definitions are in [`datapackage.json`](datapackage.json) (Frictionless Data Package).
+See [llms.txt](llms.txt) for a dataset overview and [datapackage.json](datapackage.json) for machine-readable schemas.
 
 **Keywords:** Thailand car sales, Thai new vehicle registrations, Thailand EV market, Thailand automotive statistics, car market share Thailand, Thai car prices, Department of Land Transport (DLT) open data, ยอดขายรถยนต์, ยอดจดทะเบียนรถใหม่
 
