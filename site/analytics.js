@@ -18,6 +18,7 @@
 
   // === ONE place to configure Google Analytics 4 (all pages incl. generated ones load this file). Leave '' = off. ===
   var GA_ID = 'G-RVH036K4X6';   // public measurement ID
+  var GTM_ID = 'GTM-KGKN54F5';  // Google tag container that loads gtag
   if (!/^G-[A-Z0-9]{6,12}$/.test(GA_ID)) GA_ID = '';
   var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 
@@ -47,11 +48,12 @@
       gaReady = true;
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
+      // Order matters: send_page_view:false must be queued before 'js', or the initial page view is sent twice.
+      window.gtag('set', Object.assign(base(), { send_page_view: false }));
       window.gtag('js', new Date());
-      window.gtag('set', base());
       var cfg = base(); cfg.send_page_view = false; cfg.allow_google_signals = false; cfg.allow_ad_personalization_signals = false;
       window.gtag('config', GA_ID, cfg);
-      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+      var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID; document.head.appendChild(s);
     }
     window.gtag('set', base());   // also covers hits gtag.js sends by itself (session_start, user_engagement)
     var p = base(); for (var k in params || {}) p[k] = params[k];
