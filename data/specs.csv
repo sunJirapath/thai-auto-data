@@ -1,0 +1,51 @@
+model_id,variant,powertrain,engine_cc,power_kw,torque_nm,length_mm,width_mm,height_mm,seats,battery_kwh,range_km,range_cycle,source_url,source_label
+toyota-yaris-ativ,HEV Premium,HEV,1496,,,4425,1740,1480,,,,,https://www.headlightmag.com/2025-08-21-picture-specs-toyota-yaris-ativ-hev/,Headlightmag
+isuzu-d-max,4 Door Hi-Lander 2.2 Ddi M AT,ICE,2164,120,400,5280,1870,1790,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/hi-lander-2-2-ddi-m-at,ZigWheels Thailand
+toyota-yaris-cross,HEV Smart,HEV,1496,,,4310,1770,1615,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-cross/specifications,ZigWheels Thailand
+toyota-hilux-travo,Double Cab Prerunner 2.8 Premium AT,ICE,2755,150,500,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/double-cab-prerunner-2-8-premium-at,ZigWheels Thailand
+toyota-hilux-revo,Smart Cab Z Edition 4x2 2.4 Entry,ICE,2393,110,344,5285,1855,1695,,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/specifications,ZigWheels Thailand
+jaecoo-5,5 EV Max +,BEV,,155,288,4380,1860,1650,5,50.6,,,https://www.zigwheels.co.th/en/new-cars/jaecoo/5-ev/specifications,ZigWheels Thailand
+honda-hr-v,e:HEV RS,HEV,1498,,,4385,1790,1590,,,,,https://www.headlightmag.com/official-price-all-new-honda-hr-v-ehev/,Headlightmag (dimensions from the Nov 2021 launch article)
+honda-city-hatchback,e:HEV RS,HEV,1498,,,4369,1748,1501,,,,,https://www.headlightmag.com/?p=261801,Headlightmag (RS Minorchange dimensions)
+toyota-corolla-cross,HEV Premium,HEV,1798,,,4460,1825,1620,5,,,,https://www.zigwheels.co.th/new-cars/toyota/corolla-cross/hev-premium,ZigWheels Thailand
+byd-atto-3,Standard Range,BEV,,150,310,4455,1875,1615,,49.9,410,NEDC,https://www.headlightmag.com/2022-11-11-official-prcie-byd-atto-3-standard-range/,Headlightmag (2022)
+toyota-fortuner,2.8 Legender 4WD,ICE,2755,150,500,4795,1855,1835,7,,,,https://zigwheels.co.th/en/new-cars/toyota/fortuner-legender/2-8l-4wd,ZigWheels Thailand
+geely-ex2,EX2 Max,BEV,,85,150,4135,1850,1580,,39.4,395,NEDC,https://www.headlightmag.com/official-price-geely-ex2/,Headlightmag
+honda-city,e:HEV RS,HEV,1498,,,4553,1748,1467,,,,,https://www.headlightmag.com/?p=147787,Headlightmag (dimensions from the Nov 2020 launch article)
+byd-dolphin,Extended Range,BEV,,150,310,4290,1770,1570,5,60.48,490,NEDC,https://www.autospinn.com/2025/02/byd-dolphin-thailand-official-price-and-spec-141385,Autospinn
+mg-s5,S5 EV Long Range V,BEV,,180,350,4476,1849,1621,,64,550,NEDC,https://www.headlightmag.com/?p=295572,Headlightmag
+isuzu-mu-x,3.0 Ddi RS 4x4 AT,ICE,2999,140,450,4860,1885,1875,,,,,https://www.autospinn.com/2025/01/isuzu-mu-x-official-price-and-spec-thailand-141198,Autospinn
+honda-civic,e:HEV RS,HEV,1993,,,4678,1802,1415,,,,,https://www.car250.com/honda-civic-fe-2026-05.html,Car250
+deepal-s05,S05 REEV Max,REEV,,,,4620,1900,1600,,27.28,170,NEDC,https://www.motorist.co.th/en/article/6278/reviewing-the-deepal-s05-reev-max-a-stylish-crossover-unlocking-a-total-driving-range-of-over-1-000-km,Motorist Thailand
+mitsubishi-xforce,Xforce HEV Ignite,HEV,1590,,,4390,1810,1650,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xforce-hev/specifications,ZigWheels Thailand
+mg-mg4,MG4 Electric Long Range (V),BEV,,125,250,4287,1836,1516,,64,540,NEDC,https://www.autospinn.com/2025/04/mg4-thailand-official-price-and-spec-142636,Autospinn
+chery-v23,V23 PLUS 2WD,BEV,,100,180,4220,1915,1845,5,59.93,360,NEDC,https://www.headlightmag.com/?p=318173,Headlightmag (power from 136 hp; seats from Zigwheels TH)
+aion-ut,UT 420 Standard,BEV,,100,145,4270,1850,1575,,50.27,420,NEDC,https://www.headlightmag.com/?p=304914,Headlightmag
+ford-ranger,Wildtrak 2.0L Bi-Turbo 4x4 10AT,ICE,1996,155,500,5370,1918,1884,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-wildtrak/specifications,Zigwheels TH (dims/seats); power/torque 210 PS/500 Nm from Paultan review
+gwm-tank-300,TANK 300 HEV Ultra AWD,HEV,1998,257,616,4760,1930,1903,,1.7,,,https://www.headlightmag.com/?p=295577,Headlightmag (system 350 PS and 616 Nm)
+toyota-commuter,Commuter 2.8 Diesel 6AT,ICE,2755,120,420,5915,1950,2280,15,,,,https://www.headlightmag.com/official-price-all-new-toyota-commuter-thailand/,Headlightmag (power from 163 PS)
+honda-cr-v,e:HEV RS 4WD,HEV,1993,152,,4691,1866,1691,5,,,,https://www.headlightmag.com/2023-05-12-picture-honda-cr-v-turbo-ehev/,Headlightmag (2023)
+ford-everest,Titanium+ 2.0L Bi-Turbo 10AT 4x4,ICE,1996,155,500,4914,1923,1842,,,,,https://www.headlightmag.com/?p=203321,Headlightmag (power from 210 PS)
+aion-v,AION V 602 Luxury,BEV,,150,240,4605,1876,1686,,75.3,602,NEDC,https://www.headlightmag.com/official-price-gac-aion-v/,Headlightmag
+toyota-hilux-champ,Hilux Champ 2.4 Diesel AT LWB,ICE,2393,110,,5300,1785,1735,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-champ/2-4-diesel-at-lwb,Zigwheels TH (power from 150 hp; torque listings conflict)
+tesla-model-3,Model 3 RWD,BEV,,,350,4720,,1441,5,57,513,WLTP,https://www.zigwheels.co.th/en/new-cars/tesla/model-3/rwd,Zigwheels TH (cycle per Tesla/Paultan; width listed incl. mirrors so omitted)
+gwm-ora-5,ORA 5 EV Ultra,BEV,,150,260,4471,1833,1641,,58.3,520,NEDC,https://www.motorist.co.th/en/article/6291/gwm-ora-5-ev-redesigned-with-a-less-is-more-philosophy-reshaped-as-a-b-suv-for-broader-day-to-day-versatility,Motorist Thailand
+mitsubishi-triton,Double Cab Athlete 4WD AT,ICE,2442,,470,5360,1930,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/double-cab-athlete-4wd-at,ZigWheels Thailand
+byd-sealion-6,SEALION 6 DM-i,PHEV,,,,4775,1890,1670,5,18.3,,,https://www.autospinn.com/2025/02/byd-sealion6-official-price-and-spec-thailand-141272,Autospinn
+jaecoo-6,JAECOO 6 EV Long Range 2WD Max,BEV,,,220,4380,1910,1715,5,65.69,426,NEDC,https://www.zigwheels.co.th/en/new-cars/jaecoo/6-ev/long-range-2wd-max,ZigWheels Thailand
+tesla-model-y,Model Y Rear Wheel Drive,BEV,,,420,4790,1982,1624,5,60,466,WLTP,https://www.zigwheels.co.th/en/new-cars/tesla/model-y/specifications,ZigWheels Thailand
+mg-urban,MG Urban Standard,BEV,,,250,4395,1842,1549,5,42.8,435,NEDC,https://www.zigwheels.co.th/en/new-cars/mg/urban/specifications,ZigWheels Thailand
+toyota-camry,Camry 2.5HV,HEV,2487,,,4885,1840,1445,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/camry/2-5hv,ZigWheels Thailand
+mitsubishi-xpander-cross,Xpander Cross 1.5 CVT,ICE,1499,,,4595,1790,,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xpander-cross/specifications,ZigWheels Thailand
+mazda-mazda2,Mazda 2 Sedan 1.3 Signature,ICE,1299,,123,4355,1695,1470,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/2-sedan/1-3-signature,ZigWheels Thailand
+toyota-yaris,Yaris Smart 1.2 CVT,ICE,1197,,109,4160,1730,1500,5,,,,https://zigwheels.co.th/en/new-cars/toyota/yaris/smart,ZigWheels Thailand
+toyota-veloz,1.5 Premium CVT,ICE,1496,78,138,4475,1750,1700,7,,,,https://www.headlightmag.com/official-price-all-new-toyota-veloz/,Headlightmag
+jaecoo-6t,Max 2WD,REEV,1500,,,4503,1950,1785,,33.67,190,NEDC,https://www.motorist.co.th/en/article/6053/jaecoo-6t-reev-debuts-as-the-first-rugged-range-extended-suv-in-thailand-offering-a-special-price-under-1-million-and-a-lifetime-warranty,Motorist
+xpeng-g6,Long Range RWD,BEV,,210,440,4753,1920,1650,,87.5,570,WLTP,https://www.headlightmag.com/2024-08-21-official-price-xpeng-g6/,Headlightmag
+changan-nevo-q05,Ultra,BEV,,120,190,4435,1855,1600,,51.9,462,NEDC,https://www.headlightmag.com/official-price-changan-nevo-q05/,Headlightmag
+byd-sealion-7,AWD Ultimate,BEV,,390,690,4830,1925,1620,,91.39,600,NEDC,https://autolifethailand.tv/official-price-byd-sealion-7-my2026-suv-ev-thailand/,Autolife Thailand
+toyota-alphard,2.5 HEV E-FOUR,HEV,2487,,,5010,1850,1950,,,,,https://www.headlightmag.com/2023-08-16-official-price-toyota-alphard-vellire-cbu-toyota-motor-thailand/,Headlightmag
+geely-ex5,Max,BEV,,160,320,4615,1901,1670,,60.22,490,NEDC,https://www.headlightmag.com/official-price-geely-ex5/,Headlightmag
+changan-lumin,L DC,BEV,,35,48,3270,1700,1545,,28.08,301,NEDC,https://www.headlightmag.com/2024-03-26-official-price-changan-lumin/,Headlightmag
+zeekr-7x,Long Range RWD,BEV,,310,440,4787,1930,1650,,100,730,NEDC,https://www.headlightmag.com/official-price-zeekr-7x-thailand/,Headlightmag
+omoda-c5,C5 EV Long Range Ultimate,BEV,,150,340,4424,1830,1588,,61.05,505,NEDC,https://www.headlightmag.com/2024-08-06-official-price-omoda-c5-ev/,Headlightmag

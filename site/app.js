@@ -1157,25 +1157,25 @@
   function chartExportContext(canvas) {
     var id = canvas.id, data = canvas.dataset, months = selectedMonths();
     var region = data.dimension === 'region' || /^(region|originRegion|segmentRegion|fuelRegion)Chart$/.test(id);
-    var isPrice = data.unit === 'price' || id === 'priceScatter' || id === 'priceBandChart';
+    var isPrice = data.unit === 'price' || data.unit === 'price-history';   // these ignore the area, month and category filters
     var title = data.exportTitle || canvas.getAttribute('aria-label') || L('Registrations chart', 'กราฟยอดจดทะเบียน');
     var detail = ['brand', 'model', 'compare'].includes(D.page) && document.querySelector('#detail .page-title');
     if (detail && !title.includes(detail.textContent)) title += ' · ' + detail.textContent;
     var area = region ? L('All regions', 'ทุกภูมิภาค') : areaLabel(M.area);
     var from = data.exportFrom || months[0], to = data.exportTo || months[months.length - 1];
     var scope = [area, from, to, selCats().join('/')];
-    if (data.unit === 'price') { from = ''; to = ''; scope = [L('Latest recorded list prices · observation dates vary', 'ราคาล่าสุดที่บันทึก · วันที่เก็บราคาต่างกันตามรุ่น')]; }
+    if (isPrice) { from = ''; to = ''; scope = data.unit === 'price' ? [L('Latest recorded list prices · observation dates vary', 'ราคาล่าสุดที่บันทึก · วันที่เก็บราคาต่างกันตามรุ่น')] : []; }
     scope.push(chartExportUnit(data.unit || 'registrations'));
     if (data.exportNote) scope.push(data.exportNote);
     var source = id === 'priceScatter' || id === 'priceBandChart'
       ? L('thai-auto-data / DLT / official manufacturer websites', 'thai-auto-data / กรมการขนส่งทางบก / เว็บไซต์ทางการผู้ผลิต')
-      : isPrice ? L('thai-auto-data / DLT / manufacturer websites and linked price sources', 'thai-auto-data / กรมการขนส่งทางบก / เว็บไซต์ผู้ผลิตและแหล่งราคาที่อ้างอิง')
+      : isPrice ? L('thai-auto-data / manufacturer websites and linked price sources', 'thai-auto-data / เว็บไซต์ผู้ผลิตและแหล่งราคาที่อ้างอิง')
       : L('thai-auto-data / Department of Land Transport', 'thai-auto-data / กรมการขนส่งทางบก');
     var key = data.exportKey || id.replace(/Chart$/, '') || D.page;
     var filename = ['thai-auto-data', key, ['brand', 'model', 'compare'].includes(D.page) ? D.detailArg : '',
-      region ? 'all-regions' : areaKey(M.area), from, to, selCats().join('-'), data.unit].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
-    return { title: title, source: source, scope: scope, from: from, to: to, area: data.unit === 'price' ? '' : area,
-      categories: data.unit === 'price' ? '' : selCats().join('/'), filename: filename,
+      isPrice ? '' : region ? 'all-regions' : areaKey(M.area), from, to, isPrice ? '' : selCats().join('-'), data.unit].filter(Boolean).join('-').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    return { title: title, source: source, scope: scope, from: from, to: to, area: isPrice ? '' : area,
+      categories: isPrice ? '' : selCats().join('/'), filename: filename,
       dimension: data.dimension || (region ? 'region' : 'period'), unit: data.unit || 'registrations', note: data.exportNote || '' };
   }
 
@@ -1185,14 +1185,14 @@
       growth: L('Growth (%)', 'การเติบโต (%)'), hhi: 'HHI', rank: L('Rank', 'อันดับ'), increase: L('Registrations gained (vehicles)', 'ยอดจดทะเบียนเพิ่ม (คัน)'),
       decrease: L('Registrations lost (vehicles)', 'ยอดจดทะเบียนลด (คัน)'),
       percap: L('Registrations per 1,000 people', 'ยอดจดทะเบียนต่อประชากร 1,000 คน'),
-      price: L('List price range (THB)', 'ช่วงราคาที่มีแหล่งอ้างอิง (บาท)')
+      price: L('List price range (THB)', 'ช่วงราคาที่มีแหล่งอ้างอิง (บาท)'), 'price-history': L('List price (THB)', 'ราคาปกติ (บาท)')
     }[unit];
   }
 
   function chartRows(chart, context, dataOnly) {
     var ds = chart.data.datasets, labels = chart.data.labels || [];
     var dimensions = {
-      period: L('Period', 'ช่วงเวลา'), month: L('Month', 'เดือน'), brand: L('Brand', 'ยี่ห้อ'), model: L('Model', 'รุ่น'),
+      period: L('Period', 'ช่วงเวลา'), date: L('Date', 'วันที่'), month: L('Month', 'เดือน'), brand: L('Brand', 'ยี่ห้อ'), model: L('Model', 'รุ่น'),
       region: L('Region', 'ภูมิภาค'), band: L('Starting price band (THB)', 'ช่วงราคาเริ่มต้น (บาท)'),
       launch: L('Month since first registration', 'เดือนนับจากเริ่มจดทะเบียน')
     };
@@ -2410,7 +2410,7 @@
     var selector = '[data-page~="' + page + '"]:not(#geography)' + (['brand', 'model', 'compare'].includes(page) ? ', #detail' : '');
     document.querySelectorAll(selector).forEach(function (section) { section.hidden = !show; });
   }
-  var priceRequest, modelRequest;
+  var priceRequest, modelRequest, specRequest;
   function loadPageData(page) {
     var jobs = [];
     if (['brand', 'model', 'compare', 'prices', 'launches', 'finder', 'costs', 'quality'].includes(page)) {
@@ -2423,6 +2423,13 @@
     if (page === 'quality' && !D.sources) jobs.push(load('data/sources.csv').then(function (rows) {
       D.sources = Object.fromEntries(rows.map(function (r) { return [r.source_id, r]; }));
     }));
+    if (['model', 'compare'].includes(page) && !D.specsBy) {
+      // optional: a missing or broken specs.csv must not block the page
+      if (!specRequest) specRequest = load('data/specs.csv').then(function (rows) {
+        D.specsBy = Object.fromEntries(rows.map(function (r) { return [r.model_id, r]; }));
+      }).catch(function () { D.specsBy = {}; D.specsFailed = true; });
+      jobs.push(specRequest);
+    }
     if (['model', 'compare', 'launches'].includes(page)) {
       if (!modelRequest) modelRequest = load('summaries/model_monthly.csv').then(function (rows) {
         D.modelRows = index(rows, 'model_id');
@@ -4250,8 +4257,11 @@
       tile(L('Registrations · ', 'ยอดจดทะเบียน · ') + area, fmt(s.units) + L(' units', ' คัน'), monthLabel(months[0]) + ' – ' + monthLabel(last) + (s.yoy === null ? '' : ' · ' + s.priorShort + ' ' + pctText(s.yoy))),
       tile(L('Market share', 'ส่วนแบ่งตลาด'), s.share.toFixed(2) + '%', rankText(s, L('models', 'รุ่น'))),
       tile(L('Share of brand', 'สัดส่วนในยี่ห้อ'), brandUnits ? (100 * s.units / brandUnits).toFixed(1) + '%' : '—', L('of ', 'ของยอด ') + brandLabel(info.brand_id)),
-      tile(L('Price (sourced)', 'ราคา (มีแหล่งอ้างอิง)'), range ? rangeText(range) : L('No data yet', 'ยังไม่มีข้อมูล'), range ? range[2] + L(' variants', ' รุ่นย่อย') : L('Help add it on GitHub', 'ช่วยเพิ่มได้ที่ GitHub'))));
-    root.appendChild(add(el('div', { class: 'controls' }), link(compareHref('m', [modelId]), L('Compare with other models →', 'เปรียบเทียบกับรุ่นอื่น →'), 'btn')));
+      tile(L('Model price range (sourced)', 'ช่วงราคาของรุ่น (มีแหล่งอ้างอิง)'), range ? rangeText(range) : L('No data yet', 'ยังไม่มีข้อมูล'), range ? range[2] + L(' variants', ' รุ่นย่อย') : L('Help add it on GitHub', 'ช่วยเพิ่มได้ที่ GitHub'))));
+    root.appendChild(add(el('div', { class: 'controls' }), link(compareHref('m', [modelId]), L('Compare with other models →', 'เปรียบเทียบกับรุ่นอื่น →'), 'btn'),
+      // only models with specifications are sure to have their own summary page
+      D.specsBy && D.specsBy[modelId] ? link('pages/models/' + encodeURIComponent(modelId) + '/', L('Model summary', 'สรุปรุ่นรถ'), 'btn')
+        : link('pages/models/', L('All model summaries', 'สรุปรุ่นรถทั้งหมด'), 'btn')));
 
     if (verifiedRanges()[modelId]) add(root, link('#/costs?car=' + modelId + '&lang=' + LANG, L('Estimate ownership costs', 'คำนวณค่าใช้จ่ายในการถือครอง'), 'btn discover-action'));
     showRivals(root, [modelId]);
@@ -4269,6 +4279,7 @@
     });
 
     regionBreakdown('d-modelRegion', root, 'm', modelId, name, months, cats);
+    renderSpecs(root, modelId);
     renderPrices(root, modelId);
 
     var vc = card(L('Variant names as recorded by the DLT', 'ชื่อรุ่นย่อยตามที่กรมฯ บันทึก'), monthLabel(months[0]) + ' – ' + monthLabel(last) + L(' · whole country', ' · ทั้งประเทศ'),
@@ -4334,7 +4345,7 @@
       var low = lists[0], seen = lists.reduce(function (m, p) { return p.observed_on > m ? p.observed_on : m; }, ''),
         unv = lists.filter(function (p) { return p.status === 'unverified'; }).length;
       pc.appendChild(add(el('section', { class: 'tiles' }),
-        tile(L('Starting price', 'ราคาเริ่มต้น'), baht(low.price_thb), L('List price, ', 'ราคาปกติ ') + low.variant),
+        tile(L('Model starting price', 'ราคาเริ่มต้นของรุ่น'), baht(low.price_thb), L('Lowest list price, variant ', 'ราคาปกติต่ำสุด รุ่นย่อย ') + low.variant),
         tile(L('Latest observation', 'บันทึกล่าสุด'), dateLabel(seen), L('Promotions excluded', 'ไม่รวมโปรโมชัน')),
         tile(L('Source status', 'สถานะแหล่งที่มา'), unv === lists.length ? L('Unverified', 'ยังไม่ยืนยัน') : unv ? L('Partly unverified', 'ยืนยันบางส่วน') : L('Official', 'เว็บไซต์ทางการ'),
           unv ? unv + L(' of ', ' จาก ') + lists.length + L(' variants from non-official sources', ' รุ่นย่อยมาจากแหล่งไม่ทางการ') : L('All from the manufacturer website', 'ทุกรายการมาจากเว็บไซต์ผู้ผลิต'))));
@@ -4346,28 +4357,149 @@
         add(el('td'), srcLink(p)));
     }))));
 
-    // history: every observation, oldest first, with change vs the previous one for the same variant and type
-    all.sort(function (a, b) { return priceDate(a).localeCompare(priceDate(b)) || a.variant.localeCompare(b.variant); });
-    var prev = {};
-    var rows = all.map(function (p) {
-      var k = p.price_type + '|' + p.variant, d = prev[k] !== undefined ? +p.price_thb - prev[k] : null;
-      prev[k] = +p.price_thb;
-      return add(el('tr'), el('td', {}, dateLabel(priceDate(p))), add(el('td'), sourceLabel(p.variant)),
-        el('td', {}, p.price_type === 'list' ? L('List price', 'ราคาปกติ') : L('Promotion', 'โปรโมชัน')),
-        el('td', { class: 'n' }, baht(p.price_thb)),
-        el('td', { class: 'n ' + (d > 0 ? 'down' : d < 0 ? 'up' : 'na') }, d === null ? '—' : d === 0 ? L('Unchanged', 'เท่าเดิม') : (d > 0 ? '+' : '−') + fmt(Math.abs(d))),
-        add(el('td'), srcLink(p)));
-    }).reverse();
-    var det = add(el('details'), el('summary', {}, L('Full price history (', 'ประวัติราคาทั้งหมด (') + all.length + L(' records)', ' รายการ)')),
-      add(el('div', { class: 'table-wrap' }), table([[L('Date', 'วันที่')], [L('Variants', 'รุ่นย่อย')], [L('Category', 'ประเภท')], [L('Price', 'ราคา'), 1], [L('Change', 'เปลี่ยนแปลง'), 1], [L('Source', 'แหล่งที่มา')]], rows)),
-      el('p', { class: 'note' }, L('The date is the effective or publication date from the source, otherwise the date we recorded it. History starts when we started collecting, so it is not complete back in time', 'วันที่คือวันที่มีผลหรือวันที่เผยแพร่ตามแหล่งที่มา ถ้าไม่ระบุใช้วันที่เราบันทึก ประวัติเริ่มจากวันที่เราเริ่มเก็บ จึงไม่ครบย้อนหลัง')));
-    pc.appendChild(det);
+    // ----- price history: filter by variant, type and which date to use -----
+    var DATES = [['best', L('Effective, else published, else observed', 'วันที่มีผล หรือเผยแพร่ หรือบันทึก')], ['effective_from', L('Effective date', 'วันที่มีผล')],
+      ['published_on', L('Published date', 'วันที่เผยแพร่')], ['observed_on', L('Observed (recorded) date', 'วันที่เราบันทึก')]];
+    function pick(label, options) {
+      var s = el('select');
+      options.forEach(function (o) { s.add(new Option(o[1], o[0])); });
+      return { select: s, field: add(el('label', { class: 'field' }, label), s) };
+    }
+    var variants = Array.from(new Set(all.map(function (p) { return p.variant; }))).sort();
+    var fv = pick(L('Variant', 'รุ่นย่อย'), [['', L('All variants', 'ทุกรุ่นย่อย')]].concat(variants.map(function (v) { return [v, v]; })));
+    var ft = pick(L('Price type', 'ประเภทราคา'), [['', L('List and promotion', 'ราคาปกติและโปรโมชัน')], ['list', L('List price only', 'เฉพาะราคาปกติ')], ['promo', L('Promotion only', 'เฉพาะโปรโมชัน')]]);
+    var fd = pick(L('Date type', 'ชนิดวันที่'), DATES);
+    var out = el('div'), status = el('p', { class: 'note', role: 'status' });
+    pc.appendChild(el('h3', {}, L('Price history', 'ประวัติราคา')));
+    pc.appendChild(add(el('div', { class: 'controls price-filters' }), fv.field, ft.field, fd.field));
+    pc.appendChild(status); pc.appendChild(out);
+    [fv, ft, fd].forEach(function (f) { f.select.addEventListener('change', drawHistory); });
+    drawHistory();
+
+    function drawHistory() {
+      var mode = fd.select.value, dateOf = function (p) { return (mode === 'best' ? priceDate(p) : p[mode]) || ''; };
+      if (charts['d-priceHist']) { charts['d-priceHist'].destroy(); delete charts['d-priceHist']; }
+      var rows = all.filter(function (p) { return (!fv.select.value || p.variant === fv.select.value) && (!ft.select.value || p.price_type === ft.select.value); })
+        .sort(function (a, b) { return dateOf(a).localeCompare(dateOf(b)) || a.variant.localeCompare(b.variant) || a.price_type.localeCompare(b.price_type); });
+      var basis = L('Dates: ', 'วันที่ที่ใช้: ') + fd.select.selectedOptions[0].textContent;
+      status.textContent = rows.length + L(' of ', ' จาก ') + all.length + L(' records shown', ' รายการ') + ' · ' + basis;
+      out.replaceChildren();
+      if (!rows.length) { out.appendChild(el('p', { class: 'note empty-state' }, L('No records match these filters', 'ไม่มีรายการตรงกับตัวกรอง'))); return; }
+
+      // One price per day for each variant, price type and source status: the newest observation.
+      // Different prices observed on the same day have no order, so that day is null: not charted, not compared.
+      var days = {};
+      function keyOf(p) { return [p.price_type, p.variant, p.status].join('|'); }
+      rows.forEach(function (p) {
+        var d = dateOf(p), k = keyOf(p);
+        if (!d) return;
+        var byDay = days[k] = days[k] || {}, cur = byDay[d];
+        if (!cur || p.observed_on > cur.seen) byDay[d] = { seen: p.observed_on, price: +p.price_thb };
+        else if (p.observed_on === cur.seen && cur.price !== +p.price_thb) cur.price = null;
+      });
+      // Chart only list prices; the variants with the most dates first.
+      var lines = {}, conflicts = 0;
+      rows.forEach(function (p) {
+        var k = keyOf(p), name = p.variant + (p.status === 'verified' ? '' : L(' (unverified)', ' (ยังไม่ยืนยัน)'));
+        if (p.price_type !== 'list' || !days[k] || lines[name]) return;
+        var line = {};
+        Object.keys(days[k]).forEach(function (d) { if (days[k][d].price === null) conflicts++; else line[d] = days[k][d].price; });
+        if (Object.keys(line).length) lines[name] = line;
+      });
+      function points(k) { return Object.keys(lines[k]).length; }
+      var charted = Object.keys(lines).sort(function (a, b) { return points(b) - points(a); }), keys = charted.slice(0, MAX_SERIES);
+      if (keys.length) {
+        var labels = Array.from(new Set([].concat.apply([], keys.map(function (k) { return Object.keys(lines[k]); })))).sort();
+        var singles = keys.filter(function (k) { return points(k) === 1; }).length;
+        var chartNote = [basis,
+          singles ? L('A single point means one recorded date, so there is no trend yet', 'จุดเดียวคือมีราคาเพียงวันเดียว จึงยังบอกแนวโน้มไม่ได้') : '',
+          conflicts ? L('Days with different prices for the same variant are left out', 'ไม่แสดงวันที่มีหลายราคาในรุ่นย่อยเดียวกัน') : '',
+          charted.length > keys.length ? L('Showing ', 'แสดง ') + keys.length + L(' of ', ' จาก ') + charted.length + L(' variants; pick a variant to see the others', ' รุ่นย่อย เลือกรุ่นย่อยเพื่อดูรายการอื่น') : ''
+        ].filter(Boolean).join(' · ');
+        var box = add(el('div', { class: 'chart-box' }), el('canvas', { 'aria-label': L('List price over time by variant. The table below has the same figures.', 'ราคาปกติตามเวลาแยกตามรุ่นย่อย ตัวเลขเดียวกันอยู่ในตารางด้านล่าง'),
+          'data-export-title': L('List price history', 'ประวัติราคาปกติ'), 'data-unit': 'price-history', 'data-dimension': 'date', 'data-export-note': chartNote }));
+        box.style.height = 260 + 22 * keys.length + 'px';   // room for one legend line per variant on phones
+        out.appendChild(box);
+        out.appendChild(el('p', { class: 'note' }, chartNote));
+        var o = baseOptions();
+        o.scales.y.beginAtZero = false;
+        o.scales.y.ticks.callback = function (v) { return '฿' + (v / 1000) + 'k'; };
+        o.plugins.tooltip.callbacks.label = function (ctx) { return ' ' + ctx.dataset.label + ': ' + baht(ctx.raw); };
+        charts['d-priceHist'] = createChart(box.firstChild, { type: 'line', options: o, data: {
+          labels: labels.map(dateLabel),
+          datasets: keys.map(function (k, i) {
+            return { label: k + (points(k) === 1 ? L(' · 1 date', ' · วันเดียว') : ''), borderColor: seriesColor(i), backgroundColor: seriesColor(i), borderWidth: 2, pointRadius: points(k) === 1 ? 5 : 3, stepped: 'before', spanGaps: true,
+              data: labels.map(function (d) { return lines[k][d] === undefined ? null : lines[k][d]; }) };
+          }) } });
+      } else out.appendChild(el('p', { class: 'note' }, L('No chart: no list price here has a single clear value on the chosen date type. Promotions are not charted.',
+        'ไม่มีกราฟ: ไม่มีราคาปกติที่ระบุวันที่ตามชนิดที่เลือกและมีค่าเดียวชัดเจนในวันนั้น ไม่นำโปรโมชันมาแสดงในกราฟ')));
+
+      var trs = rows.map(function (p) {
+        var d = null, day = dateOf(p), byDay = days[keyOf(p)];
+        if (day && byDay[day].price === +p.price_thb) {
+          var before = Object.keys(byDay).filter(function (x) { return x < day; }).sort().pop();
+          if (before && byDay[before].price !== null) d = +p.price_thb - byDay[before].price;
+        }
+        var ev = /^https?:\/\//.test(p.source_url) ? add(link(p.source_url, ''), sourceLabel(p.source_publisher)) : sourceLabel(p.source_publisher || '—');
+        return add(el('tr'), el('td', {}, dateLabel(dateOf(p))), add(el('td'), sourceLabel(p.variant)),
+          el('td', {}, p.price_type === 'list' ? L('List price', 'ราคาปกติ') : L('Promotion', 'โปรโมชัน') + (p.effective_to ? L(' until ', ' ถึง ') + dateLabel(p.effective_to) : '')),
+          el('td', { class: 'n' }, baht(p.price_thb)),
+          el('td', { class: 'n ' + (d > 0 ? 'down' : d < 0 ? 'up' : 'na') }, d === null ? '—' : d === 0 ? L('Unchanged', 'เท่าเดิม') : (d > 0 ? '+' : '−') + fmt(Math.abs(d))),
+          el('td', {}, p.status === 'verified' ? L('Verified', 'ยืนยันแล้ว') : L('Unverified', 'ยังไม่ยืนยัน')), add(el('td'), ev));
+      });
+      out.appendChild(add(el('details'), el('summary', {}, L('Price records (', 'รายการราคา (') + rows.length + ')'),
+        add(el('div', { class: 'table-wrap' }), table([[L('Date', 'วันที่')], [L('Variants', 'รุ่นย่อย')], [L('Price type', 'ประเภทราคา')], [L('Price', 'ราคา'), 1], [L('Change', 'เปลี่ยนแปลง'), 1], [L('Status', 'สถานะ')], [L('Evidence', 'หลักฐาน')]], trs.slice().reverse())),
+        el('p', { class: 'note' }, L('Change compares with the previous date of the same variant, price type and source status. Prices from the same day are never compared with each other. Records without the chosen date show — and are not compared. History starts when we started collecting, so it is not complete back in time.',
+          'การเปลี่ยนแปลงเทียบกับวันที่ก่อนหน้าของรุ่นย่อย ประเภทราคาและสถานะแหล่งเดียวกัน ไม่เทียบราคาที่อยู่ในวันเดียวกัน รายการที่ไม่มีวันที่ตามที่เลือกแสดง — และไม่นำมาเทียบ ประวัติเริ่มจากวันที่เราเริ่มเก็บ จึงไม่ครบย้อนหลัง'))));
+    }
+  }
+
+  // ---------- specifications (data/specs.csv, optional): one representative variant per model ----------
+  var SPEC_FIELDS = [['engine_cc', 'Engine displacement', 'ความจุเครื่องยนต์', 'cc'], ['power_kw', 'Max power', 'กำลังสูงสุด', 'kW'], ['torque_nm', 'Max torque', 'แรงบิดสูงสุด', 'Nm'],
+    ['length_mm', 'Length', 'ความยาว', 'mm'], ['width_mm', 'Width', 'ความกว้าง', 'mm'], ['height_mm', 'Height', 'ความสูง', 'mm'], ['seats', 'Seats', 'จำนวนที่นั่ง', ''],
+    ['battery_kwh', 'Battery capacity', 'ความจุแบตเตอรี่', 'kWh'], ['range_km', 'Range', 'ระยะทางวิ่ง', 'km']];
+  var POWERTRAIN = { bev: ['Battery electric (BEV)', 'ไฟฟ้า (BEV)'], phev: ['Plug-in hybrid (PHEV)', 'ปลั๊กอินไฮบริด (PHEV)'], hev: ['Hybrid (HEV)', 'ไฮบริด (HEV)'],
+    mhev: ['Mild hybrid (MHEV)', 'มายด์ไฮบริด (MHEV)'], reev: ['Range-extended electric (REEV)', 'ไฟฟ้าพร้อมเครื่องยนต์ปั่นไฟ (REEV)'], ice: ['Combustion engine', 'เครื่องยนต์สันดาป'] };
+  function notRecorded() { return L('Not recorded', 'ยังไม่มีข้อมูล'); }
+  // [label, text or node, missing] rows for one model; missing values are never shown as zero
+  function specRows(modelId) {
+    var s = D.specsBy && D.specsBy[modelId], none = notRecorded(), rows = [];
+    function val(v) { return v ? [v, false] : [none, true]; }
+    var vp = s && s.variant && currentPrices(modelId).filter(function (p) { return p.price_type === 'list' && p.variant.toLowerCase() === s.variant.toLowerCase(); })[0];
+    rows.push([L('Variant (specification)', 'รุ่นย่อย (ข้อมูลจำเพาะ)')].concat(val(s && s.variant)));
+    rows.push([L('Variant list price', 'ราคาปกติของรุ่นย่อยนี้')].concat(vp ? [baht(vp.price_thb) + (vp.status === 'verified' ? '' : L(' · unverified', ' · ยังไม่ยืนยัน')), false] : [none, true]));
+    rows.push([L('Powertrain', 'ระบบขับเคลื่อน')].concat(val(s && s.powertrain && (POWERTRAIN[s.powertrain.toLowerCase()] ? POWERTRAIN[s.powertrain.toLowerCase()][LANG === 'th' ? 1 : 0] : s.powertrain))));
+    SPEC_FIELDS.forEach(function (f) {
+      var v = (s && s[f[0]] || '').trim();
+      if (!v || +v === 0) { rows.push([L(f[1], f[2]), none, true]); return; }
+      var t = isNaN(v) ? v : fmt(+v);
+      if (f[3]) t += ' ' + f[3];
+      if (f[0] === 'range_km' && s.range_cycle) t += ' · ' + s.range_cycle;
+      rows.push([L(f[1], f[2]), t, false]);
+    });
+    var url = s && /^https?:\/\//.test(s.source_url) ? s.source_url : '';
+    rows.push([L('Specification source', 'แหล่งข้อมูลจำเพาะ'), url ? link(url, s.source_label || url) : none, !url]);
+    return rows;
+  }
+  function renderSpecs(root, modelId) {
+    var c = card(L('Specifications', 'ข้อมูลจำเพาะ'), null, L('One representative variant per model, so other variants may differ. Variant price is separate from the model starting price.',
+      'แสดงรุ่นย่อยตัวแทนหนึ่งรุ่นต่อรุ่นหลัก รุ่นย่อยอื่นอาจต่างกัน ราคาของรุ่นย่อยแยกจากราคาเริ่มต้นของรุ่นหลัก'));
+    root.appendChild(c);
+    if (!D.specsBy || !D.specsBy[modelId]) {
+      c.appendChild(el('p', { class: 'note' }, D.specsFailed ? L('Specifications could not load. Prices and registrations still work.', 'โหลดข้อมูลจำเพาะไม่สำเร็จ ราคาและยอดจดทะเบียนยังใช้ได้') : L('No specifications recorded for this model yet.', 'ยังไม่มีข้อมูลจำเพาะของรุ่นนี้')));
+      return;
+    }
+    c.appendChild(add(el('div', { class: 'table-wrap' }), table([[L('Specification', 'รายการ')], [L('Value', 'ค่า')]], specRows(modelId).map(function (r) {
+      var td = el('td', { class: r[2] ? 'na' : '' });
+      if (typeof r[1] === 'string') td.textContent = r[1]; else td.appendChild(r[1]);
+      return add(el('tr'), el('th', { scope: 'row' }, r[0]), td);
+    }))));
   }
 
   // ---------- compare page ----------
   // Up to MAX_COMPARE models or brands side by side, under the shared filters:
   //   #/compare/<model_id>,...        #/compare/brands/<brand_id>,...
-  var CMP = { mode: 'units', focus: false };
+  var CMP = { mode: 'units', focus: false, diff: false };
   function compareHref(kind, ids) { return '#/compare/' + (kind === 'b' ? 'brands/' : '') + ids.join(',') + filterQuery(); }
   function parseCompareArg(arg) {
     var m = /^brands(?:\/(.*))?$/.exec(arg || '');
@@ -4558,11 +4690,17 @@
       [L('Battery electric (BEV)', 'ไฟฟ้า (BEV)'), function (id) { return pctOrDash(S[id].bev); }],
       [L('Hybrid and plug-in hybrid', 'ไฮบริดและปลั๊กอินไฮบริด'), function (id) { return pctOrDash(S[id].hybrid); }]
     ]]);
-    else groups.push([L('Price (sourced)', 'ราคา (มีแหล่งอ้างอิง)'), [
-      [L('Starting price', 'ราคาเริ่มต้น'), function (id) { return S[id].price ? baht(S[id].price[0]) + priceCaveat(S[id].price) : L('No data yet', 'ยังไม่มีข้อมูล'); }, function (id) { return S[id].price ? -S[id].price[0] : null; }],
-      [L('Highest price', 'ราคาสูงสุด'), function (id) { return S[id].price ? baht(S[id].price[1]) + priceCaveat(S[id].price) : L('No data yet', 'ยังไม่มีข้อมูล'); }],
-      [L('Variants with a price', 'จำนวนรุ่นย่อยที่มีราคา'), function (id) { return S[id].price ? String(S[id].price[2]) : '—'; }]
-    ]]);
+    else {
+      groups.push([L('Model price (sourced, all variants)', 'ราคาของรุ่น (มีแหล่งอ้างอิง ทุกรุ่นย่อย)'), [
+        [L('Model starting price', 'ราคาเริ่มต้นของรุ่น'), function (id) { return S[id].price ? baht(S[id].price[0]) + priceCaveat(S[id].price) : L('No data yet', 'ยังไม่มีข้อมูล'); }, function (id) { return S[id].price ? -S[id].price[0] : null; }],
+        [L('Highest variant price', 'ราคารุ่นย่อยสูงสุด'), function (id) { return S[id].price ? baht(S[id].price[1]) + priceCaveat(S[id].price) : L('No data yet', 'ยังไม่มีข้อมูล'); }],
+        [L('Variants with a price', 'จำนวนรุ่นย่อยที่มีราคา'), function (id) { return S[id].price ? String(S[id].price[2]) : '—'; }]
+      ]]);
+      var SR = {};
+      ids.forEach(function (id) { SR[id] = specRows(id); });
+      groups.push([L('Specifications (one representative variant per model; the variant price is separate from the model price)', 'ข้อมูลจำเพาะ (รุ่นย่อยตัวแทนหนึ่งรุ่นต่อรุ่นหลัก ราคาของรุ่นย่อยแยกจากราคาของรุ่นหลัก)'),
+        SR[ids[0]].map(function (r, i) { return [r[0], function (id) { return SR[id][i][1]; }]; })]);
+    }
 
     var tc = card(L('Comparison table', 'ตารางเปรียบเทียบ'), areaLabel(M.area) + ' · ' + span,
       L('The best value in each comparable row is highlighted; missing data shows as —, never zero', 'ค่าที่ดีที่สุดในแถวที่เทียบกันได้ถูกเน้นไว้ ข้อมูลที่ไม่มีแสดงเป็น — ไม่ใช่ศูนย์'));
@@ -4577,10 +4715,13 @@
       htr.appendChild(add(el('th', { scope: 'col' }), dot, link(hrefFor(kind, id), nameFor(kind, id))));
     });
     add(t, add(thead, htr));
+    var metas = [];   // rows by group, for the differences-only switch
     groups.forEach(function (g) {
-      var tb = el('tbody');
+      var tb = el('tbody'), gtr = el('tr', { class: 'group' });
       t.appendChild(tb);
-      tb.appendChild(add(el('tr', { class: 'group' }), el('th', { scope: 'rowgroup', colspan: String(ids.length + 1) }, g[0])));
+      tb.appendChild(add(gtr, el('th', { scope: 'rowgroup', colspan: String(ids.length + 1) }, g[0])));
+      var gm = { head: gtr, rows: [] };
+      metas.push(gm);
       g[1].filter(Boolean).forEach(function (m) {
         var tr = el('tr'), best = null, row = [m[0]];
         if (m[2] && ids.length > 1) {
@@ -4595,15 +4736,44 @@
           tr.appendChild(td);
         });
         tb.appendChild(tr);
+        gm.rows.push(tr);
         csv.push(row);
       });
     });
     if (AutoUI.enhanceTable) AutoUI.enhanceTable(t);
+    var diff = el('input', { type: 'checkbox', role: 'switch', id: 'cmpDiff' }), diffNote = el('p', { class: 'note', role: 'status' });
+    diff.checked = CMP.diff;
+    // compares the columns still shown; two sources with one label but different links are not the same
+    function sameValues(tr) {
+      var keys = Array.from(tr.querySelectorAll('td')).filter(function (td) { return !td.hidden; }).map(function (td) {
+        var a = td.querySelector('a');
+        return td.textContent + (a ? ' ' + a.href : '');
+      });
+      return keys.length > 1 && keys.every(function (k) { return k === keys[0]; });
+    }
+    function applyDiff() {
+      CMP.diff = diff.checked;
+      var hidden = 0;
+      metas.forEach(function (g) {
+        g.rows.forEach(function (tr) {
+          tr.hidden = diff.checked && sameValues(tr);
+          tr.classList.toggle('grid-excluded', tr.hidden);
+          if (tr.hidden) hidden++;
+        });
+        g.head.hidden = g.rows.every(function (tr) { return tr.hidden; });
+      });
+      if (t.refreshGrid) t.refreshGrid();   // adds the table search on top
+      diffNote.textContent = diff.checked ? hidden + L(' rows with identical values hidden', ' แถวที่ค่าเหมือนกันถูกซ่อน') : '';
+    }
+    diff.addEventListener('change', applyDiff);
+    t.addEventListener('change', function () { if (ids.length > 1) applyDiff(); });   // a column was shown or hidden
+    if (ids.length > 1) tc.appendChild(add(el('div', { class: 'controls' }), add(el('label', { class: 'switch' }), diff, el('span', {}, L('Show differences only', 'แสดงเฉพาะส่วนที่ต่างกัน'))), diffNote));
     tc.appendChild(add(el('div', { class: 'table-wrap' }), t));
+    if (ids.length > 1) applyDiff();
     var stem = 'thai-auto-data-compare-' + ids.join('-');
     var dlTable = el('button', { type: 'button', class: 'btn' }, L('Download table (CSV)', 'ดาวน์โหลดตาราง (CSV)'));
     dlTable.addEventListener('click', function () { downloadCSV(stem + '-summary.csv', csv); });
-    tc.appendChild(add(el('div', { class: 'controls' }), dlTable,
+    tc.appendChild(add(el('div', { class: 'controls' }), dlTable, link('pages/compare/', L('Popular comparisons', 'เปรียบเทียบรถยอดนิยม'), 'btn'),
       el('span', { class: 'note' }, L('When you reuse it, credit thai-auto-data and the Department of Land Transport (CC BY 4.0)', 'เมื่อนำไปใช้ กรุณาอ้างอิง thai-auto-data และกรมการขนส่งทางบก (CC BY 4.0)'))));
     root.appendChild(tc);
 
