@@ -1,13 +1,13 @@
 'use strict';
 
 const cachePrefix = 'thai-auto-data-offline-';
-const cacheName = cachePrefix + '21';
+const cacheName = cachePrefix + '22';
 const scope = new URL(self.registration.scope);
 const chart = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
 const shell = [
-  './', 'manifest.webmanifest', 'site/icon-192.png', 'site/icon-512.png',
+  './', 'manifest.webmanifest', 'site/icon-192.png?v=2', 'site/icon-512.png?v=2',
   'summaries/areas/all.csv', 'data/prices.csv', 'summaries/model_monthly.csv',
-  'site/drive.svg', 'site/favicon.svg', 'site/style.css', 'site/theme.js', 'site/search.js', 'site/tables.js', 'site/costs.js', 'site/variants.js', 'data/variant_aliases.csv', 'site/th-provinces.geojson', 'summaries/province_bev.csv', 'data/sources.csv', 'site/mobile-nav.js', 'site/app.js', 'site/i18n-th.js', 'site/analytics.js', 'site/analytics.css', 'data/specs.csv', chart,
+  'site/drive.svg', 'site/favicon.svg?v=2', 'site/style.css', 'site/theme.js', 'site/search.js', 'site/tables.js', 'site/costs.js', 'site/variants.js', 'data/variant_aliases.csv', 'site/th-provinces.geojson', 'summaries/province_bev.csv', 'data/sources.csv', 'site/mobile-nav.js', 'site/app.js', 'site/i18n-th.js', 'site/analytics.js', 'site/analytics.css', 'data/specs.csv', chart,
   'summaries/market_monthly.csv', 'summaries/province_monthly.csv',
   'data/brands.csv', 'data/models.csv', 'data/provinces.csv', 'data/population.csv'
 ];

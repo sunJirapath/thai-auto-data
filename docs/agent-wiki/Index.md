@@ -5,6 +5,8 @@ Keep project-safe summaries here. Verify current state before resuming work.
 
 ## Tasks
 
+- [[docs/agent-wiki/tasks/logo-options]] — Thai Auto Data logo concepts
+
 - [[docs/agent-wiki/tasks/readme-refresh]] — Bilingual dataset guide
 
 - [[docs/agent-wiki/tasks/dashboard-ui]] — Dashboard and SEO verification
