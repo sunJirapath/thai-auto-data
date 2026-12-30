@@ -1,0 +1,563 @@
+﻿top400_rank,model_id,RY1_2025-12_to_2026-11,all_2025-12_to_2026-11,body_type,list_price_trims,verified_price_trims,spec_trims,linked_trims,verified_linked_trims,history_only_rows,price_without_spec,spec_without_price,missing_power_kw_and_hp,missing_seats,BEV_missing_range,missing_warranty,last_list_observation,review_flags
+1,toyota-yaris-ativ,67499,67500,sedan,7,7,7,7,7,0,,,1,0,0,6,2026-10-18,
+2,isuzu-d-max,26507,49963,pickup,41,41,37,37,37,0,Spark 2.2 Ddi B | ปิกอัพ 4 ประตู Hi-Lander 2.2 Ddi L | D-Max V-Cross / 3.0 Ddi Z 2-door | D-Max V-Cross / 2.2 Ddi Z 4-door A/T,,0,12,0,37,2026-12-30,
+3,toyota-yaris-cross,35323,35323,suv,4,4,4,4,4,0,,,3,0,0,4,2026-10-13,
+4,toyota-hilux-travo,21100,35271,pickup,18,18,18,18,18,0,,,0,0,1,18,2026-10-18,
+5,toyota-hilux-revo,6681,30296,pickup,14,14,8,8,8,0,Hilux Revo Standard Cab 2.4 Entry (ไม่มีกระบะ) | Hilux Revo Standard Cab 2.4 Entry | Hilux Revo Standard Cab 2.4 Entry AT (ไม่มีกระบะ) | Hilux Revo Standard Cab 2.8 Entry | Hilux Revo Standard Cab 2.4 Entry AT | Double Cab 4x2 2.8 GR Sport AT,,0,1,0,8,2026-10-13,
+6,jaecoo-5,25084,25084,suv,2,2,2,2,2,0,,,0,1,0,2,2026-10-18,
+7,honda-hr-v,23552,23552,suv,6,6,5,5,5,0,e:HEV HuNT-White,,5,1,0,4,2026-12-21,
+8,honda-city-hatchback,16775,16775,hatchback,4,4,4,4,4,0,,,3,4,0,3,2026-10-13,
+9,toyota-corolla-cross,15737,15737,suv,4,4,4,4,4,0,,,3,0,0,4,2026-10-18,
+10,byd-atto-3,13595,13595,suv,2,2,3,2,2,0,,Standard Range,0,1,0,2,2026-10-13,
+11,toyota-fortuner,13426,13426,ppv,10,10,10,10,10,0,,,0,0,0,10,2026-10-13,
+12,geely-ex2,12890,12890,hatchback,2,0,2,2,0,0,,,0,0,1,1,2026-11-08,verify prices | no verified trim linkage
+13,honda-city,12422,12422,sedan,4,4,4,4,4,0,,,3,2,0,3,2026-10-13,
+14,byd-dolphin,12140,12140,hatchback,2,2,2,2,2,0,,,0,0,0,2,2026-10-14,
+15,mg-s5,11441,11441,suv,3,3,6,3,3,0,,S5 EV Long Range V | EV D | EV X,0,3,2,6,2026-10-18,
+16,isuzu-mu-x,11161,11161,ppv,11,11,11,11,11,0,,,0,3,0,11,2026-10-29,
+17,honda-civic,11108,11108,sedan,3,3,3,3,3,0,,,3,1,0,3,2026-10-13,
+18,deepal-s05,10429,10429,suv,4,4,8,4,4,0,,Reev Plus | Lite | Plus | Max Long Range,3,0,4,8,2026-12-30,
+19,mitsubishi-xforce,9584,9584,suv,6,6,3,3,3,0,มิตซูบิชิ เอ็กซ์ฟอร์ส เอชอีวี MAX | มิตซูบิชิ เอ็กซ์ฟอร์ส เอชอีวี ULTIMATE | มิตซูบิชิ เอ็กซ์ฟอร์ส เอชอีวี ULTIMATE X,,3,0,0,3,2026-12-21,
+20,mg-mg4,9345,9345,hatchback,2,2,6,2,2,0,,MG4 Electric Long Range (V) | Standard Range D | Long Range D | XPower,0,2,3,6,2026-10-14,
+21,chery-v23,8527,8527,suv,6,6,3,3,3,0,V23 2WD PLUS LIMITED EDITION | V23 4WD PEAK LIMITED EDITION | V23 Retrocube,,0,0,2,2,2026-10-18,
+22,aion-ut,8359,8359,hatchback,2,2,2,2,2,0,,,0,1,0,1,2026-10-18,
+23,ford-ranger,7326,7827,pickup,11,11,9,6,6,0,Ranger SWB 2.0L Turbo 4x4 10AT | Ranger Open Cab XL+ 2.0L Turbo HR 10AT | Ranger Standard Cab XL 2.0L Turbo 4x4 10AT | Ranger Double Cab Wolftrak 2.0L Turbo HR 10AT | Ranger Double Cab Wolftrak 2.0L Turbo 4x4 10AT,Wildtrak 2.0L Bi-Turbo 4x4 10AT | Ranger XL Plus Open Cab 2.0L Turbo 10AT | Ranger XL 2.0L Turbo 4x4 10AT,0,0,0,9,2026-10-18,
+24,gwm-tank-300,7462,7462,suv,4,4,5,3,3,0,GWM TANK 300 DIESEL / ULTRA 2WD,HEV Pro | 2.4T Ultra,1,0,0,4,2026-10-18,
+25,toyota-commuter,555,7046,van,2,2,2,2,2,0,,,0,0,0,2,2026-10-18,
+26,honda-cr-v,7008,7008,suv,6,6,6,6,6,0,,,5,1,0,6,2026-12-21,
+27,ford-everest,6705,6705,ppv,6,6,5,3,3,0,Everest 2.0L Turbo Sport 4x2 6AT (MY2025) | Everest 2.0L Turbo Platinum 4x4 10AT | Everest 2.0L Bi-Turbo Wildtrak 4x4 10AT (MY2025),Titanium+ 2.0L Bi-Turbo 10AT 4x4 | Sport 2.0L Turbo 4x2 10AT,0,1,0,5,2026-10-18,
+28,aion-v,6587,6587,suv,2,2,2,2,2,0,,,0,1,0,2,2026-10-29,
+29,toyota-hilux-champ,5,6513,pickup,6,6,6,6,6,0,,,0,0,0,6,2026-10-13,
+30,tesla-model-3,6291,6291,sedan,4,4,3,1,1,0,Model 3 ขับเคลื่อนล้อหลัง | Model 3 Premium ขับเคลื่อนล้อหลัง | Model 3 Premium ขับเคลื่อนล้อหลังรุ่น Long Range,Model 3 RWD | Long Range AWD,2,0,2,3,2026-10-18,
+31,gwm-ora-5,6280,6280,suv,4,4,1,1,1,0,ORA 5 EV (grade not named) | GWM ORA 5 HEV / PRO | GWM ORA 5 HEV / ULTRA,,0,1,0,1,2026-10-18,
+32,mitsubishi-triton,2728,5793,pickup,12,12,11,10,10,0,เมกะ แค็บ พลัส 2.4 ULTRA AT | ซิงเกิ้ล แค็บ 2.4 PRO 4WD AT SWB,Mega Cab Plus 2.4 Pro AT,2,0,0,11,2026-10-29,
+33,byd-sealion-6,5538,5538,suv,3,3,4,3,3,0,,SEALION 6 DM-i,4,3,0,4,2026-10-14,
+34,jaecoo-6,5359,5359,suv,2,2,2,1,1,0,JAECOO 6 EV 2WD MAX,JAECOO 6 EV Long Range 2WD Max,0,0,1,2,2026-10-18,
+35,tesla-model-y,4926,4926,suv,3,3,3,1,1,0,Model Y Premium ขับเคลื่อนล้อหลัง | Model Y L Premium ขับเคลื่อนสี่ล้อ,Model Y Rear Wheel Drive | Long Range AWD,2,1,1,3,2026-10-18,
+36,mg-urban,4775,4775,hatchback,3,3,3,3,3,0,,,1,0,2,3,2026-10-18,
+37,toyota-camry,4560,4560,sedan,3,3,4,3,3,0,,Camry 2.5HV,4,0,0,4,2026-10-18,
+38,mitsubishi-xpander-cross,4410,4410,mpv,1,1,2,1,1,0,,Xpander Cross 1.5 CVT,2,0,0,2,2026-10-29,
+39,mazda-mazda2,4289,4289,,8,8,4,4,4,0,1.3 PRIME SPORTS | 1.3 ULTRA SPORTS | 1.3 SIGNATURE SPORTS | XDL SIGNATURE SPORTS,,1,0,0,4,2026-10-18,check mixed bodies
+40,toyota-yaris,3979,3979,hatchback,3,3,3,3,3,0,,,1,0,0,3,2026-10-18,
+41,toyota-veloz,3872,3872,mpv,2,2,2,2,2,0,,,0,0,0,1,2026-10-18,
+42,jaecoo-6t,3525,3525,suv,3,3,2,2,2,0,JAECOO 6T EV / Long Range 4WD,,2,1,0,2,2026-10-18,
+43,xpeng-g6,3520,3520,suv,2,2,4,2,2,0,,Standard Range | AWD Performance,1,2,2,3,2026-10-18,
+44,changan-nevo-q05,3464,3464,suv,3,3,2,2,2,0,NEVO Q05 (grade not named),,0,0,1,1,2026-12-30,
+45,byd-sealion-7,3405,3405,suv,5,5,1,1,1,0,Dynamic | Premium | Extended | AWD Performance,,0,1,0,1,2026-12-21,
+46,toyota-alphard,3236,3236,mpv,4,4,5,3,3,0,Vellfire HEV Premium,2.5 HEV E-FOUR | 2.5 HEV Luxury,5,4,0,5,2026-10-18,
+47,geely-ex5,3157,3157,suv,3,0,3,3,0,0,,,0,0,2,2,2026-11-08,verify prices | no verified trim linkage
+48,changan-lumin,3071,3071,hatchback,1,1,1,1,1,0,,,0,1,0,1,2026-10-18,
+49,zeekr-7x,3025,3025,suv,4,4,3,3,3,0,ZEEKR 7X Black Edition,,0,0,2,2,2026-12-30,
+50,omoda-c5,2563,2563,suv,2,2,2,1,1,0,OMODA C5 EV ULTRA,C5 EV Long Range Ultimate,0,1,1,1,2026-12-21,
+51,deepal-s07,2529,2529,suv,1,1,2,1,1,0,,Electric,1,0,1,2,2026-10-18,
+52,zeekr-009,2502,2502,mpv,3,0,2,2,0,0,7-Seater Single Motor 2WD,,0,0,0,2,2026-12-30,verify prices | no verified trim linkage
+53,ora-good-cat,2489,2489,hatchback,3,0,1,1,0,0,PRO | GT,,1,1,0,1,2026-12-30,verify prices | no verified trim linkage
+54,xpeng-x9,2475,2475,mpv,3,0,3,3,0,0,,,1,0,3,3,2026-11-08,verify prices | no verified trim linkage
+55,aion-hyptec-ht,2261,2261,suv,1,1,2,1,1,0,,620 Luxury,0,0,2,2,2026-10-18,
+56,byd-seal-5,2259,2259,sedan,3,3,1,1,1,0,Standard | Dynamic,,1,1,0,1,2026-10-18,
+57,nissan-serena,2204,2204,mpv,4,4,1,1,1,0,นิสสัน เซเรน่า ใหม่ / Highway Star | นิสสัน เซเรน่า อี-พาวเวอร์ ใหม่ / Highway Star สีขาว ปริซึม ไวท์ | นิสสัน เซเรน่า อี-พาวเวอร์ ใหม่ / Highway Star สีฟ้า เทอร์ควอยซ์บลู หลังคาสีดำ และ สีขาว ปริซึมไวท์ หลังคาสีดำ,,1,0,0,1,2026-10-18,
+58,nissan-kicks,2180,2180,suv,2,2,3,2,2,0,,VL,3,0,0,3,2026-10-18,
+59,byd-atto-2,2134,2134,suv,2,2,1,1,1,0,Dynamic,,1,1,0,1,2026-10-18,
+60,suzuki-swift,2042,2042,hatchback,4,1,3,3,0,0,GL PLUS,,0,0,0,3,2026-12-30,no verified trim linkage
+61,toyota-land-cruiser-fj,2038,2038,suv,1,1,1,1,1,0,,,0,0,0,1,2026-10-18,
+62,mitsubishi-attrage,1984,1984,sedan,2,2,2,2,2,0,,,0,0,0,2,2026-12-30,
+63,chery-q,1966,1966,hatchback,3,3,3,3,3,0,,,0,0,3,3,2026-10-18,
+64,wuling-darion,1938,1938,mpv,2,2,2,2,2,0,,,0,0,2,2,2026-10-14,
+65,bmw-3-series,1931,1931,sedan,6,6,3,3,3,0,3 Series / 330e M Sport | M3 Competition M xDrive Touring | M3 CS,,0,0,0,3,2026-10-18,
+66,toyota-vellfire,1909,1909,mpv,1,1,1,1,1,0,,,1,1,0,1,2026-12-29,
+67,riddara-rd6,1879,1880,pickup,4,0,1,1,0,0,2WD 73.9kWh | 4WD 73.9kWh | 4WD 86kWh,,0,1,0,1,2026-11-08,verify prices | no verified trim linkage
+68,byd-atto-1,1863,1863,hatchback,2,2,1,1,1,0,Dynamic,,1,1,0,1,2026-10-18,
+69,honda-accord,1783,1783,sedan,3,3,3,3,3,0,,,3,0,0,3,2026-10-18,
+70,toyota-corolla,1783,1783,sedan,4,4,4,4,4,0,,,3,0,0,4,2026-10-18,
+71,byd-sealion-5,1727,1727,suv,3,3,1,1,1,0,Standard | Dynamic,,1,1,0,1,2026-10-18,
+72,mitsubishi-mirage,1693,1693,hatchback,2,2,2,2,2,0,,,0,0,0,2,2026-10-18,
+73,mitsubishi-pajero-sport,1655,1655,ppv,7,7,4,4,4,0,ออล นิว ปาเจโร GLS | ออล นิว ปาเจโร GSR | ออล นิว ปาเจโร SUPER EXCEED,,0,0,0,4,2026-12-21,
+74,nissan-almera,1551,1551,sedan,4,4,4,4,4,0,,,0,0,0,4,2026-10-18,
+75,mg-im6,1534,1534,suv,3,3,2,2,2,0,รุ่น Premium Long Range,,0,0,2,2,2026-10-18,
+76,ford-ranger-raptor,1356,1495,pickup,2,2,2,1,1,0,Ranger Double Cab Raptor 2.0L Bi-Turbo 4WD 10AT (MY2025),3.0L V6 Twin-Turbo EcoBoost 4WD 10AT,1,1,0,2,2026-10-18,
+77,bmw-x1,1480,1480,suv,1,1,1,1,1,0,,,0,0,0,1,2026-10-18,
+78,toyota-hiace-majesty,0,1447,van,2,2,2,2,2,0,,,0,0,0,2,2026-10-18,
+79,suzuki-fronx,1421,1421,suv,3,3,3,3,3,0,,,2,0,0,3,2026-10-18,
+80,toyota-bz4x,1420,1420,suv,2,2,2,2,2,0,,,0,0,2,2,2026-10-18,
+81,byd-m6,1393,1393,mpv,2,2,2,1,1,0,"Extended (6, 7 Seats)",Extended,0,0,2,2,2026-10-18,
+82,aion-y-plus,1370,1370,suv,1,1,1,1,1,0,,,0,0,1,1,2026-10-18,
+83,toyota-innova,1360,1360,mpv,2,2,2,2,2,0,,,2,0,0,2,2026-10-18,
+84,mazda-cx-30,1301,1301,suv,3,3,7,3,3,0,,2.0 C | 2.0 S | 2.0 SP | Carbon Edition,3,3,0,7,2026-10-18,
+85,nissan-navara,740,1281,pickup,11,11,12,11,11,0,,SC SWB 6MT,0,0,0,12,2026-10-18,
+86,mercedes-benz-c-class,1236,1236,sedan,2,2,2,1,1,0,C 350 e plug-in hybrid,C 220d AMG Line,0,0,0,2,2026-11-08,
+87,denza-d9,1214,1214,mpv,2,2,4,2,2,0,,Premium | Performance AWD,1,2,2,4,2026-11-08,
+88,bmw-5-series,1204,1204,sedan,9,9,2,2,2,0,5 Series / 530e M Sport | 5 Series / 520d M Sport Pro | 5 Series / 530e M Sport Pro | M5 | M5 Touring | M5 (Ceramic Break) | M5 Touring (Ceramic Break),,1,0,0,2,2026-10-18,
+89,mercedes-benz-e-class,1197,1197,sedan,4,4,1,1,1,0,E 220 d | E 350 e Exclusive | E 350 e plug-in hybrid,,0,0,0,1,2026-11-08,
+90,haval-h6,1182,1182,suv,3,3,3,3,3,0,,,3,0,0,3,2026-10-18,
+91,byd-seal,1164,1164,sedan,3,3,1,1,1,0,Dynamic | AWD Performance,,0,1,0,0,2026-10-18,
+92,mg-mg3,1141,1141,hatchback,2,2,2,2,2,0,,,2,0,0,2,2026-10-18,
+93,mg-mg5,1130,1130,sedan,2,2,3,2,2,0,,10th SE,0,0,0,3,2026-10-18,
+94,zeekr-x,1113,1113,suv,2,2,2,2,2,0,,,0,0,2,2,2026-12-30,
+95,mazda-mazda6e,1024,1024,sedan,2,2,1,1,1,0,รุ่น EXCLUSIVE,,0,1,0,1,2026-10-18,
+96,gwm-tank-500,988,988,suv,11,11,2,2,2,0,GWM TANK 500 DIESEL / PRO 2WD | GWM TANK 500 DIESEL / ULTRA 2WD | GWM TANK 500 DIESEL / BLACK WARRIOR 2WD | TANK 500 3.0T DIESEL / ULTRA 2WD | GWM TANK 500 DIESEL / ULTRA 4WD | TANK 500 3.0T DIESEL / BLACK WARRIOR 2WD | GWM TANK 500 DIESEL / BLACK WARRIOR 4WD | TANK 500 3.0T DIESEL / ULTRA 4WD | TANK 500 3.0T DIESEL / BLACK WARRIOR 4WD,,2,0,0,2,2026-10-18,
+97,bmw-x3,972,972,suv,2,2,2,2,2,0,,,0,0,0,2,2026-10-18,
+98,mercedes-benz-glc,957,957,suv,3,3,2,2,2,0,GLC 350 e 4MATIC Coupé plug-in hybrid,,0,0,0,2,2026-11-08,
+99,mitsubishi-xpander,905,905,mpv,1,1,1,1,1,0,,,1,0,0,1,2026-10-29,
+100,mini-cooper,903,903,hatchback,8,8,2,1,1,0,ALL-ELECTRIC MINI COOPER SE - CLASSIC | ALL-ELECTRIC MINI COOPER PAUL SMITH EDITION | ALL-ELECTRIC MINI JCW | ALL-ELECTRIC MINI JCW - 1965 VICTORY EDITION | MINI COOPER CONVERTIBLE S | MINI JCW | MINI JCW CONVERTIBLE,SE,0,1,1,2,2026-10-18,
+101,lepas-l6,902,902,suv,2,0,2,2,0,0,,,0,0,2,2,2026-11-08,verify prices | no verified trim linkage
+102,mg-im5,867,867,sedan,1,1,1,1,1,0,,,0,1,0,1,2026-10-18,
+103,jaecoo-7,844,844,suv,1,1,1,1,1,0,,,1,0,0,1,2026-10-18,
+104,porsche-cayenne,793,793,suv,18,18,5,5,5,0,Cayenne S E-Hybrid Coupé | Cayenne E-Hybrid | Cayenne E-Hybrid Coupé | Cayenne Electric | Cayenne Coupé Electric | Cayenne S Electric | Cayenne S Coupé Electric | Cayenne Turbo E-Hybrid | Cayenne Turbo Electric | Cayenne Turbo E-Hybrid Coupé | Cayenne Turbo Coupé Electric | Cayenne GTS | Cayenne GTS Coupé,,0,0,0,5,2026-12-29,
+105,mazda-cx-3,791,791,suv,4,4,4,0,0,0,2.0 PRIME | 2.0 ULTRA | 2.0 ULTRA PLUS | 2.0 SIGNATURE,2.0 Base | 2.0 Base Plus | 2.0 Comfort | 2.0 Sport LUXE,0,0,0,4,2026-10-18,no trim linkage
+106,kia-carnival,271,767,mpv,4,4,5,4,4,0,,SXL Luxury,2,0,0,5,2026-10-18,
+107,hyundai-staria,0,763,van,11,11,5,0,0,0,STARIA Essence SZK (MY2026) | STARIA Elite (Euro 5) SZI (MY2026) | STARIA Modern SZP (MY2027) | STARIA Elite Plus (Euro 5) SZJ (MY2026) | STARIA Elite Plus SZJ (MY2026) | STARIA Premium SZN (MY2026) | STARIA Premium SZO (MY2027) | STARIA HEV / STARIA Modern Hybrid 7RC (MY2027) | STARIA Premium (Euro 5) SZF (MY2026) | STARIA HEV / STARIA Premium Hybrid 7RB (MY2027) | STARIA Premium With Sunroof (Euro 5) SZE (MY2026),Premium | Style | Trend | Elite | Premium with Sunroof,0,0,0,5,2026-12-30,no trim linkage
+108,bmw-ix1,721,721,suv,2,2,1,1,1,0,iX1 eDrive20L M Sport Pro,,0,0,1,1,2026-12-30,
+109,mg-maxus-7,715,715,mpv,1,1,1,1,1,0,,,0,0,1,1,2026-10-18,
+110,avatr-11,684,684,suv,1,1,2,0,0,0,Ultra,Standard Range | Long Range,0,0,2,2,2026-10-18,no trim linkage
+111,avatr-07,648,648,suv,2,0,2,2,0,0,,,0,0,2,2,2026-11-08,verify prices | no verified trim linkage
+112,toyota-hiace,1,640,van,3,3,3,3,3,0,,,0,0,0,3,2026-10-18,
+113,mazda-cx-5,619,619,suv,3,3,3,3,3,0,,,0,0,0,3,2026-10-18,
+114,honda-step-wgn,613,613,mpv,1,1,1,1,1,0,,,1,0,0,1,2026-10-18,
+115,wuling-porta-ev,1,604,van,2,2,1,1,1,0,Polar White,,0,0,1,1,2026-10-18,
+116,bmw-2-series-gran-coupe,595,595,sedan,1,1,1,1,1,0,,,0,0,0,1,2026-10-18,
+117,hyundai-ioniq-5,581,581,suv,2,2,5,2,2,0,,First Edition | Exclusive | Premium,0,0,5,5,2026-10-18,
+118,mini-aceman,577,577,suv,2,2,1,0,0,0,ALL-ELECTRIC MINI ACEMAN SE - CLASSIC | ALL-ELECTRIC MINI JCW ACEMAN,SE,0,0,1,1,2026-10-18,no trim linkage
+119,foton-eview-connect,0,575,van,3,0,3,3,0,0,,,3,3,0,3,2026-11-08,verify prices | no verified trim linkage
+120,mercedes-benz-cle,522,522,sports,2,2,2,2,2,0,,,0,0,0,2,2026-11-08,
+121,suzuki-carry,1,506,pickup,1,1,1,1,1,0,,,0,0,0,1,2026-10-18,
+122,mercedes-benz-gla,503,503,suv,1,1,2,1,1,0,,200 AMG Dynamic,0,0,0,2,2026-11-08,
+123,wuling-binguo,489,489,hatchback,2,2,2,2,2,0,,,0,0,2,2,2026-10-14,
+124,mercedes-benz-cls,417,417,sedan,0,0,1,0,0,2,,CLS 220d AMG Premium,1,1,0,1,,historical only | no verified trim linkage
+125,gwm-wey-g9,408,408,mpv,1,1,1,1,1,0,,,1,1,0,0,2026-10-18,
+126,volvo-ex40,407,407,suv,1,1,1,1,1,0,,,0,0,1,1,2026-10-18,
+127,hyundai-santa-fe,403,403,suv,2,2,2,1,1,0,SANTA FE Inspiration HKD (MY2026),Exclusive,2,0,0,2,2026-12-21,
+128,mg-zs,390,390,suv,4,4,4,4,4,0,,,0,0,0,4,2026-10-18,
+129,bmw-x5,375,375,suv,2,2,2,2,2,0,,,2,2,0,2,2026-12-21,
+130,kia-ev5,366,366,suv,3,3,4,3,3,0,,GT Line AWD,0,0,4,4,2026-10-18,
+131,lexus-lm,346,346,mpv,4,4,2,2,2,0,LM 500h 6-Seater | LM 500h 4-Seater,,2,0,0,2,2026-12-29,
+132,neta-v-ii,338,338,suv,2,0,2,2,0,0,,,0,0,2,2,2026-12-30,verify prices | no verified trim linkage
+133,mercedes-benz-cla,333,333,sedan,1,1,1,1,1,0,,,0,1,0,1,2026-11-08,
+134,icaur-v27,333,333,suv,3,0,2,2,0,0,PRESTIGE 4WD,,2,2,0,2,2026-12-04,verify prices | no verified trim linkage
+135,nissan-x-trail,330,330,suv,1,1,1,0,0,0,e-POWER,e-Power e-4ORCE,1,0,0,1,2026-10-18,no trim linkage
+136,mg-maxus-9,310,310,mpv,1,1,3,0,0,0,MG MAXUS 9 V PLUS,Model X | Model V | Plus EV,0,0,3,3,2026-10-18,no trim linkage
+137,volvo-ex30,306,306,suv,3,3,1,1,1,0,Ultra - Single Motor Extended Range | Ultra - Twin Motor Performance,,1,1,0,0,2026-12-30,
+138,bmw-i5,304,304,sedan,1,1,1,1,1,0,,,0,0,1,1,2026-10-18,
+139,haval-jolion,302,302,suv,0,0,2,0,0,4,,Sport | Ultra,2,0,0,2,,historical only | no verified trim linkage
+140,volvo-ec40,300,300,suv,1,1,2,1,1,0,,Ultra Twin Motor,0,0,2,2,2026-10-18,
+141,suzuki-celerio,295,295,hatchback,0,0,4,0,0,6,,GA | GL | GX | GL UP CVT,0,0,0,4,,historical only | no verified trim linkage
+142,xpeng-l03,291,291,suv,3,0,3,3,0,0,,,0,0,3,3,2026-12-04,verify prices | no verified trim linkage
+143,mini-countryman,289,289,suv,1,1,3,1,1,0,,Electric SE ALL4 | S ALL4 Classic,0,0,1,3,2026-10-18,
+144,deepal-l07,287,287,sedan,0,0,1,0,0,2,,L07,0,1,0,1,,historical only | no verified trim linkage
+145,leapmotor-b10,279,279,suv,3,0,3,1,0,0,LIFE | STYLE,Life Pro Battery | Life ProMax Battery,0,0,3,3,2026-11-08,verify prices | no verified trim linkage
+146,suzuki-jimny,261,261,suv,2,2,2,2,2,0,,,0,0,0,2,2026-10-18,
+147,gac-m8,259,259,mpv,0,0,1,0,0,0,,GAC M8 PHEV,1,1,0,1,,no list price | no verified trim linkage
+148,hyundai-stargazer,259,259,mpv,3,3,4,0,0,0,STARGAZER Trend 6 I6M (MY2027) | STARGAZER Smart 6 I6L (MY2027) | STARGAZER Premium I6K (MY2026),Smart 6 IVT | Smart 7 IVT | Style IVT | Trend IVT,0,0,0,4,2026-12-30,no trim linkage
+149,mercedes-benz-gle,251,251,suv,2,2,2,0,0,0,GLE 300 d 4MATIC | Mercedes-AMG GLE 53 Hybrid 4MATIC+,300 d 4MATIC AMG Dynamic | 300 d 4MATIC AMG Line,0,0,0,2,2026-11-08,no trim linkage
+150,mg-ep,250,250,wagon,1,1,1,1,1,0,,,0,0,1,1,2026-10-18,
+151,hyundai-palisade,244,244,suv,2,2,2,0,0,0,PALISADE Exclusive S8B (MY2026) | PALISADE Prestige S8A (MY2026),Exclusive 2WD | Prestige 4WD,2,0,0,2,2026-10-18,no trim linkage
+152,byd-seal-6,239,239,sedan,3,3,3,3,3,0,,,0,3,0,3,2026-10-18,
+153,poer-sahar,232,238,pickup,5,5,2,2,2,0,POER SAHAR DIESEL / PRO 2WD | POER SAHAR DIESEL / ULTRA 2WD | POER SAHAR DIESEL / ULTRA 4WD,,2,0,0,2,2026-10-18,
+154,aion-es,236,236,sedan,0,0,1,0,0,0,,ES,1,0,1,1,,no list price | no verified trim linkage
+155,mercedes-benz-eqe-suv,216,216,suv,0,0,3,0,0,1,,350 4MATIC SUV AMG Dynamic | 350 4MATIC SUV AMG Line | 350 4MATIC SUV Electric Art,0,0,3,3,,historical only | no verified trim linkage
+156,honda-e-n1,210,210,suv,1,1,1,1,1,0,,,0,1,0,1,2026-10-18,
+157,mercedes-benz-a-class,203,203,,0,0,1,0,0,0,,Saloon A 200 AMG Dynamic,0,0,0,1,,no list price | no verified trim linkage | check mixed bodies
+158,byd-t3,0,202,van,0,0,1,0,0,0,,T3,1,1,1,1,,no list price | no verified trim linkage
+159,mg-hs,201,201,suv,2,2,5,0,0,0,NEW MG HS PHEV MODEL D | NEW MG HS PHEV MODEL X,Model C | Model D | Model X | PHEV D | PHEV X,2,0,0,5,2026-10-18,no trim linkage
+160,volvo-xc60,193,193,suv,1,1,1,1,1,0,,,1,0,0,1,2026-10-18,
+161,mazda-cx-8,187,187,suv,4,4,5,4,4,0,,XDL,0,0,0,5,2026-10-18,
+162,porsche-panamera,184,184,sedan,6,6,1,1,1,0,Panamera 4 E-Hybrid | Panamera 4 E-Hybrid Executive | Panamera 4S E-Hybrid | Panamera Turbo E-Hybrid | Panamera Turbo S E-Hybrid,,0,0,0,1,2026-12-29,
+163,mercedes-benz-g-class,182,182,suv,3,3,5,3,3,0,,G 63 | G 63 Grand Edition,0,0,1,5,2026-11-08,
+164,honda-e-n2,178,178,suv,1,1,1,1,1,0,,,0,1,0,1,2026-10-18,
+165,mazda-mazda3,175,175,,8,8,8,8,8,0,,,0,0,0,8,2026-10-18,check mixed bodies
+166,audi-a5,174,174,,4,4,8,4,4,0,,Coupe 45 TFSI Quattro S Line Edition One | Sportback 40 TFSI S line Edition One | Coupe 40 TFSI S Line Edition One | Sportback 45 TFSI Quattro S Line Edition One,4,0,0,8,2026-12-29,check mixed bodies
+167,mg-zs-ev,174,174,suv,3,3,3,3,3,0,,,0,0,3,3,2026-10-18,
+168,porsche-911,172,172,sports,2,2,17,2,2,0,,Carrera Cabriolet | Turbo | Turbo S PDK | Turbo Cabriolet | Turbo S Cabriolet | GT3 RS | GT3 with Touring Package | Dakar | S/T | Targa 4 GTS | Carrera GTS Cabriolet | Carrera 4 GTS Cabriolet | Carrera GTS | Carrera 4 GTS | Turbo 50 Years,0,5,0,17,2026-11-08,
+169,mercedes-benz-eqe,168,168,sedan,1,1,2,1,1,0,,Saloon 300,0,0,2,2,2026-11-08,
+170,bmw-x4,166,166,suv,1,1,1,1,1,0,,,0,0,0,1,2026-10-18,
+171,chery-tiggo-8,166,166,suv,2,2,2,2,2,0,,,2,0,0,2,2026-10-18,
+172,toyota-land-cruiser-250,165,165,suv,0,0,1,0,0,0,,2.8 Diesel (Japan / import reference),1,1,0,1,,no list price | no verified trim linkage
+173,volvo-es90,165,165,sedan,1,1,1,1,1,0,,,0,1,0,0,2026-10-18,
+174,bmw-4-series,164,164,,7,7,4,4,4,0,4 Series / M440i xDrive (Special Edition) | M4 Competition M xDrive Coupé | M4 CS,,0,0,0,4,2026-12-21,check mixed bodies
+175,mg-vs,154,154,suv,3,3,3,3,3,0,,,3,0,0,3,2026-10-18,
+176,lexus-nx,153,153,suv,5,5,1,0,0,0,NX 350h Luxury | NX 350h Grand Luxury | NX 350h Premium | NX 450h+ Grand Luxury Plus | NX 450h+ F SPORT,350h,1,0,0,1,2026-12-29,no trim linkage
+177,bmw-ix3,151,151,suv,2,2,1,1,1,0,iX3 40L xDrive M Sport,,0,0,1,1,2026-12-21,
+178,kia-pv5,0,150,van,1,1,1,0,0,0,PV5 Cargo,PV5 Cargo Standard Range,0,1,0,0,2026-10-18,no trim linkage
+179,mazda-cx-6e,150,150,suv,2,2,2,2,2,0,,,0,2,0,2,2026-11-08,
+180,mg-extender,63,140,pickup,8,8,7,7,7,0,NEW MG EXTENDER GC / 2.0 C 6MT,,0,0,0,7,2026-10-18,
+181,suzuki-xl7,133,133,mpv,1,1,1,0,0,0,XL7 BLACK EDITION,Hybrid GLX,1,0,0,1,2026-10-18,no trim linkage
+182,leapmotor-c10,130,130,suv,1,0,1,0,0,0,Design,Leapmotor C10,0,1,0,1,2026-11-08,verify prices | no trim linkage
+183,bmw-x6,126,126,suv,1,1,1,1,1,0,,,0,0,0,1,2026-12-21,
+184,porsche-taycan,126,126,sedan,14,14,8,8,8,0,Taycan | Taycan 4 | Taycan Black Edition | Taycan 4 Black Edition | Taycan 4S Black Edition | Taycan GTS,,0,0,8,8,2026-12-29,
+185,porsche-macan,123,123,suv,5,5,6,3,3,0,Macan Electric | Macan GTS,2.0L | S | GTS,0,0,3,6,2026-12-29,
+186,lexus-rx,122,122,suv,4,4,3,3,3,0,RX 450h+,,3,3,0,0,2026-12-29,
+187,subaru-forester,121,121,suv,1,1,6,0,0,0,All New Forester 2.5 i-S EyeSight,2.0i-L Eyesight | 2.0i-S Eyesight | GT | GT Lite | GT Wild Lite | GT Wild,0,0,0,6,2026-11-08,no trim linkage
+188,mercedes-benz-eqs-suv,118,118,suv,0,0,2,0,0,2,,450 4MATIC AMG Dynamic | 500 4MATIC AMG Dynamic,0,0,2,2,,historical only | no verified trim linkage
+189,maxus-edeliver-5,0,117,van,0,0,1,0,0,0,,eDeliver 5 L2H1/L2H2,1,1,1,1,,no list price | no verified trim linkage
+190,toyota-gr86,114,114,sports,1,1,1,1,1,0,,,0,0,0,1,2026-12-21,
+191,geely-starray-em-r,114,114,suv,2,0,2,2,0,0,,,2,2,0,2,2026-12-04,verify prices | no verified trim linkage
+192,bmw-i7,113,113,sedan,2,2,2,2,2,0,,,0,2,0,2,2026-12-29,
+193,mitsubishi-pajero,108,108,ppv,3,3,3,3,3,0,,,3,3,0,0,2026-10-29,
+194,bmw-x7,104,104,suv,1,1,1,1,1,0,,,0,0,0,1,2026-12-21,
+195,mercedes-benz-s-class,104,104,sedan,2,2,2,2,2,0,,,2,0,0,2,2026-11-08,
+196,wuling-air-ev,104,104,hatchback,2,2,2,2,2,0,,,0,0,2,2,2026-10-14,
+197,kia-sorento,102,102,suv,1,1,1,1,1,0,,,1,1,0,0,2026-10-18,
+198,bmw-7-series,97,97,sedan,5,5,1,1,1,0,The All New i7 50 xDrive M Sport (Single-tone) | 750e xDrive M Sport | M760e xDrive | The All New i7 50 xDrive M Sport (Two-tone),,0,0,0,1,2026-10-29,
+199,honda-civic-type-r,97,97,hatchback,1,1,1,1,1,0,,,0,0,0,1,2026-10-18,
+200,subaru-xv,96,96,suv,0,0,1,0,0,2,,2.0i-P,0,0,0,1,,historical only | no verified trim linkage
+201,mercedes-benz-vito,0,94,van,1,1,1,1,1,0,,,0,0,0,1,2026-11-08,
+202,hyundai-creta,91,91,suv,1,1,1,0,0,0,CRETA N Line I7I (MY2026),Alpha,0,0,0,1,2026-10-18,no trim linkage
+203,toyota-gr-yaris,90,90,hatchback,1,1,1,1,1,0,,,0,0,0,1,2026-10-18,
+204,mercedes-benz-maybach-s-class,86,86,sedan,2,0,1,0,0,0,Maybach S 580 e Plug-in Hybrid | Maybach S 580 e Plug-in Hybrid (Two-tone),580 4MATIC Premium,0,0,0,1,2026-12-29,verify prices | no trim linkage
+205,mercedes-benz-v-class,64,84,mpv,1,1,1,1,1,0,,,0,0,0,1,2026-11-08,
+206,mercedes-benz-sprinter,7,79,van,1,1,1,1,1,0,,,0,0,0,1,2026-11-08,
+207,porsche-718,79,79,sports,8,8,6,2,2,0,718 Cayman | 718 Boxster | 718 Cayman GTS 4.0 | 718 Boxster GTS 4.0 | 718 Spyder RS | 718 Cayman GT4 RS,Cayman | Cayman S | Boxster GTS 4.0 | Cayman GTS 4.0,0,0,0,6,2026-12-29,
+208,volvo-xc90,78,78,suv,1,1,1,1,1,0,,,1,0,0,1,2026-10-18,
+209,mazda-bt-50,62,75,pickup,4,4,4,4,4,0,,,0,0,0,4,2026-10-18,
+210,toyota-land-cruiser-70,72,74,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+211,audi-tt,72,72,sports,1,1,1,1,1,0,,,0,0,0,1,2026-12-29,
+212,mg-cyberster,69,69,sports,1,1,1,0,0,0,NEW MG CYBERSTER,Performance,0,0,1,1,2026-10-18,no trim linkage
+213,bmw-ix,68,68,suv,1,1,1,1,1,0,,,0,0,1,1,2026-10-18,
+214,deepal-e07,65,65,suv,2,2,2,2,2,0,,,0,0,2,2,2026-10-18,
+215,gac-gn8,61,61,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+216,mercedes-benz-eqs,60,60,sedan,0,0,1,0,0,1,,Saloon 450 Plus AMG Dynamic,0,0,1,1,,historical only | no verified trim linkage
+217,volvo-ex90,59,59,suv,3,3,3,3,3,0,,,0,0,3,3,2026-12-30,
+218,lexus-is,56,56,sedan,2,2,2,0,0,0,IS 300h Luxury | IS 300h F SPORT,300h | 300 F SPORT,1,0,0,2,2026-12-29,no trim linkage
+219,lexus-rz,56,56,suv,3,3,2,0,0,0,RZ 350e Grand Luxury | RZ 500e Premium AWD | RZ 500e Premium AWD Steer-by-wire,450e Premium | 450e Luxury,0,0,2,2,2026-11-08,no trim linkage
+220,bmw-2-series-coupe,55,55,sports,6,6,0,0,0,0,M2 | M2 (Manual Transmission) | M2 (M Racetrack Package) | M2 CS | M2 CS (Ceramic Brake) | M2 CS (Velvet Blue with Ceramic Brake),,0,0,0,0,2026-10-18,no specs
+221,bmw-xm,55,55,suv,3,3,2,1,1,0,XM | XM Label Red,50e,2,0,0,2,2026-10-18,
+222,toyota-voxy,54,54,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+223,ora-07,52,52,sedan,0,0,1,0,0,5,,Performance AWD,1,1,1,0,,historical only | no verified trim linkage
+224,mercedes-benz-gls,51,51,suv,1,1,1,0,0,0,GLS 450 d 4MATIC,450 d 4MATIC AMG Dynamic,0,0,0,1,2026-11-08,no trim linkage
+225,mazda-mx-5,46,46,sports,0,0,1,0,0,2,,MX-5 RF 35th Anniversary 6AT,1,1,0,0,,historical only | no verified trim linkage
+226,toyota-land-cruiser-300,46,46,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+227,bmw-i4,45,45,sedan,0,0,1,0,0,2,,i4 eDrive35 M Sport,1,1,0,0,,historical only | no verified trim linkage
+228,land-rover-defender,44,44,suv,5,5,3,2,2,0,DEFENDER 110 2.0 AWD X-Dynamic SE Plus (5 Door) MY26 Plug-in Hybrid | DEFENDER 110 2.0 AWD Trophy Plus (5 Door) MY27 Plug-in Hybrid | DEFENDER 130 3.0 X-Dynamic SE Plus (5 Door LWB) MY27,130 3.0 AWD LWB HSE,0,0,0,3,2026-12-29,
+229,audi-q5,43,43,suv,2,2,2,0,0,0,Q5 e-hybrid quattro Tech Pro | Q5 Sportback e-hybrid quattro Tech Pro,55 TFSI e Quattro S line | 55 TFSI e quattro S line Black Edition,2,0,0,2,2026-12-29,no trim linkage
+230,bmw-z4,43,43,sports,2,2,2,2,2,0,,,0,0,0,2,2026-10-18,
+231,lotus-eletre,41,41,suv,5,0,2,0,0,0,ELETRE 600 | ELETRE 600 GT SE | ELETRE 600 SPORT SE | ELETRE 900 SPORT | ELETRE 900 SPORT CARBON,S | R,0,0,2,2,2026-12-29,verify prices | no trim linkage
+232,lexus-es,38,38,sedan,2,2,1,0,0,0,ES 350e Premium | ES 350h Grand Luxury,300h,1,0,0,1,2026-12-29,no trim linkage
+233,peugeot-2008,38,38,suv,0,0,1,0,0,2,,Allure,0,0,0,1,,historical only | no verified trim linkage
+234,peugeot-3008,38,38,suv,0,0,1,0,0,2,,Allure,0,0,0,1,,historical only | no verified trim linkage
+235,volvo-c40,37,37,suv,0,0,0,0,0,2,,,0,0,0,0,,historical only | no specs
+236,foton-etunland,13,37,pickup,1,0,1,1,0,0,,,1,1,0,1,2026-12-29,verify prices | no verified trim linkage
+237,toyota-c-hr,37,37,suv,0,0,2,0,0,3,,1.8 Hybrid Premium Safety | 1.8 Hybrid Premium Safety GR Sport,2,2,0,0,,historical only | no verified trim linkage
+238,mg-es,36,36,suv,1,1,0,0,0,0,NEW MG ES,,0,0,0,0,2026-10-18,no specs
+239,volvo-xc40,35,35,suv,1,1,1,0,0,0,Recharge Pure Electric - Twin Motor,Recharge Pure Electric Ultimate Twin Motor AWD,1,1,0,0,2026-12-30,no trim linkage
+240,audi-q3,34,34,suv,4,4,2,0,0,0,Q3 S line Tech Plus | Q3 Sportback S line Tech Plus | Q3 quattro S line Tech Pro | Q3 Sportback quattro S line Tech Pro,35 TFSI S line | 40 TFSI quattro S line Black Edition,0,0,0,2,2026-12-29,no trim linkage
+241,audi-q8,32,32,suv,1,1,2,1,1,0,,60 TFSI e Quattro S line Black Edition,2,0,0,2,2026-12-29,
+242,nissan-gt-r,32,32,sports,0,0,1,0,0,3,,T-Spec,0,0,0,1,,historical only | no verified trim linkage
+243,volvo-s90,32,32,sedan,0,0,1,0,0,2,,Recharge AWD Inscription,1,1,0,0,,historical only | no verified trim linkage
+244,farizon-supervan-sv6,32,32,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+245,hongqi-e-hs9,31,31,suv,1,0,1,1,0,0,,,1,0,0,0,2026-12-29,verify prices | no verified trim linkage
+246,lamborghini-huracan,30,30,sports,0,0,4,0,0,0,,Sterrato | Tecnica | STO | Evo Spyder,0,0,0,4,,no list price | no verified trim linkage
+247,hyundai-h-1,0,30,van,1,1,1,1,1,0,,,1,1,0,1,2026-10-18,
+248,audi-q8-e-tron,29,29,suv,1,1,2,1,1,0,,50 Quattro,0,0,2,2,2026-12-29,
+249,jeep-wrangler,28,28,suv,2,2,2,2,2,0,,,2,2,0,0,2026-12-30,
+250,land-rover-range-rover,27,27,suv,2,2,5,1,1,0,RANGE ROVER 3.0 AWD SV LWB Plus MY27 Plug-In Hybrid,3.0 AWD SE SWB Plus | 3.0 AWD SE LWB Plus | 3.0 AWD HSE LWB Plus | 3.0 AWD Autobiography LWB Plus Diesel,4,0,0,5,2026-12-29,
+251,nissan-terra,27,27,ppv,0,0,4,0,0,6,,2.3 E 2WD 7AT | 2.3 VL 2WD 7AT | 2.3 VL 4WD 7AT | 2.3 VL 4WD 7AT Sport,0,0,0,4,,historical only | no verified trim linkage
+252,toyota-gr-supra,27,27,sports,2,2,1,0,0,0,GR Supra | GR Supra Track Edition,3.0L,0,0,0,1,2026-11-08,no trim linkage
+253,nio-firefly,26,26,hatchback,1,0,2,0,0,0,Firefly,Comfort | Comfort+,2,2,1,0,2026-12-29,verify prices | no trim linkage
+254,denza-z9-gt,26,26,sedan,1,1,1,1,1,0,,,1,1,0,0,2026-12-29,
+255,deepal-hunter-k50,25,25,pickup,1,1,0,0,0,0,HUNTER K50 MAX,,0,0,0,0,2026-10-18,no specs
+256,ford-mustang,25,25,sports,0,0,2,0,0,2,,Mustang 2.3 EcoBoost Coupe | Mustang 5.0 V8 NA GT Coupe,2,2,0,2,,historical only | no verified trim linkage
+257,hyundai-ioniq-6,25,25,sedan,1,1,1,0,0,0,IONIQ6 Exclusive ALB (MY2025),Exclusive,0,0,1,1,2026-12-21,no trim linkage
+258,neta-x,25,25,suv,0,0,2,0,0,2,,Comfort | Smart,0,0,2,2,,historical only | no verified trim linkage
+259,toyota-harrier,25,25,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+260,byd-e6,24,24,mpv,0,0,1,0,0,0,,e6,1,1,0,0,,no list price | no verified trim linkage
+261,lamborghini-urus,23,23,suv,0,0,3,0,0,0,,S | SE | Performante,1,0,0,3,,no list price | no verified trim linkage
+262,toyota-crown-crossover,22,22,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+263,subaru-brz,21,21,sports,2,2,2,0,0,0,BRZ 2.4 RWD EyeSight 6MT | BRZ 2.4 RWD EyeSight 6AT,2.4 MT | 2.4 AT,0,0,0,2,2026-12-29,no trim linkage
+264,kia-ev9,20,20,suv,1,1,1,1,1,0,,,0,0,1,1,2026-10-18,
+265,maserati-grecale,19,19,suv,0,0,2,0,0,0,,GT | Trofeo,2,2,0,2,,no list price | no verified trim linkage
+266,honda-wr-v,18,18,suv,2,2,2,2,2,0,,,0,0,0,2,2026-10-18,
+267,volvo-s60,18,18,sedan,0,0,2,0,0,5,,Recharge Inscription Expression AWD | Recharge R-Design AWD,2,2,0,0,,historical only | no verified trim linkage
+268,lexus-lbx,18,18,suv,3,3,2,2,2,0,LBX Bespoke,,2,0,0,2,2026-12-29,
+269,lotus-emeya,17,17,sedan,5,0,2,0,0,0,EMEYA 600 | EMEYA 600 GT SE | EMEYA 600 SPORT SE | EMEYA 900 SPORT | EMEYA 900 SPORT CARBON,S | R,0,0,2,2,2026-12-29,verify prices | no trim linkage
+270,volvo-v60,17,17,wagon,0,0,2,0,0,6,,Recharge R-Design Expression AWD | Recharge Inscription AWD,2,2,0,0,,historical only | no verified trim linkage
+271,land-rover-range-rover-sport,17,17,suv,2,2,1,0,0,0,RANGE ROVER SPORT 3.0 AWD SE Plus MY27 Plug-In Hybrid | RANGE ROVER SPORT 3.0 AWD Battersea Plus MY27 Plug-In Hybrid,3.0 AWD Dynamic SE Plus,1,0,0,1,2026-12-29,no trim linkage
+272,nissan-sylphy,16,16,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+273,mazda-mazda6,16,16,sedan,1,1,1,1,1,0,,,0,0,0,1,2026-11-08,
+274,toyota-noah,15,15,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+275,juneyao-air,14,14,,0,0,2,0,0,5,,JY AIR Standard | JY AIR PLUS,2,2,1,0,,historical only | no verified trim linkage | check mixed bodies
+276,land-rover-range-rover-velar,14,14,suv,1,1,0,0,0,0,RANGE ROVER VELAR 2.0 AWD Dynamic SE Plus MY26.75 Plug-In Hybrid,,0,0,0,0,2026-12-29,no specs
+277,toyota-gr-corolla,14,14,hatchback,1,1,1,0,0,0,GR Corolla,1.6L,0,0,0,1,2026-12-21,no trim linkage
+278,bmw-ix2,13,13,suv,1,1,1,1,1,0,,,0,0,1,1,2026-10-18,
+279,ferrari-296,13,13,sports,0,0,1,0,0,0,,296 GTS,1,1,0,0,,no list price | no verified trim linkage
+280,audi-a7,12,12,,2,2,0,0,0,0,A7 Sportback 55 TFSI e quattro S line | A7 Sportback 55 TFSI e quattro S line Black Edition,,0,0,0,0,2026-12-29,no specs | check mixed bodies
+281,audi-q7,12,12,suv,1,1,1,1,1,0,,,1,0,0,1,2026-12-29,
+282,bentley-bentayga,12,12,suv,0,0,10,0,0,0,,V8 | Azure V8 | S V8 | Hybrid | S Black Edition V8 | S Black Edition Hybrid | S Hybrid | Azure Hybrid | Atelier Edition V8 | Atelier Edition Hybrid,5,0,0,10,,no list price | no verified trim linkage
+283,rolls-royce-ghost,12,12,sedan,0,0,3,0,0,0,,Series II | Series II Extended Wheelbase | Black Badge,0,0,0,3,,no list price | no verified trim linkage
+284,subaru-wrx,12,12,,5,5,2,1,1,0,WRX 2.4 6MT | WRX Wagon 2.4 CVT EyeSight | WRX 2.4 CVT EyeSight | WRX Wagon 2.4 CVT EyeSight TS,2.4 CVT,0,0,0,2,2026-12-29,check mixed bodies
+285,toyota-crown-sport,12,12,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+286,audi-tt-rs,11,11,sports,0,0,1,0,0,1,,Coupe Quattro,0,0,0,1,,historical only | no verified trim linkage
+287,mercedes-benz-sl,11,11,sports,2,2,1,1,1,0,Mercedes-AMG SL 55 4MATIC+,,0,0,0,1,2026-11-08,
+288,bentley-flying-spur,11,11,sedan,0,0,4,0,0,0,,4.0L | Mulliner | Azure | 4.0L Speed,4,0,0,4,,no list price | no verified trim linkage
+289,mitsubishi-outlander,11,11,suv,0,0,0,0,0,2,,,0,0,0,0,,historical only | no specs
+290,honda-prelude,11,11,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+291,bentley-continental-gt,10,10,sports,0,0,4,0,0,0,,4.0L | Mulliner | Azure | 4.0L Speed,4,0,0,4,,no list price | no verified trim linkage
+292,honda-odyssey,10,10,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+293,audi-rs-q3,9,9,suv,1,1,1,1,1,0,,,0,0,0,1,2026-12-29,
+294,chevrolet-corvette,9,9,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+295,lamborghini-revuelto,9,9,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+296,lexus-ux,9,9,suv,1,1,2,0,0,0,UX 300h Grand Luxury,300h F Sport | 300h,2,0,0,2,2026-12-29,no trim linkage
+297,seres-3,9,9,suv,0,0,1,0,0,1,,Comfort Sunroof,1,1,0,1,,historical only | no verified trim linkage
+298,bmw-6-series,8,8,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+299,subaru-outback,8,8,suv,0,0,1,0,0,2,,2.5i-T EyeSight,0,0,0,1,,historical only | no verified trim linkage
+300,suzuki-spacia,8,8,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+301,audi-rs4,7,7,,0,0,1,0,0,1,,quattro Competition,1,1,0,0,,historical only | no verified trim linkage | check mixed bodies
+302,audi-rs5,7,7,,2,2,1,1,1,0,RS 5 Sportback quattro,,1,1,0,0,2026-12-29,check mixed bodies
+303,nissan-fairlady-z,7,7,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+304,aston-martin-vantage,7,7,sports,0,0,2,0,0,0,,Coupe | Roadster,0,0,0,2,,no list price | no verified trim linkage
+305,audi-q6-e-tron,7,7,suv,0,0,1,0,0,1,,Performance,0,0,1,1,,historical only | no verified trim linkage
+306,suzuki-ciaz,7,7,sedan,0,0,0,0,0,8,,,0,0,0,0,,historical only | no specs
+307,forthing-friday,7,7,suv,2,0,2,2,0,0,,,2,2,2,0,2026-12-29,verify prices | no verified trim linkage
+308,audi-a4,6,6,,0,0,2,0,0,3,,40 TFSI S Line Icon Black | Quattro,0,0,0,2,,historical only | no verified trim linkage | check mixed bodies
+309,rolls-royce-spectre,6,6,sports,0,0,1,0,0,0,,Black Badge,0,0,1,1,,no list price | no verified trim linkage
+310,volt-for-four,6,6,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+311,honda-br-v,6,6,mpv,4,4,2,0,0,0,E - Taffeta White | E – Crystal Black | EL - Crystal Black | EL – Premium Sunlight,E | EL,0,0,0,2,2026-10-18,no trim linkage
+312,maserati-granturismo,6,6,sports,0,0,2,0,0,0,,GranTurismo Modena | GranTurismo Trofeo,2,2,0,2,,no list price | no verified trim linkage
+313,suzuki-ertiga,6,6,mpv,0,0,2,0,0,2,,Ertiga 1.5 Hybrid GL AT | Ertiga 1.5 Hybrid GX AT,2,0,0,0,,historical only | no verified trim linkage
+314,volkswagen-id-buzz,6,6,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+315,honda-n-box,6,6,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+316,audi-rs-q8,5,5,suv,1,1,1,0,0,0,RS Q8 quattro performance,Quattro,0,0,0,1,2026-12-29,no trim linkage
+317,lexus-lx,5,5,suv,2,2,2,2,2,0,,,2,2,0,2,2026-12-29,
+318,toyota-sienta,5,5,mpv,0,0,2,0,0,4,,1.5 G CVT | 1.5 V CVT,2,2,0,0,,historical only | no verified trim linkage
+319,viauto-boma,5,5,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+320,toyota-prius,5,5,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+321,audi-rs3,4,4,,0,0,1,0,0,5,,Sportback Quattro,0,0,0,1,,historical only | no verified trim linkage | check mixed bodies
+322,audi-s3,4,4,,0,0,1,0,0,1,,Sportback Quattro,0,0,0,1,,historical only | no verified trim linkage | check mixed bodies
+323,daihatsu-copen,4,4,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+324,mercedes-benz-maybach-eqs-suv,4,4,suv,0,0,1,0,0,0,,680,0,0,1,1,,no list price | no verified trim linkage
+325,peugeot-5008,4,4,suv,0,0,1,0,0,3,,Allure,0,0,0,1,,historical only | no verified trim linkage
+326,chevrolet-captiva,4,4,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+327,daihatsu-move-canbus,4,4,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+328,ferrari-12cilindri,4,4,sports,0,0,1,0,0,0,,6.5L,0,0,0,1,,no list price | no verified trim linkage
+329,honda-mobilio,4,4,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+330,aston-martin-db12,4,4,sports,0,0,3,0,0,0,,Coupe | Volante | Goldfinger,0,0,0,3,,no list price | no verified trim linkage
+331,volkswagen-caravelle,0,4,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+332,audi-e-tron-gt,4,4,sedan,0,0,1,0,0,2,,Quattro Performance,0,0,1,1,,historical only | no verified trim linkage
+333,ferrari-purosangue,4,4,suv,0,0,1,0,0,0,,6.5L,0,0,0,1,,no list price | no verified trim linkage
+334,honda-jazz,4,4,hatchback,0,0,0,0,0,5,,,0,0,0,0,,historical only | no specs
+335,volkswagen-golf,4,4,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+336,nissan-leaf,4,4,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+337,mini-clubman,4,4,wagon,0,0,0,0,0,2,,,0,0,0,0,,historical only | no specs
+338,lamborghini-temerario,4,4,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+339,xiaomi-su7,4,4,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+340,audi-rs7,3,3,,1,1,1,1,1,0,,,0,0,0,1,2026-12-29,check mixed bodies
+341,fomm-one,3,3,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+342,lotus-emira,3,3,sports,0,0,4,0,0,1,,First Edition | V6 First Edition | Turbo | Turbo SE,0,0,0,4,,historical only | no verified trim linkage
+343,maserati-levante,3,3,suv,0,0,1,0,0,2,,Levante Hybrid,1,1,0,1,,historical only | no verified trim linkage
+344,suzuki-hustler,3,3,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+345,audi-a8,3,3,,0,0,1,0,0,4,,L 60 TFSI e Quattro Prestige S line,1,0,0,1,,historical only | no verified trim linkage | check mixed bodies
+346,ferrari-sf90,3,3,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+347,land-rover-range-rover-evoque,3,3,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+348,lexus-lc,3,3,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+349,mercedes-benz-glb,3,3,suv,0,0,0,0,0,3,,,0,0,0,0,,historical only | no specs
+350,chevrolet-colorado,3,3,pickup,0,0,0,0,0,5,,,0,0,0,0,,historical only | no specs
+351,honda-s660,3,3,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+352,mercedes-benz-amg-gt,3,3,sports,1,1,1,1,1,0,,,0,0,0,1,2026-11-08,
+353,peugeot-408,3,3,,0,0,1,0,0,3,,GT,1,0,0,1,,historical only | no verified trim linkage | check mixed bodies
+354,rolls-royce-phantom,3,3,sedan,0,0,1,0,0,1,,Extended Wheelbase,0,0,0,1,,historical only | no verified trim linkage
+355,audi-a6,3,3,,1,1,1,1,1,0,,,0,0,0,1,2026-12-29,check mixed bodies
+356,volvo-264,3,3,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+357,aston-martin-dbx,3,3,suv,0,0,2,0,0,0,,707 4.0L V8 | S 4.0L V8,0,0,0,2,,no list price | no verified trim linkage
+358,mclaren-artura,3,3,sports,0,0,1,0,0,0,,Artura Spider,1,1,0,1,,no list price | no verified trim linkage
+359,rolls-royce-cullinan,3,3,suv,0,0,2,0,0,0,,Series II | Black Badge,0,0,0,2,,no list price | no verified trim linkage
+360,volkswagen-caddy,3,3,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+361,nissan-march,3,3,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+362,honda-super-one,3,3,hatchback,1,1,0,0,0,0,Super-ONE,,0,0,0,0,2026-12-21,no specs
+363,ferrari-portofino,2,2,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+364,ford-mustang-mach-e,2,2,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+365,jac-t8,2,2,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+366,nissan-elgrand,2,2,mpv,2,2,2,2,2,0,,,2,2,0,2,2026-12-29,
+367,nissan-note,2,2,hatchback,0,0,0,0,0,3,,,0,0,0,0,,historical only | no specs
+368,audi-a1,2,2,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+369,ferrari-f8,2,2,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+370,ferrari-roma,2,2,sports,0,0,1,0,0,0,,3.9L,0,0,0,1,,no list price | no verified trim linkage
+371,mclaren-gt,2,2,sports,0,0,1,0,0,0,,4.0L,0,0,0,1,,no list price | no verified trim linkage
+372,nissan-teana,2,2,sedan,0,0,0,0,0,4,,,0,0,0,0,,historical only | no specs
+373,mclaren-750s,2,2,sports,0,0,1,0,0,0,,4.0L,0,0,0,1,,no list price | no verified trim linkage
+374,volkswagen-t-roc,2,2,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+375,xev-yoyo,2,2,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+376,ferrari-488,2,2,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+377,ford-focus,2,2,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+378,honda-amaze,2,2,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+379,tata-xenon,1,2,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+380,maserati-ghibli,2,2,sedan,0,0,5,0,0,0,,Trofeo | Modena | Modena S | S Q4 | GT Hybrid,1,0,0,5,,no list price | no verified trim linkage
+381,toyota-vios,2,2,sedan,0,0,0,0,0,4,,,0,0,0,0,,historical only | no specs
+382,maserati-quattroporte,2,2,sedan,0,0,0,0,0,2,,,0,0,0,0,,historical only | no specs
+383,jeep-grand-cherokee,2,2,suv,0,0,0,0,0,1,,,0,0,0,0,,historical only | no specs
+384,aion-hyptec-ssr,1,1,sedan,0,0,2,0,0,0,,SSR | Sprint,0,0,2,2,,no list price | no verified trim linkage
+385,aston-martin-rapide,1,1,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+386,bmw-8-series,1,1,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+387,gmc-hummer-ev,1,1,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+388,hyundai-ioniq,1,1,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+389,volkswagen-multivan,1,1,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+390,citroen-ds3,1,1,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+391,dfsk-glory-580,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+392,mercedes-benz-maybach-gls,1,1,suv,0,0,1,0,0,0,,600,0,0,0,1,,no list price | no verified trim linkage
+393,proton-preve,1,1,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+394,audi-rs6,1,1,wagon,1,1,1,1,1,0,,,0,0,0,1,2026-12-29,
+395,tesla-model-x,1,1,suv,0,0,1,0,0,0,,Plaid,0,0,1,1,,no list price | no verified trim linkage
+396,toyota-roomy,1,1,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+397,audi-s6,1,1,,2,2,0,0,0,0,S6 Sportback e-tron quattro | S6 Avant e-tron quattro,,0,0,0,0,2026-12-29,no specs | check mixed bodies
+398,audi-tts,1,1,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+399,mini-paceman,1,1,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+400,toyota-crown-estate,1,1,wagon,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,alfa-romeo-4c,1,1,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,aston-martin-db11,1,1,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,aston-martin-vanquish,1,1,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,audi-a3,1,1,,0,0,0,0,0,1,,,0,0,0,0,,historical only | no specs | check mixed bodies
+,ford-ecosport,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,gmc-yukon,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,honda-e,1,1,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,honda-freed,1,1,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,hyundai-kona,1,1,suv,0,0,0,0,0,2,,,0,0,0,0,,historical only | no specs
+,jeep-gladiator,1,1,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,land-rover-discovery,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,lexus-rc,1,1,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,maserati-mc20,1,1,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mercedes-benz-ml,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mg-gs,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,smart-fortwo,1,1,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,suzuki-e-vitara,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-polo,1,1,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-t-cross,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-touareg,1,1,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,bmw-x2,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,lexus-ls,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mercedes-benz-eqb,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,neta-v,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,abarth-500e,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,abarth-595,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,alfa-romeo-giulia,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,alfa-romeo-giulietta,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,alpine-a110,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,aston-martin-db9,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,aston-martin-dbs,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,audi-e-tron,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,audi-q2,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,audi-r8,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,audi-s8,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,audi-sq8,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,bentley-mulsanne,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,bmw-1-series,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,bmw-alpina-b3,0,0,wagon,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,bmw-alpina-b5,0,0,wagon,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,bmw-alpina-d3,0,0,wagon,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,bmw-i3,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,bmw-i8,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,cadillac-escalade,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,chevrolet-camaro,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,chevrolet-cruze,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,chevrolet-optra,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,chevrolet-sonic,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,chevrolet-trailblazer,0,0,ppv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,citroen-c5-x,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,citroen-ds5,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,dacia-spring,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,daihatsu-atrai,0,0,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,daihatsu-taft,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,dfm-glory-580,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,dfsk-ec36,0,0,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,dfsk-glory-560,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,dodge-ram,0,0,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ferrari-348,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ferrari-360,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ferrari-812,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ferrari-california,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ferrari-f12,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ferrari-gtc4lusso,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,fiat-abarth-595,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,fiat-abarth-500e,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,fiat-500,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,fiat-ducato,0,0,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ford-f-150,0,0,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ford-fiesta,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ford-territory,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,foton-tunland,0,0,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,geely-galaxy-e5,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,honda-brio,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,honda-elevate,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,honda-n-van,0,0,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,honda-n-one,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,honda-nsx,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,hongqi-h9,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,hyundai-county,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,hyundai-elantra,0,0,sedan,1,1,0,0,0,0,ELANTRA N IBA (MY2025),,0,0,0,0,2026-12-21,no specs
+,hyundai-sonata,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,hyundai-tucson,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,hyundai-veloster,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jac-t9,0,0,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jaguar-e-pace,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jaguar-f-pace,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jaguar-f-type,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jaguar-i-pace,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jaguar-xe,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jaguar-xf,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jaguar-xj,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jeep-cherokee,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jeep-compass,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,jeep-renegade,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,kia-ev6,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,kia-soul,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,lamborghini-aventador,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,lamborghini-gallardo,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,land-rover-discovery-sport,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,leapmotor-t03,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,lexus-ct,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,lexus-gs,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,lexus-gx,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,london-taxi-tx4,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,lotus-elise,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,lotus-exige,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,maserati-grancabrio,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mazda-mx-30,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mazda-rx-7,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mclaren-570,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mclaren-600lt,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mclaren-620r,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mclaren-720s,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mclaren-765lt,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mercedes-benz-cl,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mercedes-benz-slc,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mercedes-benz-slk,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mercedes-benz-x-class,0,0,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mg-mg6,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mini-coupe,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,mitsubishi-lancer-evolution,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,nissan-roox,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,nissan-sakura,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,nissan-skyline-gt-r,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,nissan-terrano,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,proton-exora,0,0,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,renault-megane,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,rolls-royce-dawn,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,rolls-royce-silver-cloud,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,rolls-royce-wraith,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,skoda-superb,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ssangyong-actyon-sports,0,0,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,ssangyong-rexton,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,subaru-levorg,0,0,wagon,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,suzuki-apv,0,0,van,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,suzuki-landy,0,0,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,suzuki-wagon-r,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,tesla-model-s,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,toyota-86,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,toyota-avanza,0,0,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,toyota-aygo,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,toyota-c-pod,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,toyota-century,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,toyota-coaster,0,0,van,1,1,0,0,0,0,Coaster,,0,0,0,0,2026-12-21,no specs
+,toyota-esquire,0,0,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,toyota-estima,0,0,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,toyota-fj-cruiser,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,toyota-tundra,0,0,pickup,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-beetle,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-id-3,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-id-4,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-karmann-ghia,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-passat,0,0,sedan,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-scirocco,0,0,sports,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-tiguan,0,0,suv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volkswagen-touran,0,0,mpv,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volt-for-two,0,0,,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs | check mixed bodies
+,volvo-v40,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volvo-v50,0,0,wagon,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,volvo-v90,0,0,wagon,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs
+,wuling-mini-ev,0,0,hatchback,0,0,0,0,0,0,,,0,0,0,0,,no list price | no specs

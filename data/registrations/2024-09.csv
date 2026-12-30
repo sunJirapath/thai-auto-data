@@ -110,7 +110,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2024-09,RY1,FERRARI,296 GTS,1,ferrari,ferrari-296,dlt-web-5fb201db
 2024-09,RY1,FERRARI,F8 SPIDER,1,ferrari,ferrari-f8,dlt-web-5fb201db
 2024-09,RY1,FORD,EVEREST,712,ford,ford-everest,dlt-web-5fb201db
-2024-09,RY1,FORD,Ford Focus,1,ford,,dlt-web-5fb201db
+2024-09,RY1,FORD,Ford Focus,1,ford,ford-focus,dlt-web-5fb201db
 2024-09,RY1,FORD,MUSTANG,1,ford,ford-mustang,dlt-web-5fb201db
 2024-09,RY1,FORD,RANGER,978,ford,ford-ranger,dlt-web-5fb201db
 2024-09,RY1,FORD,RANGER RAPTOR,135,ford,ford-ranger-raptor,dlt-web-5fb201db

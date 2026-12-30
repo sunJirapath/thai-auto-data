@@ -1,0 +1,68 @@
+model_id,variant,observed_on,source_url,model_year
+mg-mg4,D STANDARD RANGE,2026-10-14,https://www.mgcars.com/th,2026
+mg-mg4,X LONG RANGE,2026-10-14,https://www.mgcars.com/th,2026
+ford-everest,Everest 2.0L Turbo Sport 4x2 6AT (MY2025),2026-10-18,https://www.ford.co.th/buying/price-list/,2025
+ford-everest,Everest 2.0L Bi-Turbo Wildtrak 4x4 10AT (MY2025),2026-10-18,https://www.ford.co.th/buying/price-list/,2025
+ford-ranger-raptor,Ranger Double Cab Raptor 2.0L Bi-Turbo 4WD 10AT (MY2025),2026-10-18,https://www.ford.co.th/buying/price-list/,2025
+ford-ranger-raptor,Ranger Double Cab Raptor 3.0L V6 Twin-Turbo EcoBoost 4WD 10AT (Extra Pack) (MY2025),2026-10-18,https://www.ford.co.th/buying/price-list/,2025
+hyundai-h-1,H-1 ELITE FE GDB (MY2023),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2023
+hyundai-creta,CRETA N Line I7I (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-staria,STARIA Elite (Euro 5) SZI (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-staria,STARIA Elite Plus (Euro 5) SZJ (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-staria,STARIA Premium With Sunroof (Euro 5) SZE (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-staria,STARIA Premium (Euro 5) SZF (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-staria,STARIA Essence SZK (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-palisade,PALISADE Prestige S8A (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-palisade,PALISADE Exclusive S8B (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-santa-fe,SANTA FE Inspiration HKD (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-ioniq-5,IONIQ5 N 9IA (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-staria,STARIA Premium SZN (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-ioniq-5,IONIQ5 / IONIQ 5 N LINE GIF (MY2027),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2027
+hyundai-staria,STARIA Elite Plus SZJ (MY2026),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-stargazer,STARGAZER Trend 6 I6M (MY2027),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2027
+hyundai-stargazer,STARGAZER Smart 6 I6L (MY2027),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2027
+hyundai-staria,STARIA HEV / STARIA Premium Hybrid 7RB (MY2027),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2027
+hyundai-staria,STARIA HEV / STARIA Modern Hybrid 7RC (MY2027),2026-10-18,https://www.hyundai.com/wsvc/th/spa/priceList.html,2027
+hyundai-ioniq-6,IONIQ6 Exclusive ALB (MY2025),2026-12-21,https://www.hyundai.com/wsvc/th/spa/priceList.html,2025
+hyundai-elantra,ELANTRA N IBA (MY2025),2026-12-21,https://www.hyundai.com/wsvc/th/spa/priceList.html,2025
+hyundai-staria,STARIA Modern SZP (MY2027),2026-12-21,https://www.hyundai.com/wsvc/th/spa/priceList.html,2027
+hyundai-santa-fe,SANTA FE Prestige HKC (MY2026),2026-12-21,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+porsche-cayenne,Cayenne E-Hybrid,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne Turbo E-Hybrid,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne S,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne GTS,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne S E-Hybrid Coupé,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne E-Hybrid Coupé,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne Coupé,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne Turbo E-Hybrid Coupé,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne S Coupé,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne GTS Coupé,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne Turbo GT,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne S Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne Turbo Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne Coupé Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne S Coupé Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-cayenne,Cayenne Turbo Coupé Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/cayenne/configure/,2027
+porsche-panamera,Panamera 4 E-Hybrid,2026-12-29,https://www.porsche.com/pap/_thailand_/models/panamera/configure/,2027
+porsche-panamera,Panamera 4S E-Hybrid,2026-12-29,https://www.porsche.com/pap/_thailand_/models/panamera/configure/,2027
+porsche-panamera,Panamera Turbo E-Hybrid,2026-12-29,https://www.porsche.com/pap/_thailand_/models/panamera/configure/,2027
+porsche-panamera,Panamera Turbo S E-Hybrid,2026-12-29,https://www.porsche.com/pap/_thailand_/models/panamera/configure/,2027
+porsche-panamera,Panamera GTS,2026-12-29,https://www.porsche.com/pap/_thailand_/models/panamera/configure/,2027
+porsche-panamera,Panamera 4 E-Hybrid Executive,2026-12-29,https://www.porsche.com/pap/_thailand_/models/panamera/configure/,2027
+porsche-macan,Macan Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/macan/configure/,2027
+porsche-macan,Macan 4 Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/macan/configure/,2027
+porsche-macan,Macan 4S Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/macan/configure/,2027
+porsche-macan,Macan GTS,2026-12-29,https://www.porsche.com/pap/_thailand_/models/macan/configure/,2027
+porsche-macan,Macan Turbo Electric,2026-12-29,https://www.porsche.com/pap/_thailand_/models/macan/configure/,2027
+porsche-718,718 Cayman,2026-12-29,https://www.porsche.com/pap/_thailand_/models/718/configure/,2025
+porsche-718,718 Cayman Style Edition,2026-12-29,https://www.porsche.com/pap/_thailand_/models/718/configure/,2025
+porsche-718,718 Cayman GTS 4.0,2026-12-29,https://www.porsche.com/pap/_thailand_/models/718/configure/,2025
+porsche-718,718 Boxster,2026-12-29,https://www.porsche.com/pap/_thailand_/models/718/configure/,2025
+porsche-718,718 Boxster Style Edition,2026-12-29,https://www.porsche.com/pap/_thailand_/models/718/configure/,2025
+porsche-718,718 Boxster GTS 4.0,2026-12-29,https://www.porsche.com/pap/_thailand_/models/718/configure/,2025
+porsche-718,718 Spyder RS,2026-12-29,https://www.porsche.com/pap/_thailand_/models/718/configure/,2025
+porsche-718,718 Cayman GT4 RS,2026-12-29,https://www.porsche.com/pap/_thailand_/models/718/configure/,2025
+hyundai-stargazer,STARGAZER Premium I6K (MY2026),2026-12-30,https://www.hyundai.com/wsvc/th/spa/priceList.html,2026
+hyundai-staria,STARIA Premium SZO (MY2027),2026-12-30,https://www.hyundai.com/wsvc/th/spa/priceList.html,2027

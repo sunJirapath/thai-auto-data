@@ -1,51 +1,825 @@
-model_id,variant,powertrain,engine_cc,power_kw,torque_nm,length_mm,width_mm,height_mm,seats,battery_kwh,range_km,range_cycle,source_url,source_label
-toyota-yaris-ativ,HEV Premium,HEV,1496,,,4425,1740,1480,,,,,https://www.headlightmag.com/2025-08-21-picture-specs-toyota-yaris-ativ-hev/,Headlightmag
-isuzu-d-max,4 Door Hi-Lander 2.2 Ddi M AT,ICE,2164,120,400,5280,1870,1790,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/hi-lander-2-2-ddi-m-at,ZigWheels Thailand
-toyota-yaris-cross,HEV Smart,HEV,1496,,,4310,1770,1615,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-cross/specifications,ZigWheels Thailand
-toyota-hilux-travo,Double Cab Prerunner 2.8 Premium AT,ICE,2755,150,500,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/double-cab-prerunner-2-8-premium-at,ZigWheels Thailand
-toyota-hilux-revo,Smart Cab Z Edition 4x2 2.4 Entry,ICE,2393,110,344,5285,1855,1695,,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/specifications,ZigWheels Thailand
-jaecoo-5,5 EV Max +,BEV,,155,288,4380,1860,1650,5,50.6,,,https://www.zigwheels.co.th/en/new-cars/jaecoo/5-ev/specifications,ZigWheels Thailand
-honda-hr-v,e:HEV RS,HEV,1498,,,4385,1790,1590,,,,,https://www.headlightmag.com/official-price-all-new-honda-hr-v-ehev/,Headlightmag (dimensions from the Nov 2021 launch article)
-honda-city-hatchback,e:HEV RS,HEV,1498,,,4369,1748,1501,,,,,https://www.headlightmag.com/?p=261801,Headlightmag (RS Minorchange dimensions)
-toyota-corolla-cross,HEV Premium,HEV,1798,,,4460,1825,1620,5,,,,https://www.zigwheels.co.th/new-cars/toyota/corolla-cross/hev-premium,ZigWheels Thailand
-byd-atto-3,Standard Range,BEV,,150,310,4455,1875,1615,,49.9,410,NEDC,https://www.headlightmag.com/2022-11-11-official-prcie-byd-atto-3-standard-range/,Headlightmag (2022)
-toyota-fortuner,2.8 Legender 4WD,ICE,2755,150,500,4795,1855,1835,7,,,,https://zigwheels.co.th/en/new-cars/toyota/fortuner-legender/2-8l-4wd,ZigWheels Thailand
-geely-ex2,EX2 Max,BEV,,85,150,4135,1850,1580,,39.4,395,NEDC,https://www.headlightmag.com/official-price-geely-ex2/,Headlightmag
-honda-city,e:HEV RS,HEV,1498,,,4553,1748,1467,,,,,https://www.headlightmag.com/?p=147787,Headlightmag (dimensions from the Nov 2020 launch article)
-byd-dolphin,Extended Range,BEV,,150,310,4290,1770,1570,5,60.48,490,NEDC,https://www.autospinn.com/2025/02/byd-dolphin-thailand-official-price-and-spec-141385,Autospinn
-mg-s5,S5 EV Long Range V,BEV,,180,350,4476,1849,1621,,64,550,NEDC,https://www.headlightmag.com/?p=295572,Headlightmag
-isuzu-mu-x,3.0 Ddi RS 4x4 AT,ICE,2999,140,450,4860,1885,1875,,,,,https://www.autospinn.com/2025/01/isuzu-mu-x-official-price-and-spec-thailand-141198,Autospinn
-honda-civic,e:HEV RS,HEV,1993,,,4678,1802,1415,,,,,https://www.car250.com/honda-civic-fe-2026-05.html,Car250
-deepal-s05,S05 REEV Max,REEV,,,,4620,1900,1600,,27.28,170,NEDC,https://www.motorist.co.th/en/article/6278/reviewing-the-deepal-s05-reev-max-a-stylish-crossover-unlocking-a-total-driving-range-of-over-1-000-km,Motorist Thailand
-mitsubishi-xforce,Xforce HEV Ignite,HEV,1590,,,4390,1810,1650,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xforce-hev/specifications,ZigWheels Thailand
-mg-mg4,MG4 Electric Long Range (V),BEV,,125,250,4287,1836,1516,,64,540,NEDC,https://www.autospinn.com/2025/04/mg4-thailand-official-price-and-spec-142636,Autospinn
-chery-v23,V23 PLUS 2WD,BEV,,100,180,4220,1915,1845,5,59.93,360,NEDC,https://www.headlightmag.com/?p=318173,Headlightmag (power from 136 hp; seats from Zigwheels TH)
-aion-ut,UT 420 Standard,BEV,,100,145,4270,1850,1575,,50.27,420,NEDC,https://www.headlightmag.com/?p=304914,Headlightmag
-ford-ranger,Wildtrak 2.0L Bi-Turbo 4x4 10AT,ICE,1996,155,500,5370,1918,1884,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-wildtrak/specifications,Zigwheels TH (dims/seats); power/torque 210 PS/500 Nm from Paultan review
-gwm-tank-300,TANK 300 HEV Ultra AWD,HEV,1998,257,616,4760,1930,1903,,1.7,,,https://www.headlightmag.com/?p=295577,Headlightmag (system 350 PS and 616 Nm)
-toyota-commuter,Commuter 2.8 Diesel 6AT,ICE,2755,120,420,5915,1950,2280,15,,,,https://www.headlightmag.com/official-price-all-new-toyota-commuter-thailand/,Headlightmag (power from 163 PS)
-honda-cr-v,e:HEV RS 4WD,HEV,1993,152,,4691,1866,1691,5,,,,https://www.headlightmag.com/2023-05-12-picture-honda-cr-v-turbo-ehev/,Headlightmag (2023)
-ford-everest,Titanium+ 2.0L Bi-Turbo 10AT 4x4,ICE,1996,155,500,4914,1923,1842,,,,,https://www.headlightmag.com/?p=203321,Headlightmag (power from 210 PS)
-aion-v,AION V 602 Luxury,BEV,,150,240,4605,1876,1686,,75.3,602,NEDC,https://www.headlightmag.com/official-price-gac-aion-v/,Headlightmag
-toyota-hilux-champ,Hilux Champ 2.4 Diesel AT LWB,ICE,2393,110,,5300,1785,1735,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-champ/2-4-diesel-at-lwb,Zigwheels TH (power from 150 hp; torque listings conflict)
-tesla-model-3,Model 3 RWD,BEV,,,350,4720,,1441,5,57,513,WLTP,https://www.zigwheels.co.th/en/new-cars/tesla/model-3/rwd,Zigwheels TH (cycle per Tesla/Paultan; width listed incl. mirrors so omitted)
-gwm-ora-5,ORA 5 EV Ultra,BEV,,150,260,4471,1833,1641,,58.3,520,NEDC,https://www.motorist.co.th/en/article/6291/gwm-ora-5-ev-redesigned-with-a-less-is-more-philosophy-reshaped-as-a-b-suv-for-broader-day-to-day-versatility,Motorist Thailand
-mitsubishi-triton,Double Cab Athlete 4WD AT,ICE,2442,,470,5360,1930,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/double-cab-athlete-4wd-at,ZigWheels Thailand
-byd-sealion-6,SEALION 6 DM-i,PHEV,,,,4775,1890,1670,5,18.3,,,https://www.autospinn.com/2025/02/byd-sealion6-official-price-and-spec-thailand-141272,Autospinn
-jaecoo-6,JAECOO 6 EV Long Range 2WD Max,BEV,,,220,4380,1910,1715,5,65.69,426,NEDC,https://www.zigwheels.co.th/en/new-cars/jaecoo/6-ev/long-range-2wd-max,ZigWheels Thailand
-tesla-model-y,Model Y Rear Wheel Drive,BEV,,,420,4790,1982,1624,5,60,466,WLTP,https://www.zigwheels.co.th/en/new-cars/tesla/model-y/specifications,ZigWheels Thailand
-mg-urban,MG Urban Standard,BEV,,,250,4395,1842,1549,5,42.8,435,NEDC,https://www.zigwheels.co.th/en/new-cars/mg/urban/specifications,ZigWheels Thailand
-toyota-camry,Camry 2.5HV,HEV,2487,,,4885,1840,1445,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/camry/2-5hv,ZigWheels Thailand
-mitsubishi-xpander-cross,Xpander Cross 1.5 CVT,ICE,1499,,,4595,1790,,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xpander-cross/specifications,ZigWheels Thailand
-mazda-mazda2,Mazda 2 Sedan 1.3 Signature,ICE,1299,,123,4355,1695,1470,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/2-sedan/1-3-signature,ZigWheels Thailand
-toyota-yaris,Yaris Smart 1.2 CVT,ICE,1197,,109,4160,1730,1500,5,,,,https://zigwheels.co.th/en/new-cars/toyota/yaris/smart,ZigWheels Thailand
-toyota-veloz,1.5 Premium CVT,ICE,1496,78,138,4475,1750,1700,7,,,,https://www.headlightmag.com/official-price-all-new-toyota-veloz/,Headlightmag
-jaecoo-6t,Max 2WD,REEV,1500,,,4503,1950,1785,,33.67,190,NEDC,https://www.motorist.co.th/en/article/6053/jaecoo-6t-reev-debuts-as-the-first-rugged-range-extended-suv-in-thailand-offering-a-special-price-under-1-million-and-a-lifetime-warranty,Motorist
-xpeng-g6,Long Range RWD,BEV,,210,440,4753,1920,1650,,87.5,570,WLTP,https://www.headlightmag.com/2024-08-21-official-price-xpeng-g6/,Headlightmag
-changan-nevo-q05,Ultra,BEV,,120,190,4435,1855,1600,,51.9,462,NEDC,https://www.headlightmag.com/official-price-changan-nevo-q05/,Headlightmag
-byd-sealion-7,AWD Ultimate,BEV,,390,690,4830,1925,1620,,91.39,600,NEDC,https://autolifethailand.tv/official-price-byd-sealion-7-my2026-suv-ev-thailand/,Autolife Thailand
-toyota-alphard,2.5 HEV E-FOUR,HEV,2487,,,5010,1850,1950,,,,,https://www.headlightmag.com/2023-08-16-official-price-toyota-alphard-vellire-cbu-toyota-motor-thailand/,Headlightmag
-geely-ex5,Max,BEV,,160,320,4615,1901,1670,,60.22,490,NEDC,https://www.headlightmag.com/official-price-geely-ex5/,Headlightmag
-changan-lumin,L DC,BEV,,35,48,3270,1700,1545,,28.08,301,NEDC,https://www.headlightmag.com/2024-03-26-official-price-changan-lumin/,Headlightmag
-zeekr-7x,Long Range RWD,BEV,,310,440,4787,1930,1650,,100,730,NEDC,https://www.headlightmag.com/official-price-zeekr-7x-thailand/,Headlightmag
-omoda-c5,C5 EV Long Range Ultimate,BEV,,150,340,4424,1830,1588,,61.05,505,NEDC,https://www.headlightmag.com/2024-08-06-official-price-omoda-c5-ev/,Headlightmag
+model_id,variant,powertrain,engine_cc,power_kw,torque_nm,length_mm,width_mm,height_mm,seats,battery_kwh,range_km,range_cycle,source_url,source_label,supplement_url,transmission,drive_type,wheelbase_mm,ground_clearance_mm,cargo_l,dc_charge,warranty,power_hp
+toyota-yaris-ativ,HEV Premium,HEV,1496,,,4425,1740,1480,5,0.76,,,https://www.headlightmag.com/2025-08-21-picture-specs-toyota-yaris-ativ-hev/,"Headlightmag + ZigWheels (seats, battery_kwh)",https://www.zigwheels.co.th/en/new-cars/toyota/yaris-ativ/hev-premium,,FWD,2620,160,,,3 yr / 100000 km,
+isuzu-d-max,4 Door Hi-Lander 2.2 Ddi M AT,ICE,2164,120,400,5280,1870,1790,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/hi-lander-2-2-ddi-m-at,ZigWheels Thailand,,,,,,,,,
+toyota-yaris-cross,HEV Smart,HEV,1496,,,4310,1770,1615,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-cross/specifications,ZigWheels Thailand,,,,,,,,,
+toyota-hilux-travo,Double Cab Prerunner 2.8 Premium AT,ICE,2755,150,500,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/double-cab-prerunner-2-8-premium-at,ZigWheels Thailand,,,,,,,,,
+toyota-hilux-revo,Smart Cab Z Edition 4x2 2.4 Entry,ICE,2393,110,344,5285,1855,1695,,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/specifications,ZigWheels Thailand,,,,,,,,,
+jaecoo-5,5 EV Max +,BEV,,155,288,4380,1860,1650,5,50.6,405,NEDC,https://www.zigwheels.co.th/en/new-cars/jaecoo/5-ev/specifications,ZigWheels Thailand,https://dpqbiopi6rdm.cloudfront.net/JAECOO_5_EV_SPEC_TH_8e1966b980.pdf,,FWD,2620,174,480,,,
+honda-hr-v,e:HEV RS,HEV,1498,,,4385,1790,1590,5,,,,https://www.headlightmag.com/official-price-all-new-honda-hr-v-ehev/,Headlightmag (dimensions from the Nov 2021 launch article) + ZigWheels (seats),https://www.zigwheels.co.th/en/new-cars/honda/hr-v-ehev/rs,,2WD,2610,196,,,3 yr / 100000 km,
+honda-city-hatchback,e:HEV RS,HEV,1498,,,4369,1748,1501,,,,,https://www.headlightmag.com/?p=261801,Headlightmag (RS Minorchange dimensions),,,,2589,147,,,3 yr / 100000 km,
+toyota-corolla-cross,HEV Premium,HEV,1798,,,4460,1825,1620,5,,,,https://www.zigwheels.co.th/new-cars/toyota/corolla-cross/hev-premium,ZigWheels Thailand,,,,,,,,,
+byd-atto-3,Standard Range,BEV,,150,310,4455,1875,1615,,49.9,410,NEDC,https://www.headlightmag.com/2022-11-11-official-prcie-byd-atto-3-standard-range/,Headlightmag (2022),,,,2720,,,,8 yr / 160000 km,
+toyota-fortuner,2.8 Legender 4WD,ICE,2755,150,500,4795,1855,1835,7,,,,https://zigwheels.co.th/en/new-cars/toyota/fortuner-legender/2-8l-4wd,ZigWheels Thailand,,,,,,,,,
+geely-ex2,EX2 Max,BEV,,85,150,4135,1805,1580,5,39.4,395,NEDC,https://www.headlightmag.com/official-price-geely-ex2/,Headlightmag + ZigWheels (width and seats),https://www.zigwheels.co.th/en/new-cars/geely/ex2/max,Automatic,RWD,2650,162,375,30-80% in 25 min,6 yr / 150000 km,
+honda-city,e:HEV RS,HEV,1498,,,4553,1748,1467,,,,,https://www.headlightmag.com/?p=147787,Headlightmag (dimensions from the Nov 2020 launch article),,,,2589,135,,,3 yr / 100000 km,
+byd-dolphin,Extended Range,BEV,,150,310,4290,1770,1570,5,60.48,490,NEDC,https://www.autospinn.com/2025/02/byd-dolphin-thailand-official-price-and-spec-141385,Autospinn,,,,,,,,,
+mg-s5,S5 EV Long Range V,BEV,,180,350,4476,1849,1621,5,64,550,NEDC,https://www.headlightmag.com/?p=295572,Headlightmag + ZigWheels (seats),https://www.zigwheels.co.th/en/new-cars/mg/s5-ev/v,Automatic,RWD,2730,139,,10-80% in 28 min,,
+isuzu-mu-x,3.0 Ddi RS 4x4 AT,ICE,2999,140,450,4860,1885,1875,7,,,,https://www.autospinn.com/2025/01/isuzu-mu-x-official-price-and-spec-thailand-141198,Autospinn + ZigWheels (seats),https://www.zigwheels.co.th/en/new-cars/isuzu/mu-x/3-0-ddi-rs-4wd-at,,4WD,2855,235,,,,
+honda-civic,e:HEV RS,HEV,1993,,,4678,1802,1415,,,,,https://www.car250.com/honda-civic-fe-2026-05.html,Car250,,,,,,,,,
+deepal-s05,S05 REEV Max,REEV,1497,,,4620,1900,1600,5,27.28,170,NEDC,https://www.motorist.co.th/en/article/6278/reviewing-the-deepal-s05-reev-max-a-stylish-crossover-unlocking-a-total-driving-range-of-over-1-000-km,"Motorist Thailand + ZigWheels (engine_cc, seats)",https://www.zigwheels.co.th/en/new-cars/changan/deepal-s05/reev-max,Automatic,RWD,2880,169,,30-80% in 20 min,,
+mitsubishi-xforce,Xforce HEV Ignite,HEV,1590,,,4390,1810,1650,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xforce-hev/specifications,ZigWheels Thailand,,,,,,,,,
+mg-mg4,MG4 Electric Long Range (V),BEV,,125,250,4287,1836,1516,5,64,540,NEDC,https://www.autospinn.com/2025/04/mg4-thailand-official-price-and-spec-142636,Autospinn + ZigWheels (seats),https://www.zigwheels.co.th/en/new-cars/mg/4-electric/long-range-v,Automatic,RWD,2705,117,,10-80% in 26 min,,
+chery-v23,V23 PLUS 2WD,BEV,,100,180,4220,1915,1845,5,59.93,360,NEDC,https://www.headlightmag.com/?p=318173,Headlightmag (power from 136 hp; seats from Zigwheels TH),,,,2735,205,,,8 yr / 200000 km,
+aion-ut,UT 420 Standard,BEV,,100,145,4270,1850,1575,,50.27,420,NEDC,https://www.headlightmag.com/?p=304914,Headlightmag,,,,2750,,,,8 yr / 120000 km,
+ford-ranger,Wildtrak 2.0L Bi-Turbo 4x4 10AT,ICE,1996,155,500,5370,1918,1884,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-wildtrak/specifications,Zigwheels TH (dims/seats); power/torque 210 PS/500 Nm from Paultan review,,,,,,,,,
+gwm-tank-300,TANK 300 HEV Ultra AWD,HEV,1998,257,616,4760,1930,1903,5,1.7,,,https://www.headlightmag.com/?p=295577,Headlightmag (system 350 PS and 616 Nm) + ZigWheels (seats),https://www.zigwheels.co.th/en/new-cars/gwm/tank-300/hev-ultra,Automatic,2WD,2750,224,,,5 yr / 150000 km,
+toyota-commuter,Commuter 2.8 Diesel 6AT,ICE,2755,120,420,5915,1950,2280,15,,,,https://www.headlightmag.com/official-price-all-new-toyota-commuter-thailand/,Headlightmag (power from 163 PS),,,,3860,,,,,
+honda-cr-v,e:HEV RS 4WD,HEV,1993,152,,4691,1866,1691,5,,,,https://www.headlightmag.com/2023-05-12-picture-honda-cr-v-turbo-ehev/,Headlightmag (2023),,,,2700,,,,,
+ford-everest,Titanium+ 2.0L Bi-Turbo 10AT 4x4,ICE,1996,155,500,4914,1923,1842,,,,,https://www.headlightmag.com/?p=203321,Headlightmag (power from 210 PS),,,,2900,,,,,
+aion-v,AION V 602 Luxury,BEV,,150,240,4605,1876,1686,,75.3,602,NEDC,https://www.headlightmag.com/official-price-gac-aion-v/,Headlightmag,,,,2775,,,,,
+toyota-hilux-champ,Hilux Champ 2.4 Diesel AT LWB,ICE,2393,110,400,5300,1785,1735,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-champ/2-4-diesel-at-lwb,ZigWheels TH + Toyota (torque),https://www.toyota.co.th/media/product/series/download/HILUX_CHAMP_Catalog_2026.pdf#page=4,,,,,,,,
+tesla-model-3,Model 3 RWD,BEV,,,350,4720,,1441,5,57,513,WLTP,https://www.zigwheels.co.th/en/new-cars/tesla/model-3/rwd,Zigwheels TH (cycle per Tesla/Paultan; width listed incl. mirrors so omitted),,Automatic,RWD,,138,,,,
+gwm-ora-5,ORA 5 EV Ultra,BEV,,150,260,4471,1833,1641,,58.3,520,NEDC,https://www.motorist.co.th/en/article/6291/gwm-ora-5-ev-redesigned-with-a-less-is-more-philosophy-reshaped-as-a-b-suv-for-broader-day-to-day-versatility,Motorist Thailand,,,,,,,,,
+mitsubishi-triton,Double Cab Athlete 4WD AT,ICE,2442,,470,5360,1930,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/double-cab-athlete-4wd-at,ZigWheels Thailand,,,4WD,3130,222,,,,201
+byd-sealion-6,SEALION 6 DM-i,PHEV,,,,4775,1890,1670,5,18.3,,,https://www.autospinn.com/2025/02/byd-sealion6-official-price-and-spec-thailand-141272,Autospinn,,,,,,,,,
+jaecoo-6,JAECOO 6 EV Long Range 2WD Max,BEV,,,220,4380,1910,1715,5,65.69,426,NEDC,https://www.zigwheels.co.th/en/new-cars/jaecoo/6-ev/long-range-2wd-max,ZigWheels Thailand,,Automatic,RWD,2715,150,450,,,181
+tesla-model-y,Model Y Rear Wheel Drive,BEV,,,420,4790,,1624,5,60,466,WLTP,https://www.zigwheels.co.th/en/new-cars/tesla/model-y/specifications,ZigWheels Thailand,,,,,,,,,
+mg-urban,MG Urban Standard,BEV,,,250,4395,1842,1549,5,42.8,435,NEDC,https://www.zigwheels.co.th/en/new-cars/mg/urban/specifications,ZigWheels Thailand,,,,,,,,,
+toyota-camry,Camry 2.5HV,HEV,2487,,,4885,1840,1445,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/camry/2-5hv,ZigWheels Thailand,,,,,,,,,
+mitsubishi-xpander-cross,Xpander Cross 1.5 CVT,ICE,1499,,,4595,1790,,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xpander-cross/specifications,ZigWheels Thailand,,,,,,,,,
+mazda-mazda2,Mazda 2 Sedan 1.3 Signature,ICE,1299,,123,4355,1695,1470,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/2-sedan/1-3-signature,ZigWheels Thailand,,,,,,,,,
+toyota-yaris,Yaris Smart 1.2 CVT,ICE,1197,,109,4160,1730,1500,5,,,,https://zigwheels.co.th/en/new-cars/toyota/yaris/smart,ZigWheels Thailand,,,,,,,,,
+toyota-veloz,1.5 Premium CVT,ICE,1496,78,138,4475,1750,1700,7,,,,https://www.headlightmag.com/official-price-all-new-toyota-veloz/,Headlightmag,,,,2750,205,,,5 yr / 150000 km,
+jaecoo-6t,Max 2WD,REEV,1500,,,4503,1950,1785,,33.67,190,NEDC,https://www.motorist.co.th/en/article/6053/jaecoo-6t-reev-debuts-as-the-first-rugged-range-extended-suv-in-thailand-offering-a-special-price-under-1-million-and-a-lifetime-warranty,Motorist,,,,,,,,,
+xpeng-g6,Long Range RWD,BEV,,210,440,4753,1920,1650,,87.5,570,WLTP,https://www.headlightmag.com/2024-08-21-official-price-xpeng-g6/,Headlightmag,,,,2890,,,,5 yr / 120000 km,
+changan-nevo-q05,Ultra,BEV,,120,190,4435,1855,1600,5,51.9,462,NEDC,https://www.headlightmag.com/official-price-changan-nevo-q05/,Headlightmag + ZigWheels (seats),https://www.zigwheels.co.th/en/new-cars/changan/nevo-q05/ultra,Automatic,FWD,2735,170,450,,5 yr / 150000 km,
+byd-sealion-7,AWD Ultimate,BEV,,390,690,4830,1925,1620,,91.39,600,NEDC,https://autolifethailand.tv/official-price-byd-sealion-7-my2026-suv-ev-thailand/,Autolife Thailand,,,,,,,,,
+toyota-alphard,2.5 HEV E-FOUR,HEV,2487,,,5010,1850,1950,,,,,https://www.headlightmag.com/2023-08-16-official-price-toyota-alphard-vellire-cbu-toyota-motor-thailand/,Headlightmag,,,,3000,,,,,
+geely-ex5,Max,BEV,,160,320,4615,1901,1670,5,60.22,490,NEDC,https://www.headlightmag.com/official-price-geely-ex5/,Headlightmag + ZigWheels (seats),https://www.zigwheels.co.th/en/new-cars/geely/ex5/max,Automatic,FWD,2750,173,,,6 yr / 160000 km,
+changan-lumin,L DC,BEV,,35,83,3270,1700,1590,,28.08,301,NEDC,https://www.headlightmag.com/2024-03-26-official-price-changan-lumin/,Headlightmag + Changan (height and torque),https://api-www.changan.co.th/uploads/Brochure_Lumin_TH_new_b7dead1107.pdf#page=1,,,1980,,,,,
+zeekr-7x,Long Range RWD,BEV,,310,440,4787,1930,1650,5,100,730,NEDC,https://www.headlightmag.com/official-price-zeekr-7x-thailand/,Headlightmag + ZigWheels (seats),https://www.zigwheels.co.th/en/new-cars/zeekr/7x/long-range-rwd,Automatic,RWD,2900,173,,,5 yr / 150000 km,
+omoda-c5,C5 EV Long Range Ultimate,BEV,,150,340,4424,1830,1588,,61.05,505,NEDC,https://www.headlightmag.com/2024-08-06-official-price-omoda-c5-ev/,Headlightmag,,,,2630,165,,,8 yr / 200000 km,
+byd-seal-5,Premium,PHEV,1498,,,4780,1837,1495,,18.3,120,NEDC,https://www.headlightmag.com/official-price-byd-seal-5-dm-i-standard-premium-my2026/,HeadLight Magazine 2026,,,,2718,160,,,,
+byd-atto-2,Premium,BEV,,,290,4310,1830,1675,,51.13,410,NEDC,https://autolifethailand.tv/official-price-byd-atto-2-ev-bev-thailand/,Autolifethailand 2026,,,,,,,,,
+byd-atto-1,Premium,BEV,,,135,3925,1720,1590,,38.88,380,NEDC,https://www.headlightmag.com/2026-03-23-official-price-byd-atto1/,HeadLight Magazine 2026,,,,2500,,,,,
+byd-sealion-5,Premium,PHEV,1498,,,4735,1860,1710,,18.3,110,NEDC,https://www.headlightmag.com/official-price-byd-sealion-5-dm-i-super-phev/,HeadLight Magazine 2026,,,,2712,175,,,,
+byd-seal,Premium,BEV,,230,360,4800,1875,1460,,82.56,650,NEDC,https://www.headlightmag.com/2023-09-28-official-price-byd-seal-thailand/,HeadLight Magazine 2023,,,,2920,120,,,8 yr / 160000 km,
+mazda-mazda6e,PREMIUM,BEV,,190,290,4921,1890,1491,,77.9,654,NEDC,https://www.headlightmag.com/official-price-mazda-6e-edit/,HeadLight Magazine 2026,,,,2895,114,,,,
+riddara-rd6,2WD 63kWh,BEV,,200,385,5260,1900,1880,,63,373,NEDC,https://www.headlightmag.com/official-price-riddara-rd6-my2025/,HeadLight Magazine 2025,,,,3120,225,,,,
+toyota-vellfire,Vellfire 2.5 HEV E-FOUR,HEV,2487,,,5005,1850,1950,,,,,https://www.headlightmag.com/official-price-toyota-alphard-vellire-update-1-nov-2024/,HeadLight Magazine 2023,,,,3000,,,,,
+ora-good-cat,Ultra,BEV,,,210,,,,,57.7,480,NEDC,https://www.headlightmag.com/2024-01-12-official-price-ora-good-cat-made-in-thailand/,HeadLight Magazine 2024,,,,,,,,,
+toyota-yaris-ativ,Smart,ICE,1197,,110,4425,1740,1480,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-ativ/smart,ZigWheels,,,2WD,,,,,,94
+toyota-yaris-ativ,Premium,ICE,1197,,110,4425,1740,1480,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-ativ/premium,ZigWheels,,,2WD,,,,,,94
+isuzu-d-max,4 Door Hi-Lander 2.2 Ddi L MT,ICE,2164,120,400,5280,1870,1785,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/hi-lander-2-2-ddi-l-mt,ZigWheels,https://link.isuzu-tis.com/brochure/2027/isuzu-pick-up-4-door,Manual,2WD,3125,235,,,,163
+isuzu-d-max,4 Door Hi-Lander 3.0 Ddi M AT,ICE,2999,,450,5280,1870,1790,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/hi-lander-3-0-ddi-m-at,ZigWheels,,,,3125,240,,,,190
+isuzu-d-max,4 Door Cab 4 2.2 Ddi L AT,ICE,2164,,400,5300,1810,1700,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/cab-4-2-2-ddi-l-at,ZigWheels,,,,3125,200,,,,163
+toyota-yaris-cross,HEV Premium,HEV,1496,,,4310,1770,1615,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-cross/hev-premium,ZigWheels,,,FWD,2620,210,,,,
+toyota-yaris-cross,HEV Premium Luxury,HEV,1496,,,4310,1770,1615,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-cross/hev-premium-luxury,ZigWheels,,,FWD,2620,210,,,,
+toyota-hilux-revo,Z Edition Double Cab 4x2 2.4 Entry AT,ICE,2393,,400,5285,1855,1700,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/double-cab-4x2-2-4-entry-at,ZigWheels,,,2WD,,,,,,150
+toyota-hilux-revo,Z Edition Double Cab 4x2 2.4 Entry,ICE,2393,,343,5285,1855,1700,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/double-cab-4x2-2-4-entry,ZigWheels,,,2WD,,,,,,150
+toyota-hilux-revo,Z Edition Smart Cab 4x2 2.4 Mid AT,ICE,2393,,400,5285,1855,1695,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/smart-cab-4x2-2-4-mid-at,ZigWheels,,,2WD,,,,,,150
+honda-hr-v,e:HEV E,HEV,1498,,,4347,1790,1590,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/hr-v-ehev/e,ZigWheels,,,2WD,2610,196,,,,
+honda-hr-v,e:HEV EL,HEV,1498,,,4347,1790,1590,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/hr-v-ehev/el,ZigWheels,,,2WD,2610,196,,,,
+toyota-corolla-cross,HEV Smart,HEV,1798,,,4460,1825,1620,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/corolla-cross/hev-smart,ZigWheels,,,FWD,2640,161,,,,
+toyota-corolla-cross,HEV Premium Luxury,HEV,1798,,,4460,1825,1620,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/corolla-cross/hev-premium-luxury,ZigWheels,,,FWD,2640,161,,,,
+toyota-fortuner,Legender 2.4L,ICE,2393,,400,4795,1855,1835,7,,,,https://www.zigwheels.co.th/en/new-cars/toyota/fortuner-legender/2-4l,ZigWheels,,,2WD,,,,,,150
+toyota-fortuner,Legender 2.8L,ICE,2755,,500,4795,1855,1835,7,,,,https://www.zigwheels.co.th/en/new-cars/toyota/fortuner-legender/2-8l,ZigWheels,,,2WD,,,,,,204
+geely-ex2,Pro,BEV,,,150,4135,1805,1580,5,39.4,,,https://www.zigwheels.co.th/en/new-cars/geely/ex2/pro,ZigWheels,,Automatic,RWD,2650,161,375,30-80% in 25 min,,114
+honda-city,S,ICE,988,,173,4577,1748,1467,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/city/s,ZigWheels,,CVT,,2589,135,,,,120
+honda-city,e:HEV SV,HEV,1498,,,4580,1748,1467,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/city/ehev-sv,ZigWheels,,,,2589,134,,,,
+mg-s5,EV D,BEV,,,250,4476,1849,1621,5,50,,,https://www.zigwheels.co.th/en/new-cars/mg/s5-ev/d,ZigWheels,,Automatic,RWD,2730,136,,10-80% in 28 min,,170
+mg-s5,EV X,BEV,,,250,4476,1849,1621,5,50,,,https://www.zigwheels.co.th/en/new-cars/mg/s5-ev/x,ZigWheels,,Automatic,RWD,2730,139,,10-80% in 28 min,,170
+isuzu-mu-x,2.2 Ddi Active AT,ICE,2164,,400,4860,1870,1815,7,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/mu-x/2-2-ddi-active-at,ZigWheels,,,2WD,2855,230,,,,161
+isuzu-mu-x,3.0 Ddi RS AT,ICE,2999,,450,4860,1885,1875,7,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/mu-x/3-0-ddi-rs-at,ZigWheels,,,2WD,2855,235,,,,188
+honda-civic,eHEV EL,HEV,1993,,,4681,1802,1415,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/civic/ehev-el,ZigWheels,,,,2733,127,,,,
+honda-civic,eHEV EL Plus,HEV,1993,,,4681,1802,1415,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/civic/ehev-el-plus,ZigWheels,,,,2734,128,,,,
+deepal-s05,Reev Plus,REEV,1497,,,4620,1900,1600,5,27.28,,,https://www.zigwheels.co.th/en/new-cars/changan/deepal-s05/reev-plus,ZigWheels,,Automatic,RWD,2880,169,,30-80% in 20 min,,
+deepal-s05,Max,BEV,,,320,4620,1900,1600,5,56.1,,,https://www.zigwheels.co.th/en/new-cars/changan/deepal-s05/max,ZigWheels,,Automatic,RWD,2880,169,,30-80% in 15 min,,238
+mitsubishi-xforce,HEV Ultimate,HEV,1590,,,4390,1810,1650,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xforce-hev/ultimate,ZigWheels,,,,2650,183,,,,
+mitsubishi-xforce,HEV Ultimate X,HEV,1590,,,4390,1810,1650,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xforce-hev/ultimate-x,ZigWheels,,,,2650,183,,,,
+mg-mg4,Standard Range D,BEV,,,250,4287,1836,1516,5,49,,,https://www.zigwheels.co.th/en/new-cars/mg/4-electric/standard-range-d,ZigWheels,,Automatic,RWD,2705,117,,10-80% in 26 min,,170
+mg-mg4,Long Range D,BEV,,,250,4287,1836,1516,5,64,,,https://www.zigwheels.co.th/en/new-cars/mg/4-electric/long-range-d,ZigWheels,,Automatic,RWD,2705,117,,10-80% in 26 min,,170
+chery-v23,2WD Play,BEV,,,180,4220,1915,1845,5,59.93,,,https://www.zigwheels.co.th/en/new-cars/chery/v23/2wd-play,ZigWheels,,Automatic,2WD,2735,205,372,,,136
+chery-v23,4WD Peak,BEV,,,292,4220,1915,1845,5,81.76,,,https://www.zigwheels.co.th/en/new-cars/chery/v23/4wd-peak,ZigWheels,,Automatic,4WD,2735,210,372,,,211
+aion-ut,Premium,BEV,,150,210,4270,1850,1575,5,60,500,NEDC,https://www.zigwheels.co.th/en/new-cars/aion/ut/premium,ZigWheels,https://www.gacgroup.com/th-th/configuration/aion-ut/2024,Automatic,,2750,,440,30-80% in 24 min,,
+ford-ranger,Wildtrak Double Cab 2.0L Turbo HR 10AT,ICE,1996,,405,5370,1918,1884,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-wildtrak/double-cab-2-0l-turbo-hr-10at,ZigWheels,,Automatic,,3270,,,,,168
+ford-ranger,Wildtrak Double Cab 2.0L Turbo 4x4 10AT,ICE,1996,,405,5370,1918,1884,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-wildtrak/double-cab-2-0l-turbo-4x4-10at,ZigWheels,,Automatic,4x4,3270,,,,,168
+gwm-tank-300,2.4T Ultra 4WD,ICE,2370,,480,4760,1930,1903,5,,,,https://www.zigwheels.co.th/en/new-cars/gwm/tank-300/2-4t-ultra-4wd,ZigWheels,,Automatic,4WD,2750,224,,,,184
+gwm-tank-300,HEV Pro,HEV,1998,,,4760,1930,1903,5,,,,https://www.zigwheels.co.th/en/new-cars/gwm/tank-300/hev-pro,ZigWheels,,Automatic,2WD,2750,224,,,,
+toyota-commuter,MT,ICE,2755,,420,5915,1950,2280,15,,,,https://www.zigwheels.co.th/en/new-cars/toyota/commuter/mt,ZigWheels,,,,3860,,,,,163
+honda-cr-v,eHEV E,HEV,1993,,,4691,1866,1681,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/cr-v/ehev-e,ZigWheels,,,2WD,2700,198,,,,
+honda-cr-v,eHEV ES,HEV,1993,,,4691,1866,1681,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/cr-v/ehev-es,ZigWheels,,,2WD,2700,198,,,,
+ford-everest,Sport 2.0L Turbo 4x4 10AT,ICE,1996,,405,4914,1923,1842,7,,,,https://www.zigwheels.co.th/en/new-cars/ford/everest-sport/2-0l-turbo-4x4-10at,ZigWheels,,Automatic,,2900,227,,,,170
+ford-everest,Sport 2.0L Turbo 4x2 10AT,ICE,1996,,405,4914,1923,1842,7,,,,https://www.zigwheels.co.th/en/new-cars/ford/everest-sport/2-0l-turbo-4x2-10at,ZigWheels,,Automatic,,2900,227,,,,170
+toyota-hilux-champ,2.4 MT LWB,ICE,2393,,343,5300,1785,1735,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-champ/2-4-mt-lwb,ZigWheels,,Manual,2WD,3085,164,,,,150
+toyota-hilux-champ,2.4 AT SWB Attractive Package,ICE,2393,,400,4970,1785,1735,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-champ/2-4-at-swb-attractive-package,ZigWheels,,Automatic,2WD,2750,164,,,,150
+tesla-model-3,Performance AWD,BEV,,,,4720,,1441,5,75,,,https://www.zigwheels.co.th/en/new-cars/tesla/model-3/performance-awd,ZigWheels,,Automatic,AWD,,138,,,,
+tesla-model-3,Long Range AWD,BEV,,,527,4720,,1441,5,75,,,https://www.zigwheels.co.th/en/new-cars/tesla/model-3/long-range-awd,ZigWheels,,Automatic,AWD,,138,,,,346
+mitsubishi-triton,Double Cab Plus 2.4 Prime AT,ICE,2442,,430,5320,1865,1795,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/double-cab-plus-2-4-prime-at,ZigWheels,,,2WD,3130,222,,,,181
+mitsubishi-triton,Double Cab 2.4 Prime 4WD,ICE,2442,,430,5320,1865,1795,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/double-cab-2-4-prime-4wd,ZigWheels,,,4WD,3130,222,,,,184
+mitsubishi-triton,Single Cab 2.4 Pro 4WD,ICE,2442,,430,5265,1865,1765,3,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/single-cab-2-4-pro-4wd,ZigWheels,,,4WD,3130,203,,,,181
+jaecoo-6,EV Long Range 4WD,BEV,,,385,4380,1910,1715,5,69.77,,,https://www.zigwheels.co.th/en/new-cars/jaecoo/6-ev/long-range-4wd,ZigWheels,,Automatic,AWD,2715,150,450,,,275
+tesla-model-y,Long Range AWD,BEV,,,493,4790,,1624,5,78,,,https://www.zigwheels.co.th/en/new-cars/tesla/model-y/long-range-awd,ZigWheels,,Automatic,AWD,,167,,,,514
+mg-urban,Max,BEV,,,250,4395,1842,1549,5,53.9,,,https://www.zigwheels.co.th/en/new-cars/mg/urban/max,ZigWheels,,Automatic,FWD,2750,140,,,,160
+mg-urban,Ultra,BEV,,,250,4395,1842,1549,5,53.9,,,https://www.zigwheels.co.th/en/new-cars/mg/urban/ultra,ZigWheels,,Automatic,FWD,2750,140,,,,160
+toyota-camry,2.5 HEV Premium,HEV,2487,,,4920,1840,1445,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/camry/2-5-hev-premium,ZigWheels,,,,2825,135,,,,
+toyota-camry,2.5 HEV Smart,HEV,2487,,,4920,1840,1445,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/camry/2-5-hev-smart,ZigWheels,,,,2825,135,,,,
+toyota-camry,2.5 HEV Premium Luxury,HEV,2487,,,4920,1840,1445,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/camry/2-5-hev-premium-luxury,ZigWheels,,,,2825,135,,,,
+mitsubishi-xpander-cross,HEV 1.6L,HEV,1590,,,4595,1790,1750,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xpander-cross-hev/1-6l,ZigWheels,,,,2775,205,,,,
+toyota-yaris,Premium,ICE,1197,,109,4160,1730,1500,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris/premium,ZigWheels,,CVT,,2550,135,,,,92
+toyota-yaris,Sport,ICE,1197,,109,4160,1730,1500,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris/sport,ZigWheels,,CVT,,2550,135,,,,92
+toyota-veloz,Smart,ICE,1496,,138,4475,1750,1700,7,,,,https://www.zigwheels.co.th/en/new-cars/toyota/veloz/smart,ZigWheels,,,,2750,205,,,,106
+jaecoo-6t,REEV 4WD Ultra,REEV,1499,,,4503,1950,1785,5,33.67,,,https://www.zigwheels.co.th/en/new-cars/jaecoo/6t-reev/4wd-ultra,ZigWheels,,Automatic,AWD,2783,220,450,,,
+xpeng-g6,Standard Range,BEV,,,440,4758,1920,1650,5,68.5,,,https://www.zigwheels.co.th/en/new-cars/xpeng/g6/standard-range,ZigWheels,,Automatic,RWD,2890,,571,10-80% in 12 min,,248
+xpeng-g6,AWD Performance,BEV,,,660,4758,1920,1650,5,80.8,,,https://www.zigwheels.co.th/en/new-cars/xpeng/g6/awd-performance,ZigWheels,,Automatic,AWD,2890,,571,10-80% in 12 min,,480
+changan-nevo-q05,Max,BEV,,,190,4435,1855,1600,5,51.9,,,https://www.zigwheels.co.th/en/new-cars/changan/nevo-q05/max,ZigWheels,,Automatic,FWD,2735,170,450,,,161
+toyota-alphard,2.5 HEV Luxury,HEV,2487,,,5010,1850,1950,6,,,,https://www.zigwheels.co.th/en/new-cars/toyota/alphard/2-5-hev-luxury,ZigWheels,,,,3000,150,,,,
+geely-ex5,Pro,BEV,,,320,4615,1901,1670,5,60.22,,,https://www.zigwheels.co.th/en/new-cars/geely/ex5/pro,ZigWheels,,Automatic,FWD,2750,173,,,,215
+geely-ex5,Max Plus,BEV,,,320,4615,1901,1670,5,60.22,,,https://www.zigwheels.co.th/en/new-cars/geely/ex5/max-plus,ZigWheels,,Automatic,FWD,2750,173,,,,215
+zeekr-7x,Standard RWD,BEV,,,440,4787,1930,1650,5,75,,,https://www.zigwheels.co.th/en/new-cars/zeekr/7x/standard-rwd,ZigWheels,,Automatic,RWD,2900,173,,,,416
+zeekr-7x,Performance AWD,BEV,,,710,4787,1930,1650,5,100,,,https://www.zigwheels.co.th/en/new-cars/zeekr/7x/performance-awd,ZigWheels,,Automatic,AWD,2900,173,,,,637
+omoda-c5,EV Max +,BEV,,,288,4545,1830,1588,5,50.6,,,https://www.zigwheels.co.th/en/new-cars/omoda/c5-ev/max-plus,ZigWheels,,Automatic,FWD,2630,171,442,,,211
+deepal-s07,Electric,BEV,,,320,4750,1930,1625,5,66.8,,,https://www.zigwheels.co.th/en/new-cars/changan/deepal-s07/electric,ZigWheels,,Automatic,RWD,2900,165,,30-80% in 35 min,,
+zeekr-009,Premium AWD,BEV,,450,693,5209,2024,1812,7,116,686,NEDC,https://www.zigwheels.co.th/en/new-cars/zeekr/009/premium-awd,ZigWheels + Headlightmag (MY2025),https://www.headlightmag.com/official-price-zeekr-009-premium-my2025/,Automatic,AWD,3205,142,,,,
+zeekr-009,Flagship AWD,BEV,,450,693,5209,2024,1812,6,116,686,NEDC,https://www.zigwheels.co.th/en/new-cars/zeekr/009/flagship-awd,ZigWheels + Headlightmag (MY2025),https://www.headlightmag.com/official-price-zeekr-009-premium-my2025/,Automatic,AWD,3205,142,,,,
+xpeng-x9,Premium,BEV,,,450,5316,1988,1785,7,94.8,,,https://www.zigwheels.co.th/en/new-cars/xpeng/x9/premium,ZigWheels,,Automatic,FWD,3160,,,10-80% in 12 min,,342
+xpeng-x9,Executive,BEV,,,450,5316,1988,1785,7,110,,,https://www.zigwheels.co.th/en/new-cars/xpeng/x9/executive,ZigWheels,,Automatic,FWD,3160,,,10-80% in 12 min,,342
+xpeng-x9,Luxury AWD,BEV,,,640,5316,1988,1785,7,110,,,https://www.zigwheels.co.th/en/new-cars/xpeng/x9/luxury-awd,ZigWheels,,Automatic,AWD,3160,,,10-80% in 12 min,,
+aion-hyptec-ht,620 Premium,BEV,,,430,4935,1920,1700,5,83,,,https://www.zigwheels.co.th/en/new-cars/aion/hyptec-ht/620-premium,ZigWheels,,Automatic,RWD,2935,,,10-70% in 15 min,,340
+aion-hyptec-ht,620 Luxury,BEV,,,430,4935,1920,1700,5,83,,,https://www.zigwheels.co.th/en/new-cars/aion/hyptec-ht/620-luxury,ZigWheels,,Automatic,RWD,2935,,,10-70% in 15 min,,340
+nissan-serena,Highway Star,HEV,1433,,,4765,1715,1870,7,,,,https://www.zigwheels.co.th/en/new-cars/nissan/serena-e-power/highway-star,ZigWheels,,,,2870,135,,,,
+nissan-kicks,V,HEV,1198,,,4300,1760,1610,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/kicks-e-power/v,ZigWheels,,Automatic,,2620,175,,,,
+nissan-kicks,SV,HEV,1198,,,4300,1760,1610,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/kicks-e-power/sv,ZigWheels,,Automatic,,2620,175,,,,
+nissan-kicks,VL,HEV,1198,,,4300,1760,1610,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/kicks-e-power/vl,ZigWheels,,Automatic,,2620,175,,,,
+suzuki-swift,GLX,ICE,1197,,108,3845,1735,1495,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/swift/glx,ZigWheels,,,2WD,2450,120,265,,,83
+suzuki-swift,GL,ICE,1197,,108,3845,1735,1495,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/swift/gl,ZigWheels,,,2WD,2450,120,265,,,83
+suzuki-swift,GL Next,ICE,1197,,108,3845,1735,1495,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/swift/gl-next,ZigWheels,,,2WD,2450,120,265,,,83
+toyota-land-cruiser-fj,2.7L 4WD,ICE,2694,,245,4610,1855,1890,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/land-cruiser-fj/2-7l-4wd,ZigWheels,,,4WD,2580,245,,,,164
+mitsubishi-attrage,Active,ICE,1193,,100,4305,1670,1515,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/attrage/active,ZigWheels,,,,2550,170,,,,77
+mitsubishi-attrage,Smart,ICE,1193,,100,4305,1670,1515,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/attrage/smart,ZigWheels,,,,2550,170,,,,77
+chery-q,Qlick,BEV,,,115,4195,1811,1568,5,41.278,,,https://www.zigwheels.co.th/en/new-cars/chery/q/qlick,ZigWheels,,Automatic,RWD,2700,128,1450,,,122
+chery-q,Qool,BEV,,,115,4195,1811,1568,5,41.278,,,https://www.zigwheels.co.th/en/new-cars/chery/q/qool,ZigWheels,,Automatic,RWD,2700,128,1450,,,122
+chery-q,Quint,BEV,,,115,4195,1811,1568,5,41.278,,,https://www.zigwheels.co.th/en/new-cars/chery/q/quint,ZigWheels,,Automatic,RWD,2700,128,1450,,,122
+wuling-darion,Comfort,BEV,,,310,4910,1870,1770,7,69.2,,,https://www.zigwheels.co.th/en/new-cars/wuling/darion-ev/comfort,ZigWheels,,Automatic,FWD,2910,,,30-80% in 20 min,,204
+wuling-darion,Premium,BEV,,,310,4910,1870,1770,7,69.2,,,https://www.zigwheels.co.th/en/new-cars/wuling/darion-ev/premium,ZigWheels,,Automatic,FWD,2910,,,30-80% in 20 min,,204
+bmw-3-series,320d M Sport,ICE,1995,,400,4713,1827,1440,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/3-series-sedan/320d-m-sport,ZigWheels,,Automatic,,,,480,,,190
+bmw-3-series,320Li M Sport,ICE,1998,,300,4823,1827,1441,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/3-series-sedan/320li-m-sport,ZigWheels,,Automatic,,,,480,,,184
+honda-accord,E,HEV,1993,,,4962,1862,1449,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/accord-ehev/e,ZigWheels,,,,2828,134,,,,
+honda-accord,EL,HEV,1993,,,4962,1862,1449,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/accord-ehev/el,ZigWheels,,,,2827,134,,,,
+honda-accord,RS,HEV,1993,,,4962,1862,1449,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/accord-ehev/rs,ZigWheels,,,,2827,134,,,,
+toyota-corolla,HEV Premium,HEV,1798,,,4630,1780,1455,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/corolla-altis/hev-premium,ZigWheels,,,FWD,2700,149,,,,
+toyota-corolla,HEV Smart,HEV,1798,,,4630,1780,1455,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/corolla-altis/hev-smart,ZigWheels,,,FWD,2700,149,,,,
+toyota-corolla,1.8G,ICE,1798,,172,4630,1780,1455,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/corolla-altis/1-8g,ZigWheels,,,FWD,2700,128,,,,
+mitsubishi-mirage,Active,ICE,1193,,100,3845,1665,1505,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/mirage/active,ZigWheels,,,,2450,150,,,,77
+mitsubishi-mirage,Smart,ICE,1193,,100,3845,1665,1505,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/mirage/smart,ZigWheels,,,,2450,150,,,,77
+mitsubishi-pajero-sport,Elite Edition 2WD,ICE,2442,,430,4840,1815,1835,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/pajero-sport/elite-edition-2wd,ZigWheels,,,2WD,2800,219,,,,181
+mitsubishi-pajero-sport,Elite Edition 4WD,ICE,2442,,430,4840,1815,1835,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/pajero-sport/elite-edition-4wd,ZigWheels,,,4WD,2800,219,,,,181
+mitsubishi-pajero-sport,GT,ICE,2442,,430,4840,1815,1835,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/pajero-sport/gt,ZigWheels,,,2WD,2800,219,,,,181
+nissan-almera,1.0L Turbo EL CVT,ICE,999,,152,4495,1740,1460,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/almera/1-0l-turbo-el-cvt,ZigWheels,,CVT,FWD,2605,,,,,99
+nissan-almera,1.0L Turbo V CVT,ICE,999,,152,4495,1740,1460,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/almera/1-0l-turbo-v-cvt,ZigWheels,,CVT,FWD,2605,,,,,99
+nissan-almera,1.0L Turbo VL CVT,ICE,999,,152,4495,1740,1460,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/almera/1-0l-turbo-vl-cvt,ZigWheels,,CVT,FWD,2605,,,,,99
+mg-im6,Premium,BEV,,,450,4904,1988,1669,5,75,,,https://www.zigwheels.co.th/en/new-cars/mg/im6/premium,ZigWheels,,Automatic,,2950,161,,10-80% in 18 min,,295
+mg-im6,Performance,BEV,,,802,4904,1988,1669,5,100,,,https://www.zigwheels.co.th/en/new-cars/mg/im6/performance,ZigWheels,,Automatic,,2950,161,,10-80% in 18 min,,778
+ford-ranger-raptor,3.0L V6 Twin-Turbo EcoBoost 4WD 10AT,ICE,2956,,583,5381,2028,1922,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-raptor/3-0l-v6-twin-turbo-ecoboost-4wd-10at,ZigWheels,,Automatic,4x4,3270,272,,,,397
+bmw-x1,sDrive20i M Sport,ICE,1998,,300,4500,1845,1642,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/x1/sdrive20i-m-sport,ZigWheels,,Automatic,,,,540,,,204
+toyota-hiace-majesty,Grande,ICE,2755,,420,5300,1970,1990,11,,,,https://www.zigwheels.co.th/en/new-cars/toyota/majesty/grande,ZigWheels,,,,3210,,,,,163
+toyota-hiace-majesty,Premium,ICE,2755,,420,5300,1970,1990,11,,,,https://www.zigwheels.co.th/en/new-cars/toyota/majesty/premium,ZigWheels,,,,3210,,,,,163
+suzuki-fronx,GL,ICE,1462,,138,3995,1765,1550,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/fronx/gl,ZigWheels,,,,2520,170,,,,105
+toyota-bz4x,FWD,BEV,,,269,4690,1860,1650,5,73.11,,,https://www.zigwheels.co.th/en/new-cars/toyota/bz4x/fwd,ZigWheels,,Automatic,FWD,2850,201,,,,224
+toyota-bz4x,AWD,BEV,,,439,4690,1860,1650,5,73.11,,,https://www.zigwheels.co.th/en/new-cars/toyota/bz4x/awd,ZigWheels,,Automatic,AWD,2850,200,,,,342
+byd-m6,Dynamic,BEV,,,310,4710,1810,1690,6,55.4,,,https://www.zigwheels.co.th/en/new-cars/byd/m6/dynamic,ZigWheels,,Automatic,,2800,,,,,163
+byd-m6,Extended,BEV,,,310,4710,1810,1690,6,71.8,,,https://www.zigwheels.co.th/en/new-cars/byd/m6/extended,ZigWheels,,Automatic,,2800,,,,,204
+aion-y-plus,490 Premium,BEV,,,225,4535,1870,1650,5,63.2,,,https://www.zigwheels.co.th/en/new-cars/aion/y-plus/490-premium,ZigWheels,,Automatic,,2750,150,405,,,204
+toyota-innova,2.0 HEV Premium,HEV,1987,,,4760,1850,1790,7,,,,https://www.zigwheels.co.th/en/new-cars/toyota/innova-zenix/2-0-hev-premium,ZigWheels,,,,2850,160,,,,
+toyota-innova,2.0 HEV Smart,HEV,1987,,,4760,1850,1790,7,,,,https://www.zigwheels.co.th/en/new-cars/toyota/innova-zenix/2-0-hev-smart,ZigWheels,,,,2850,160,,,,
+mazda-cx-30,2.0 C,ICE,1998,,213,4395,1795,1540,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-30/2-0-c,ZigWheels,,,,2655,175,,,,165
+mazda-cx-30,2.0 S,ICE,1998,,213,4395,1795,1540,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-30/2-0-s,ZigWheels,,,,2655,175,,,,165
+mazda-cx-30,2.0 SP,ICE,1998,,213,4395,1795,1540,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-30/2-0-sp,ZigWheels,,,,2655,175,,,,165
+nissan-navara,PRO-4X 7AT,ICE,2298,,450,5260,1875,1840,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/pro-4x-7at,ZigWheels,,,4WD,3150,225,,,,187
+nissan-navara,PRO-2X 7AT,ICE,2298,,450,5260,1875,1835,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/pro-2x-7at,ZigWheels,,,2WD,3150,225,,,,187
+nissan-navara,DC Calibre E 7AT Black Edition,ICE,2298,,450,5260,1850,1830,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/dc-calibre-e-7at-black-edition,ZigWheels,,,2WD,3150,225,,,,188
+mercedes-benz-c-class,C 220d AMG Line,ICE,1993,,440,4751,1820,1437,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/c-class-saloon/c-220d-amg-line,ZigWheels,,Automatic,,,,455,,,200
+denza-d9,Premium,BEV,,,360,5250,1950,1920,7,103.36,,,https://www.zigwheels.co.th/en/new-cars/denza/d9/premium,ZigWheels,,Automatic,FWD,3110,155,410,,,313
+denza-d9,Performance AWD,BEV,,,470,5250,1950,1920,7,103.36,,,https://www.zigwheels.co.th/en/new-cars/denza/d9/performance-awd,ZigWheels,,Automatic,AWD,3110,155,410,,,374
+bmw-5-series,530e Inspiring,PHEV,1998,,,5060,1900,1515,5,22.1,,,https://www.zigwheels.co.th/en/new-cars/bmw/5-series-sedan/530e-inspiring,ZigWheels,,Automatic,,,,520,,,
+bmw-5-series,520d M Sport,ICE,1995,,400,5060,1900,1515,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/5-series-sedan/520d-m-sport,ZigWheels,,Automatic,,,,520,,,197
+mercedes-benz-e-class,E 220 d AMG Line,ICE,1993,,400,4923,1852,1468,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/e-class-saloon/e-220-d-amg-line,ZigWheels,,Automatic,,,,540,,,197
+haval-h6,HEV Pro,HEV,1499,,,4703,1886,1730,5,1.67,,,https://www.zigwheels.co.th/en/new-cars/gwm/haval-h6/hev-pro,ZigWheels,,,,2738,170,,,,
+haval-h6,PHEV Pro,PHEV,1499,,,4703,1886,1730,5,27.54,,,https://www.zigwheels.co.th/en/new-cars/gwm/haval-h6/phev-pro,ZigWheels,,,,2738,170,,,,
+haval-h6,PHEV Ultra,PHEV,1499,,,4703,1886,1730,5,27.54,,,https://www.zigwheels.co.th/en/new-cars/gwm/haval-h6/phev-ultra,ZigWheels,,,,2738,170,,,,
+mg-mg3,D Model,HEV,1498,,,4113,1797,1502,5,1.83,,,https://www.zigwheels.co.th/en/new-cars/mg/3-hybrid-plus/d-model,ZigWheels,,,,2570,117,,,,
+mg-mg3,X Model,HEV,1498,,,4113,1797,1502,5,1.83,,,https://www.zigwheels.co.th/en/new-cars/mg/3-hybrid-plus/x-model,ZigWheels,,,,2570,117,,,,
+mg-mg5,Pro D,ICE,1498,,150,4675,1842,1480,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/5/pro-d,ZigWheels,,,,2680,138,,,,114
+mg-mg5,Pro X,ICE,1498,,150,4675,1842,1480,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/5/pro-x,ZigWheels,,,,2680,138,,,,114
+mg-mg5,10th SE,ICE,1498,,150,4675,1842,1480,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/5/10th-se,ZigWheels,,,,2680,138,,,,114
+zeekr-x,Standard RWD,BEV,,,343,4432,1836,1566,5,67,,,https://www.zigwheels.co.th/en/new-cars/zeekr/x/standard-rwd,ZigWheels,,Automatic,RWD,2750,,,,,272
+zeekr-x,Flagship AWD,BEV,,,543,4432,1836,1566,5,67,,,https://www.zigwheels.co.th/en/new-cars/zeekr/x/flagship-awd,ZigWheels,,Automatic,AWD,2750,,,,,422
+gwm-tank-500,HEV Pro,HEV,1998,,,5078,1934,1905,7,,,,https://www.zigwheels.co.th/en/new-cars/gwm/tank-500/hev-pro,ZigWheels,,Automatic,,2850,224,,,,
+gwm-tank-500,HEV Ultra,HEV,1998,,,5078,1934,1905,7,,,,https://www.zigwheels.co.th/en/new-cars/gwm/tank-500/hev-ultra,ZigWheels,,Automatic,AWD,2850,224,,,,
+bmw-x3,20d xDrive M Sport Pro,ICE,1995,,400,4755,1920,1660,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/x3/20d-xdrive-m-sport-pro,ZigWheels,,Automatic,,,,570,,,200
+bmw-x3,M50 xDrive,ICE,2998,,540,4755,1920,1660,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/x3/m50-xdrive,ZigWheels,,Automatic,,,,570,,,385
+mercedes-benz-glc,220 d 4MATIC Avantgarde,ICE,1993,,440,4716,1890,1640,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/glc-class/220-d-4matic-avantgarde,ZigWheels + SiamCar (grade and price match),https://www.siamcar.com/directory/mercedes-benz/glc-class,Automatic,,,,620,,,197
+mitsubishi-xpander,1.6L,HEV,1590,,,4595,1750,1750,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/xpander-hev/1-6l,ZigWheels,,,,2775,205,,,,
+mini-cooper,SE,BEV,,,330,3858,,1460,4,54.2,,,https://www.zigwheels.co.th/en/new-cars/mini/electric-cooper/se,ZigWheels,,Automatic,,2526,,211,10-80% in 30 min,,210
+toyota-yaris-ativ,Sport,ICE,1197,,110,4425,1740,1480,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-ativ/sport,ZigWheels,,,2WD,,,,,,94
+toyota-yaris-ativ,Premium Luxury,ICE,1197,,110,4425,1740,1480,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/yaris-ativ/premium-luxury,ZigWheels,,,2WD,,,,,,94
+isuzu-d-max,4 Door Cab 4 2.2 Ddi S MT,ICE,2164,,400,5230,1810,1690,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/cab-4-2-2-ddi-s-mt,ZigWheels,,,,3125,190,,,,163
+isuzu-d-max,4 Door Cab 4 2.2 Ddi S AT,ICE,2164,,400,5230,1810,1690,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/cab-4-2-2-ddi-s-at,ZigWheels,,,,3125,190,,,,163
+isuzu-d-max,4 Door Cab 4 2.2 Ddi L MT,ICE,2164,,400,5300,1810,1700,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-4-door/cab-4-2-2-ddi-l-mt,ZigWheels,,,,3125,200,,,,163
+toyota-hilux-revo,Z Edition Smart Cab 4x2 2.4 Entry AT,ICE,2393,,400,5285,1855,1695,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/smart-cab-4x2-2-4-entry-at,ZigWheels,,,2WD,,,,,,150
+toyota-hilux-revo,Z Edition Smart Cab 4x2 2.4 Mid,ICE,2393,,343,5285,1855,1695,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/smart-cab-4x2-2-4-mid,ZigWheels,,,2WD,,,,,,150
+honda-hr-v,e:HEV HuNT,HEV,1498,,,4347,1790,1590,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/hr-v-ehev/hunt,ZigWheels,,,2WD,2610,196,,,,
+toyota-fortuner,Legender 2.4L 4WD,ICE,2393,,400,4795,1855,1835,7,,,,https://www.zigwheels.co.th/en/new-cars/toyota/fortuner-legender/2-4l-4wd,ZigWheels,,,4WD,,,,,,150
+isuzu-mu-x,2.2 Ddi Elegant AT,ICE,2164,,400,4860,1870,1875,7,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/mu-x/2-2-ddi-elegant-at,ZigWheels,,,2WD,2855,230,,,,161
+isuzu-mu-x,2.2 Ddi Ultimate AT,ICE,2164,,400,4860,1870,1875,7,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/mu-x/2-2-ddi-ultimate-at,ZigWheels,,,2WD,2855,230,,,,161
+isuzu-mu-x,2.2 Ddi RS AT,ICE,2164,,400,4860,1885,1875,7,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/mu-x/2-2-ddi-rs-at,ZigWheels,,,2WD,2855,235,,,,161
+isuzu-mu-x,2.2 Ddi Ultimate 4WD AT,ICE,2164,,400,4860,1870,1875,7,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/mu-x/2-2-ddi-ultimate-4wd-at,ZigWheels,,,4WD,2855,230,,,,161
+isuzu-mu-x,2.2 Ddi RS 4WD AT,ICE,2164,,400,4860,1885,1875,7,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/mu-x/2-2-ddi-rs-4wd-at,ZigWheels,,,4WD,2855,235,,,,161
+deepal-s05,Lite,BEV,,,320,4620,1900,1600,5,56.1,,,https://www.zigwheels.co.th/en/new-cars/changan/deepal-s05/lite,ZigWheels,,Automatic,RWD,2880,169,,30-80% in 15 min,,238
+deepal-s05,Plus,BEV,,,320,4620,1900,1600,5,56.1,,,https://www.zigwheels.co.th/en/new-cars/changan/deepal-s05/plus,ZigWheels,,Automatic,RWD,2880,169,,30-80% in 15 min,,238
+deepal-s05,Max Long Range,BEV,,,290,4620,1900,1600,5,68.82,,,https://www.zigwheels.co.th/en/new-cars/changan/deepal-s05/max-long-range,ZigWheels,,Automatic,RWD,2880,169,,30-80% in 15 min,,268
+mg-mg4,XPower,BEV,,,600,4287,1836,1516,5,64,,,https://www.zigwheels.co.th/en/new-cars/mg/4-electric/xpower,ZigWheels,,Automatic,AWD,2705,117,,10-80% in 26 min,,435
+gwm-tank-300,2.4T Pro,ICE,2370,,480,4760,1930,1903,5,,,,https://www.zigwheels.co.th/en/new-cars/gwm/tank-300/2-4t-pro,ZigWheels,,Automatic,2WD,2750,224,,,,184
+gwm-tank-300,2.4T Ultra,ICE,2370,,480,4760,1930,1903,5,,,,https://www.zigwheels.co.th/en/new-cars/gwm/tank-300/2-4t-ultra,ZigWheels,,Automatic,2WD,2750,224,,,,184
+honda-cr-v,eHEV RS,HEV,1993,,,4691,1866,1691,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/cr-v/ehev-rs,ZigWheels,,,2WD,2700,208,,,,
+honda-cr-v,eHEV HuNT,HEV,1993,,,4691,1866,1681,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/cr-v/ehev-hunt,ZigWheels,,,2WD,2700,198,,,,
+toyota-hilux-champ,2.4 AT C&C SWB,ICE,2393,,400,4705,1785,1735,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-champ/2-4-at-cac-swb,ZigWheels,,Automatic,2WD,2750,164,,,,150
+toyota-hilux-champ,2.4 MT C&C LWB,ICE,2393,,343,5040,1785,1735,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-champ/2-4-mt-cac-lwb,ZigWheels,,Manual,2WD,3085,164,,,,150
+toyota-hilux-champ,2.4 AT Super SWB Attractive Package,ICE,2393,,400,4520,1785,1735,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-champ/2-4-at-super-swb-attractive-package,ZigWheels,,Automatic,2WD,2580,166.5,,,,150
+mitsubishi-triton,Single Cab 2.4 Pro 4WD AT,ICE,2442,,430,5265,1865,1765,3,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/single-cab-2-4-pro-4wd-at,ZigWheels,,,4WD,3130,203,,,,181
+mitsubishi-triton,Double Cab Plus 2.4 Prime,ICE,2442,,430,5320,1865,1795,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/double-cab-plus-2-4-prime,ZigWheels,,,2WD,3130,222,,,,181
+mitsubishi-triton,Double Cab Plus 2.4 Ultra AT,ICE,2442,,430,5320,1865,1795,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/double-cab-plus-2-4-ultra-at,ZigWheels,,,2WD,3130,222,,,,181
+mitsubishi-triton,Single Cab 2.4 Pro,ICE,2442,,430,5265,1865,1695,3,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/single-cab-2-4-pro,ZigWheels,,,2WD,3130,179,,,,181
+mitsubishi-triton,Mega Cab Plus 2.4 Pro,ICE,2442,,,5320,1865,1795,4,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/mega-cab-plus-2-4-pro,ZigWheels,,,2WD,3130,222,,,,
+mitsubishi-triton,Mega Cab Plus 2.4 Pro AT,ICE,2442,,,5320,1865,1705,4,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/mega-cab-plus-2-4-pro-at,ZigWheels,,,2WD,3130,179,,,,
+mitsubishi-triton,Double Cab 2.4 Pro,ICE,2442,,330,5320,1865,1705,5,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/triton/double-cab-2-4-pro,ZigWheels,,,2WD,3130,179,,,,148
+bmw-3-series,Sedan M340i xDrive,ICE,2998,,500,4714,1827,1440,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/3-series-sedan/m340i-xdrive,ZigWheels,,Automatic,,,,480,,,387
+mitsubishi-pajero-sport,Prime 2WD,ICE,2442,,430,4840,1815,1835,7,,,,https://www.zigwheels.co.th/en/new-cars/mitsubishi/pajero-sport/prime-2wd,ZigWheels,,,2WD,2800,219,,,,181
+nissan-almera,1.0L Turbo E CVT,ICE,999,,152,4495,1740,1460,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/almera/1-0l-turbo-e-cvt,ZigWheels,,CVT,FWD,2605,,,,,99
+suzuki-fronx,GLX,MHEV,1462,,,3995,1765,1550,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/fronx/glx,ZigWheels + hybrid system reference,https://www.headlightmag.com/full-review-2025-suzuki-fronx/,,,2520,170,,,,
+suzuki-fronx,GLX Plus,MHEV,1462,,,3995,1765,1550,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/fronx/glx-plus,ZigWheels + hybrid system reference,https://www.headlightmag.com/full-review-2025-suzuki-fronx/,,,2520,170,,,,
+mazda-cx-30,Carbon Edition,ICE,1998,,213,4395,1795,1540,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-30/carbon-edition,ZigWheels,,,,2655,175,,,,165
+nissan-navara,SC SL 6MT 4WD,ICE,2298,,403,5235,1790,1775,2,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/sc-sl-6mt-4wd,ZigWheels,,,4WD,3150,220,,,,158
+nissan-navara,SC SL 6MT,ICE,2298,,403,5235,1790,1750,2,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/sc-sl-6mt,ZigWheels,,,2WD,3150,205,,,,158
+nissan-navara,SC SWB 6MT,ICE,2298,,403,5235,1790,1750,2,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/sc-swb-6mt,ZigWheels,,Manual,2WD,3150,205,,,,158
+nissan-navara,KC Calibre E 7AT Black Edition,ICE,2298,,450,5260,1850,1830,2,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/kc-calibre-e-7at-black-edition,ZigWheels,,,2WD,3150,225,,,,188
+nissan-navara,KC Calibre E 6MT,ICE,2298,,403,5260,1850,1825,2,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/kc-calibre-e-6mt,ZigWheels,,,2WD,3150,225,,,,158
+nissan-navara,KC SL 6MT,ICE,2298,,403,5220,1850,1775,2,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/kc-sl-6mt,ZigWheels,,,2WD,3150,205,,,,160
+nissan-navara,KC Calibre SL 7AT,ICE,2298,,450,5260,1850,1825,2,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/kc-calibre-sl-7at,ZigWheels,,Automatic,2WD,3150,225,,,,188
+nissan-navara,DC Calibre SL 6MT,ICE,2298,,403,5260,1850,1830,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/dc-calibre-sl-6mt,ZigWheels,,Manual,2WD,3150,225,,,,158
+nissan-navara,DC Calibre SL 7AT,ICE,2298,,450,5260,1850,1830,5,,,,https://www.zigwheels.co.th/en/new-cars/nissan/navara/dc-calibre-sl-7at,ZigWheels,,,2WD,3150,225,,,,188
+lepas-l6,Comfort,BEV,,,275,4570,1852,1683,5,65.05,,,https://www.zigwheels.co.th/en/new-cars/lepas/l6/comfort,ZigWheels,,Automatic,,2700,,323,30-80% in 20 min,,215
+lepas-l6,Premium,BEV,,,275,4570,1852,1683,5,65.05,,,https://www.zigwheels.co.th/en/new-cars/lepas/l6/premium,ZigWheels,,Automatic,,2700,,323,30-80% in 20 min,,215
+jaecoo-7,SHS Max,PHEV,1498,,,4500,1865,1670,5,18.3,,,https://www.zigwheels.co.th/en/new-cars/jaecoo/7-shs/max,ZigWheels,,Automatic,FWD,2672,174,500,,,
+porsche-cayenne,3.0L Coupe,ICE,2995,,500,4930,2194,1678,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/cayenne/3-0l-coupe,ZigWheels,,Automatic,,2895,192,,,,353
+porsche-cayenne,S Coupé,ICE,3996,,600,4930,2194,1678,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/cayenne/s-coup,ZigWheels,,Automatic,,2895,192,,,,474
+porsche-cayenne,Turbo GT Coupe,ICE,3996,,850,4932,2194,1648,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/cayenne/turbo-gt-coupe,ZigWheels,,Automatic,,2895,173,,,,659
+porsche-cayenne,3.0L,ICE,2995,,500,4930,2194,1698,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/cayenne/3-0l,ZigWheels,,Automatic,,2895,193,,,,353
+porsche-cayenne,S,ICE,3996,,600,4930,2194,1697,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/cayenne/s,ZigWheels,,Automatic,,2895,193,,,,474
+mazda-cx-3,2.0 Base,ICE,1998,,204,4275,1765,1535,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-3/2-0-base,ZigWheels,,Automatic,,2570,145,,,,156
+mazda-cx-3,2.0 Base Plus,ICE,1998,,204,4275,1765,1535,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-3/2-0-base-plus,ZigWheels,,Automatic,,2570,145,,,,156
+mazda-cx-3,2.0 Comfort,ICE,1998,,204,4275,1765,1535,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-3/2-0-comfort,ZigWheels,,Automatic,,2570,145,,,,156
+mazda-cx-3,2.0 Sport LUXE,ICE,1998,,204,4275,1765,1535,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-3/2-0-sport-luxe,ZigWheels,,Automatic,,2570,145,,,,156
+kia-carnival,EX,ICE,2151,,441,5115,1995,1740,11,,,,https://www.zigwheels.co.th/en/new-cars/kia/carnival/ex,ZigWheels,,,,3090,172,,,,202
+kia-carnival,SXL,ICE,2151,,441,5115,1995,1740,11,,,,https://www.zigwheels.co.th/en/new-cars/kia/carnival/sxl,ZigWheels,,,,3090,172,,,,202
+kia-carnival,SXL Luxury,ICE,2151,,440,5155,1995,1775,7,,,,https://www.zigwheels.co.th/en/new-cars/kia/carnival/sxl-luxury,ZigWheels,,,,3090,172,,,,202
+kia-carnival,HEV Premium,HEV,1598,,,5155,1995,1785,7,,,,https://www.zigwheels.co.th/en/new-cars/kia/carnival-hev/premium,ZigWheels,,,,3090,172,,,,
+kia-carnival,HEV Luxury,HEV,1598,,,5155,1995,1785,7,,,,https://www.zigwheels.co.th/en/new-cars/kia/carnival-hev/luxury,ZigWheels,,,,3090,172,,,,
+hyundai-staria,Premium,ICE,2199,,431,5253,1997,1990,7,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/staria/premium,ZigWheels,,Automatic,,3273,186,,,,175
+hyundai-staria,Style,ICE,2199,,431,5253,1997,1990,7,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/staria/style,ZigWheels,,Automatic,,3273,186,,,,175
+hyundai-staria,Trend,ICE,2199,,431,5253,1997,1990,7,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/staria/trend,ZigWheels,,Automatic,,3273,186,,,,175
+hyundai-staria,Elite,ICE,2199,,431,5253,1997,1990,7,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/staria/elite,ZigWheels,,Automatic,,3273,,,,,177
+hyundai-staria,Premium with Sunroof,ICE,2199,,431,5253,1997,1990,7,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/staria/premium-with-sunroof,ZigWheels,,Automatic,,3273,186,,,,175
+bmw-ix1,eDrive20L M Sport,BEV,,,250,4616,1845,1617,5,66.5,,,https://www.zigwheels.co.th/en/new-cars/bmw/ix1/edrive20l-m-sport,ZigWheels,,Automatic,,,,490,10-80% in 32 min,,204
+mg-maxus-7,Model X,BEV,,,350,4907,1885,1768,7,90,,,https://www.zigwheels.co.th/en/new-cars/mg/maxus-7/model-x,ZigWheels,,Automatic,,2975,145,,,,245
+avatr-11,Standard Range,BEV,,,370,4880,1970,1601,5,90.38,,,https://www.zigwheels.co.th/en/new-cars/avatr/11/standard-range,ZigWheels,,Automatic,RWD,2975,170,,,,308
+avatr-11,Long Range,BEV,,,370,4880,1970,1601,5,116.79,,,https://www.zigwheels.co.th/en/new-cars/avatr/11/long-range,ZigWheels,,Automatic,RWD,2975,170,,,,308
+avatr-07,Max,BEV,,,365,4825,1980,1620,5,82.16,,,https://www.zigwheels.co.th/en/new-cars/avatr/07/max,ZigWheels,,Automatic,RWD,2940,174,,,,337
+avatr-07,Ultra AWD,BEV,,,645,4825,1980,1620,5,82.16,,,https://www.zigwheels.co.th/en/new-cars/avatr/07/ultra-awd,ZigWheels,,Automatic,AWD,2940,174,,,,590
+toyota-hiace,GL MT,ICE,2755,,420,5265,1950,1990,12,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hiace/gl-mt,ZigWheels,,,,3210,,,,,177
+toyota-hiace,Eco MT,ICE,2755,,420,5265,1950,1990,3,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hiace/eco-mt,ZigWheels,,,,3210,,,,,177
+toyota-hiace,GL AT,ICE,2755,,420,5265,1950,1990,12,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hiace/gl-at,ZigWheels,,,,3210,,,,,177
+mazda-cx-5,2.0 S,ICE,1998,,210,4550,1840,1675,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-5/2-0-s,ZigWheels,,,2WD,2700,185,,,,163
+mazda-cx-5,XDL,ICE,2191,,420,4550,1840,1680,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-5/xdl,ZigWheels,,,4WD,2700,193,,,,173
+mazda-cx-5,2.0 SP,ICE,1998,,210,4550,1840,1680,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-5/2-0-sp,ZigWheels,,,2WD,2700,193,,,,163
+honda-step-wgn,e:HEV Spada,HEV,1993,,,4829,1752,1840,7,,,,https://www.zigwheels.co.th/en/new-cars/honda/step-wgn-ehev/spada,ZigWheels,,,,2882,144,,,,
+wuling-porta-ev,Premium Range,BEV,,,180,5010,1800,1975,2,56.2,,,https://www.zigwheels.co.th/en/new-cars/wuling/porta-ev/premium-range,ZigWheels,,Automatic,RWD,3050,,,30-80% in 30 min,,102
+bmw-2-series-gran-coupe,220 M Sport Pro,ICE,1998,,300,4546,1800,1445,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/2-series-gran-coupe/220-m-sport-pro,ZigWheels,,,,,,430,,,204
+hyundai-ioniq-5,N Electric,BEV,,,770,4715,1940,1585,5,84,,,https://www.zigwheels.co.th/en/new-cars/hyundai/ioniq-5-n/electric,ZigWheels,,Automatic,,,142,,10-80% in 18 min,,641
+hyundai-ioniq-5,First Edition,BEV,,,350,4635,1890,1605,5,72.6,,,https://www.zigwheels.co.th/en/new-cars/hyundai/ioniq-5/first-edition,ZigWheels,,Automatic,,3000,160,,,,217
+hyundai-ioniq-5,Exclusive,BEV,,,350,4635,1890,1605,5,72.6,,,https://www.zigwheels.co.th/en/new-cars/hyundai/ioniq-5/exclusive,ZigWheels,,Automatic,,3000,160,,,,217
+hyundai-ioniq-5,Premium,BEV,,,350,4635,1890,1605,5,58,,,https://www.zigwheels.co.th/en/new-cars/hyundai/ioniq-5/premium,ZigWheels,,Automatic,,3000,160,,,,170
+hyundai-ioniq-5,N Line EV,BEV,,,350,4655,1890,1605,5,84,,,https://www.zigwheels.co.th/en/new-cars/hyundai/ioniq-5-n-line/ev,ZigWheels,,Automatic,RWD,3000,160,520,10-80% in 18 min,,225
+mini-aceman,SE,BEV,,,330,4079,1991,1514,5,54.2,,,https://www.zigwheels.co.th/en/new-cars/mini/aceman/se,ZigWheels,,Automatic,,2606,,300,10-80% in 31 min,,218
+mercedes-benz-cle,Coupe 53 4MATIC+,ICE,2999,,560,4850,1861,1422,4,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/cle-coupe/53-4matic,ZigWheels,,Automatic,,,,420,,,449
+mercedes-benz-cle,Coupe 300 4MATIC AMG Dynamic,ICE,1999,,400,4850,1861,1422,4,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/cle-coupe/300-4matic-amg-dynamic,ZigWheels,,Automatic,,,,420,,,258
+suzuki-carry,MT,ICE,1462,,135,4195,1765,1910,2,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/carry/mt,ZigWheels,,,2WD,2205,160,,,,97
+mercedes-benz-gla,200 AMG Dynamic,ICE,1332,,250,4436,1849,1605,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/gla-class/200-amg-dynamic,ZigWheels,,Automatic,,,,435,,,163
+mercedes-benz-gla,200 Night Edition,ICE,1332,,250,4436,1849,1605,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/gla-class/200-night-edition,ZigWheels,,Automatic,,,,435,,,163
+wuling-binguo,EV Lite,BEV,,,125,3950,1708,1580,5,31.6,,,https://www.zigwheels.co.th/en/new-cars/wuling/binguo-ev/lite,ZigWheels,,Automatic,FWD,2560,,,30-80% in 35 min,,68
+wuling-binguo,EV Pro,BEV,,,125,3950,1708,1580,5,31.6,,,https://www.zigwheels.co.th/en/new-cars/wuling/binguo-ev/pro,ZigWheels,,Automatic,FWD,2560,,,30-80% in 35 min,,68
+volvo-ex40,Ultra Single Motor,BEV,,,420,4440,2034,1647,5,69,,,https://www.zigwheels.co.th/en/new-cars/volvo/ex40/ultra-single-motor,ZigWheels,,Automatic,RWD,2702,,,10-80% in 34 min,,238
+hyundai-santa-fe,Exclusive,HEV,1598,,,4830,1900,1770,7,1.49,,,https://www.zigwheels.co.th/en/new-cars/hyundai/santa-fe/exclusive,ZigWheels,,Automatic,,2815,177,,,,
+hyundai-santa-fe,Prestige,HEV,1598,,,4830,1900,1770,7,1.49,,,https://www.zigwheels.co.th/en/new-cars/hyundai/santa-fe/prestige,ZigWheels,,Automatic,,2815,177,,,,
+mg-zs,Model D,ICE,1498,,150,4323,1809,1649,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/zs/model-d,ZigWheels,,,,2585,170,,,,114
+mg-zs,Model X,ICE,1498,,150,4323,1809,1649,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/zs/model-x,ZigWheels,,,,2585,170,,,,114
+mg-zs,Model V,ICE,1498,,150,4323,1809,1649,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/zs/model-v,ZigWheels,,,,2585,170,,,,114
+mg-zs,100th SE,ICE,1498,,150,4323,1809,1649,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/zs/100th-se,ZigWheels,,,,2585,170,,,,114
+kia-ev5,Air,BEV,,,310,4615,1875,1715,5,64.2,,,https://www.zigwheels.co.th/en/new-cars/kia/ev5/air,ZigWheels,,Automatic,FWD,2750,175,,,,217
+kia-ev5,Earth Long Range,BEV,,,310,4615,1875,1715,5,88.1,,,https://www.zigwheels.co.th/en/new-cars/kia/ev5/earth-long-range,ZigWheels,,Automatic,FWD,2750,166,,,,217
+kia-ev5,Earth Exclusive AWD,BEV,,,480,4615,1875,1715,5,88.1,,,https://www.zigwheels.co.th/en/new-cars/kia/ev5/earth-exclusive-awd,ZigWheels,,Automatic,AWD,2750,166,,,,308
+kia-ev5,GT Line AWD,BEV,,,480,4615,1875,1715,5,88.1,,,https://www.zigwheels.co.th/en/new-cars/kia/ev5/gt-line-awd,ZigWheels,,Automatic,AWD,2750,166,,10-80% in 38 min,,308
+lexus-lm,350h Executive 4-Seater,HEV,2487,,,5125,1890,1940,4,,,,https://www.zigwheels.co.th/en/new-cars/lexus/lm/350h-executive-4-seater,ZigWheels,,CVT,,3000,,,,,
+lexus-lm,350h Executive 7-Seater,HEV,2487,,,5125,1890,1940,7,,,,https://www.zigwheels.co.th/en/new-cars/lexus/lm/350h-executive-7-seater,ZigWheels,,CVT,,3000,,,,,
+neta-v-ii,Lite,BEV,,,150,4070,1690,1540,5,36.1,,,https://www.zigwheels.co.th/en/new-cars/neta/v-ii/lite,ZigWheels,,Automatic,,2420,157,,,,95
+neta-v-ii,Smart,BEV,,,150,4070,1690,1540,5,36.1,,,https://www.zigwheels.co.th/en/new-cars/neta/v-ii/smart,ZigWheels,,Automatic,,2420,157,,,,95
+nissan-x-trail,e-Power e-4ORCE,HEV,1497,,,4680,1840,1725,7,,,,https://www.zigwheels.co.th/en/new-cars/nissan/x-trail-e-power/e-4orce,ZigWheels,,Automatic,,2705,195,,,,
+mg-maxus-9,Model X,BEV,,,350,5270,2000,1840,7,90,,,https://www.zigwheels.co.th/en/new-cars/mg/maxus-9/model-x,ZigWheels,,Automatic,,3200,140,,,,245
+mg-maxus-9,Model V,BEV,,,350,5270,2000,1840,7,90,,,https://www.zigwheels.co.th/en/new-cars/mg/maxus-9/model-v,ZigWheels,,Automatic,,3200,140,,,,245
+mg-maxus-9,Plus EV,BEV,,,350,5270,2000,1840,7,90,,,https://www.zigwheels.co.th/en/new-cars/mg/maxus-9-plus/ev,ZigWheels,,Automatic,,3200,140,,,,242
+bmw-i5,eDrive40 M Sport,BEV,,,400,5060,1900,1515,5,83.9,,,https://www.zigwheels.co.th/en/new-cars/bmw/i5/edrive40-m-sport,ZigWheels,,Automatic,,,,490,10-80% in 30 min,,340
+haval-jolion,Sport,HEV,1497,,,4472,1874,1626,5,,,,https://www.zigwheels.co.th/en/new-cars/gwm/haval-jolion/sport,ZigWheels,,,,2700,168,,,,
+haval-jolion,Ultra,HEV,1497,,,4472,1874,1626,5,,,,https://www.zigwheels.co.th/en/new-cars/gwm/haval-jolion/ultra,ZigWheels,,,,2700,168,,,,
+volvo-ec40,Ultra Single Motor,BEV,,,420,4440,1873,1591,5,69,,,https://www.zigwheels.co.th/en/new-cars/volvo/ec40/ultra-single-motor,ZigWheels,,Automatic,RWD,2702,,480,10-80% in 28 min,,238
+volvo-ec40,Ultra Twin Motor,BEV,,,670,4440,1873,1591,5,82,,,https://www.zigwheels.co.th/en/new-cars/volvo/ec40/ultra-twin-motor,ZigWheels,,Automatic,AWD,2702,,,10-80% in 28 min,,408
+suzuki-celerio,GA,ICE,998,,90,3600,1600,1540,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/celerio/ga,ZigWheels,,,,2425,145,,,,68
+suzuki-celerio,GL,ICE,998,,90,3600,1600,1540,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/celerio/gl,ZigWheels,,,,2425,145,,,,68
+suzuki-celerio,GX,ICE,998,,90,3600,1600,1540,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/celerio/gx,ZigWheels,,,,2425,145,,,,68
+suzuki-celerio,GL UP CVT,ICE,998,,90,3600,1600,1540,5,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/celerio/gl-up-cvt,ZigWheels,,,,2425,145,,,,68
+xpeng-l03,Standard Range Plus,BEV,,,280,4650,1920,1600,5,58,,,https://www.zigwheels.co.th/en/new-cars/xpeng/l03/standard-range-plus,ZigWheels,,Automatic,RWD,2850,144,,10-80% in 20 min,,218
+xpeng-l03,Long Range Plus,BEV,,,280,4650,1920,1600,5,71,,,https://www.zigwheels.co.th/en/new-cars/xpeng/l03/long-range-plus,ZigWheels,,Automatic,RWD,2850,144,,10-80% in 20 min,,245
+xpeng-l03,Long Range Ultra,BEV,,,280,4650,1920,1600,5,71,,,https://www.zigwheels.co.th/en/new-cars/xpeng/l03/long-range-ultra,ZigWheels,,Automatic,RWD,2850,144,,10-80% in 20 min,,245
+mini-countryman,Electric SE ALL4,BEV,,,494,4445,2069,1635,5,66.5,,,https://www.zigwheels.co.th/en/new-cars/mini/countryman-electric/se-all4,ZigWheels,,Automatic,AWD,2692,,460,10-80% in 29 min,,317
+mini-countryman,S ALL4 Classic,ICE,1998,,300,4433,2069,1656,5,,,,https://www.zigwheels.co.th/en/new-cars/mini/countryman/s-all4-classic,ZigWheels,,,AWD,2692,,450,,,204
+mini-countryman,S ALL4 Hightrim,ICE,1998,,300,4433,2069,1656,5,,,,https://www.zigwheels.co.th/en/new-cars/mini/countryman/s-all4-hightrim,ZigWheels,,,AWD,2692,,450,,,204
+leapmotor-b10,Life Pro Battery,BEV,,,240,4515,1885,1655,5,56.2,,,https://www.zigwheels.co.th/en/new-cars/leapmotor/b10/life-pro-battery,ZigWheels,,Automatic,RWD,2735,170,430,,,215
+leapmotor-b10,Life ProMax Battery,BEV,,,240,4515,1885,1655,5,67.1,,,https://www.zigwheels.co.th/en/new-cars/leapmotor/b10/life-promax-battery,ZigWheels,,Automatic,RWD,2735,170,430,,,215
+leapmotor-b10,Design ProMax Battery,BEV,,,240,4515,1885,1655,5,67.1,,,https://www.zigwheels.co.th/en/new-cars/leapmotor/b10/design-promax-battery,ZigWheels,,Automatic,RWD,2735,170,430,,,215
+suzuki-jimny,1.5L AT (Monotone),ICE,1462,,130,3645,1645,1720,4,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/jimny/1-5l-at-monotone,ZigWheels,,,,2250,210,85,,,102
+suzuki-jimny,1.5L AT (Twotone),ICE,1462,,130,3645,1645,1720,4,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/jimny/1-5l-at-twotone,ZigWheels,,,,2250,210,85,,,102
+hyundai-stargazer,Smart 6 IVT,ICE,1497,,144,4460,1780,1695,6,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/stargazer/smart-6-ivt,ZigWheels,,,,2780,,,,,115
+hyundai-stargazer,Smart 7 IVT,ICE,1497,,144,4460,1780,1695,7,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/stargazer/smart-7-ivt,ZigWheels,,,,2780,,,,,115
+hyundai-stargazer,Style IVT,ICE,1497,,144,4460,1780,1695,7,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/stargazer/style-ivt,ZigWheels,,,,2780,,,,,115
+hyundai-stargazer,Trend IVT,ICE,1497,,144,4460,1780,1695,7,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/stargazer/trend-ivt,ZigWheels,,,,2780,,,,,115
+mercedes-benz-gle,300 d 4MATIC AMG Dynamic,ICE,1950,,550,4926,2015,1797,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/gle-class/300-d-4matic-amg-dynamic,ZigWheels,,Automatic,,,,630,,,269
+mercedes-benz-gle,300 d 4MATIC AMG Line,ICE,1993,,550,4926,2015,1797,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/gle-class/300-d-4matic-amg-line,ZigWheels,,Automatic,,,,630,,,269
+mg-ep,EP Plus EV,BEV,,,260,4544,1818,1543,5,50.3,,,https://www.zigwheels.co.th/en/new-cars/mg/ep/ev,ZigWheels,,Automatic,,2665,115,,,,163
+hyundai-palisade,Exclusive 2WD,ICE,2199,,440,4995,1975,1750,6,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/palisade/exclusive-2wd,ZigWheels,,,2WD,2900,203,311,,,
+hyundai-palisade,Prestige 4WD,ICE,2199,,440,4995,1975,1750,6,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/palisade/prestige-4wd,ZigWheels,,,4WD,2900,203,311,,,
+poer-sahar,Pro,HEV,1998,,,5445,1991,1924,5,,,,https://www.zigwheels.co.th/en/new-cars/gwm/poer-sahar/pro,ZigWheels,,,2WD,3350,224,,,,
+poer-sahar,Ultra 4WD,HEV,1998,,,5445,1991,1924,5,,,,https://www.zigwheels.co.th/en/new-cars/gwm/poer-sahar/ultra-4wd,ZigWheels,,,4WD,3350,224,,,,
+mercedes-benz-eqe-suv,350 4MATIC SUV AMG Dynamic,BEV,,,765,4863,1940,1685,5,89,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/eqe-suv/350-4matic-suv-amg-dynamic,ZigWheels,,Automatic,,,,520,10-80% in 32 min,,292
+mercedes-benz-eqe-suv,350 4MATIC SUV AMG Line,BEV,,,765,4863,1940,1685,5,89,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/eqe-suv/350-4matic-suv-amg-line,ZigWheels,,Automatic,,,,520,10-80% in 32 min,,292
+mercedes-benz-eqe-suv,350 4MATIC SUV Electric Art,BEV,,,765,4863,1940,1685,5,89,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/eqe-suv/350-4matic-suv-electric-art,ZigWheels,,Automatic,,,,520,10-80% in 32 min,,292
+mercedes-benz-a-class,Saloon A 200 AMG Dynamic,ICE,1332,,250,4558,1796,1429,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/a-class/a-200-amg-dynamic,ZigWheels,,Automatic,FWD,,,405,,,163
+mg-hs,Model C,ICE,1490,,250,4574,1876,1664,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/hs/model-c,ZigWheels,,,,2720,145,,,,162
+mg-hs,Model D,ICE,1490,,250,4574,1876,1664,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/hs/model-d,ZigWheels,,,,2720,145,,,,162
+mg-hs,Model X,ICE,1490,,250,4574,1876,1664,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/hs/model-x,ZigWheels,,,,2720,145,,,,162
+mg-hs,PHEV D,PHEV,1490,,,4574,1876,1664,5,16.6,,,https://www.zigwheels.co.th/en/new-cars/mg/hs/phev-d,ZigWheels,,,,2720,145,,,,
+mg-hs,PHEV X,PHEV,1490,,,4574,1876,1664,5,16.6,,,https://www.zigwheels.co.th/en/new-cars/mg/hs/phev-x,ZigWheels,,,,2720,145,,,,
+volvo-xc60,Ultra,PHEV,1969,,,4708,1902,1651,5,18.8,,,https://www.zigwheels.co.th/en/new-cars/volvo/xc60/ultra,ZigWheels,,Automatic,AWD,2865,,598,,,
+mazda-cx-8,2.5 S,ICE,2488,,258,4900,1840,1730,7,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-8/2-5-s,ZigWheels,,Automatic,,2930,200,,,,194
+mazda-cx-8,2.5 SP,ICE,2488,,258,4900,1840,1730,7,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-8/2-5-sp,ZigWheels,,Automatic,,2930,200,,,,194
+mazda-cx-8,XDL,ICE,2191,,450,4900,1840,1730,7,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-8/xdl,ZigWheels,,Automatic,,2930,200,,,,190
+mazda-cx-8,XDL Exclusive,ICE,2191,,450,4900,1840,1730,6,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-8/xdl-exclusive,ZigWheels,,Automatic,,2930,200,,,,190
+mazda-cx-8,2.5 SP Exclusive,ICE,2488,,258,4900,1840,1730,6,,,,https://www.zigwheels.co.th/en/new-cars/mazda/cx-8/2-5-sp-exclusive,ZigWheels,,Automatic,,2930,200,,,,194
+porsche-panamera,GTS,ICE,3996,,620,5053,1937,,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/panamera/gts,ZigWheels,,Automatic,,2950,,,,,480
+mercedes-benz-g-class,G 63,ICE,3982,,850,4881,1984,1969,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/g-class/g-63,ZigWheels,,Automatic,,,,454,,,585
+mercedes-benz-g-class,450 d,ICE,2989,,700,4825,1984,1976,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/g-class/450-d,ZigWheels,,Automatic,,,,454,,,367
+mercedes-benz-g-class,Electric 580 with EQ Technology,BEV,,,1164,4624,1931,1983,5,116,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/g-class-electric/580-with-eq-technology,ZigWheels,,Automatic,AWD,,,620,10-80% in 32 min,,587
+mercedes-benz-g-class,G 63 New,ICE,3982,,850,4881,1984,1969,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/g-class/g-63-new,ZigWheels,,Automatic,,,,454,,,585
+mercedes-benz-g-class,G 63 Grand Edition,ICE,3982,,850,4881,1984,1969,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/g-class/g-63-grand-edition,ZigWheels,,Automatic,,,,454,,,585
+mazda-mazda3,Fastback 2.0 C Sports,ICE,1998,,213,4460,1795,1435,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/3-fastback/2-0-c-sports,ZigWheels,,,,2725,135,,,,165
+mazda-mazda3,Fastback 2.0 S Sports,ICE,1998,,213,4460,1795,1435,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/3-fastback/2-0-s-sports,ZigWheels,,,,2725,135,,,,165
+mazda-mazda3,Fastback 2.0 SP Sports,ICE,1998,,213,4460,1795,1435,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/3-fastback/2-0-sp-sports,ZigWheels,,,,2725,135,,,,165
+mazda-mazda3,Sedan 2.0 C,ICE,1998,,213,4660,1795,1440,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/3-sedan/2-0-c,ZigWheels,,,,2725,135,,,,165
+mazda-mazda3,Sedan 2.0 S,ICE,1998,,213,4660,1795,1440,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/3-sedan/2-0-s,ZigWheels,,,,2725,135,,,,165
+mazda-mazda3,Sedan 2.0 SP,ICE,1998,,213,4660,1795,1440,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/3-sedan/2-0-sp,ZigWheels,,,,2725,135,,,,165
+mazda-mazda3,Fastback Carbon Edition Sports,ICE,1998,,213,4460,1795,1435,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/3-fastback/carbon-edition-sports,ZigWheels,,,,2725,135,,,,165
+mazda-mazda3,Sedan Carbon Edition,ICE,1998,,213,4660,1795,1440,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/3-sedan/carbon-edition,ZigWheels,,,,2725,135,,,,165
+mg-zs-ev,D,BEV,,,280,4323,1809,1649,5,50.3,,,https://www.zigwheels.co.th/en/new-cars/mg/zs-ev/d,ZigWheels,,Automatic,,2585,161,,,,177
+mg-zs-ev,X,BEV,,,280,4323,1809,1649,5,50.3,,,https://www.zigwheels.co.th/en/new-cars/mg/zs-ev/x,ZigWheels,,Automatic,,2585,161,,,,177
+mg-zs-ev,100th SE,BEV,,,280,4323,1809,1649,5,50.3,,,https://www.zigwheels.co.th/en/new-cars/mg/zs-ev/100th-se,ZigWheels,,Automatic,,2585,161,,,,177
+audi-a5,Coupe 45 TFSI Quattro S Line Edition One,ICE,1984,,370,4673,2029,1371,4,,,,https://www.zigwheels.co.th/en/new-cars/audi/a5/45-tfsi-quattro-s-line-edition-one,ZigWheels,,Automatic,,2764,,465,,,252
+audi-a5,Sportback 40 TFSI S line Edition One,ICE,1984,,320,4733,2029,1386,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/a5-sportback/40-tfsi-s-line-edition-one,ZigWheels,,Automatic,,2824,,480,,,190
+audi-a5,Coupe 40 TFSI S Line Edition One,ICE,1984,,320,4673,2029,1371,4,,,,https://www.zigwheels.co.th/en/new-cars/audi/a5/40-tfsi-s-line-edition-one,ZigWheels,,Automatic,,2764,,465,,,190
+audi-a5,Sportback 45 TFSI Quattro S Line Edition One,ICE,1984,,370,4733,2029,1386,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/a5-sportback/45-tfsi-quattro-s-line-edition-one,ZigWheels,,Automatic,,2824,,480,,,252
+audi-a5,Avant e-Hybrid Quattro Tech Plus,PHEV,1984,,,4829,2099,1458,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/audi/a5-avant/e-hybrid-quattro-tech-plus,ZigWheels,,Automatic,,2892,,361,,,
+audi-a5,Avant e-Hybrid Quattro Tech Pro,PHEV,1984,,,4829,2099,1458,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/audi/a5-avant/e-hybrid-quattro-tech-pro,ZigWheels,,Automatic,,2892,,361,,,
+audi-a5,Sportback e-Hybrid Quattro Tech Plus,PHEV,1984,,,4829,2099,1443,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/audi/a5-sportback/e-hybrid-quattro-tech-plus,ZigWheels,,Automatic,,2892,,331,,,
+audi-a5,Sportback e-Hybrid Quattro Tech Pro,PHEV,1984,,,4829,2099,1443,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/audi/a5-sportback/e-hybrid-quattro-tech-pro,ZigWheels,,Automatic,,2892,,331,,,
+porsche-911,Carrera,ICE,2981,,450,4519,2024,1298,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/carrera,ZigWheels,,Automatic,,2450,,,,,385
+porsche-911,Carrera Cabriolet,ICE,2981,,450,4519,2024,1297,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/carrera-cabriolet,ZigWheels,,Automatic,,2450,,,,,385
+porsche-911,Turbo,ICE,3745,,750,4535,2024,1303,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/turbo,ZigWheels,,Automatic,,2450,,,,,580
+porsche-911,Turbo S PDK,ICE,3745,,800,4535,2024,1303,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/turbo-s-pdk,ZigWheels,,Automatic,,2450,,,,,650
+porsche-911,Turbo Cabriolet,ICE,3745,,750,4535,2024,1302,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/turbo-cabriolet,ZigWheels,,Automatic,,2450,,,,,580
+porsche-911,Turbo S Cabriolet,ICE,3745,,800,4535,2024,1301,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/turbo-s-cabriolet,ZigWheels,,Automatic,,2450,,,,,650
+porsche-911,GT3 RS,ICE,3996,,465,4572,2027,1322,,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/gt3-rs,ZigWheels,,Automatic,,2457,,,,,525
+porsche-911,GT3,ICE,3996,,470,4573,2027,1279,,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/gt3,ZigWheels,,Automatic,,2457,,,,,510
+porsche-911,GT3 with Touring Package,ICE,3996,,470,4573,2027,1279,,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/gt3-with-touring-package,ZigWheels,,Automatic,,2457,,,,,510
+porsche-911,Dakar,ICE,2981,,570,4530,2033,1338,,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/dakar,ZigWheels,,Automatic,,2450,,,,,480
+porsche-911,S/T,ICE,3996,,465,4573,2027,1279,,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/st,ZigWheels,,Automatic,,2457,,,,,525
+porsche-911,Targa 4 GTS,ICE,2981,,570,4533,2024,1299,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/targa-4-gts,ZigWheels,,Automatic,,2450,,,,,480
+porsche-911,Carrera GTS Cabriolet,ICE,2981,,570,4533,2024,1300,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/carrera-gts-cabriolet,ZigWheels,,Automatic,,2450,,,,,480
+porsche-911,Carrera 4 GTS Cabriolet,ICE,2981,,570,4533,2024,1300,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/carrera-4-gts-cabriolet,ZigWheels,,Automatic,,2450,,,,,480
+porsche-911,Carrera GTS,ICE,2981,,570,4533,2024,1301,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/carrera-gts,ZigWheels,,Automatic,,2450,,,,,480
+porsche-911,Carrera 4 GTS,ICE,2981,,570,4533,2024,1301,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/carrera-4-gts,ZigWheels,,Automatic,,2450,,,,,480
+porsche-911,Turbo 50 Years,ICE,3745,,800,4535,2024,,4,,,,https://www.zigwheels.co.th/en/new-cars/porsche/911/turbo-50-years,ZigWheels,,Automatic,,2450,,,,,650
+mercedes-benz-eqe,Saloon 53 4MATIC Plus,BEV,,,950,4863,1940,1685,5,90.5,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/eqe/53-4matic-plus,ZigWheels,,Automatic,,,,430,,,625
+mercedes-benz-eqe,Saloon 300,BEV,,,550,4863,1940,1685,5,89,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/eqe/300,ZigWheels,,Automatic,,,,,10-80% in 32 min,,245
+bmw-x4,xDrive20d M Sport,ICE,1995,,400,4752,1918,1621,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/x4/xdrive20d-m-sport,ZigWheels,,,,,,525,,,193
+chery-tiggo-8,CSH PHEV 2WD Esteem,PHEV,,,,4725,1860,1705,5,18.4,,,https://www.zigwheels.co.th/en/new-cars/chery/tiggo-8-csh/phev-2wd-esteem,ZigWheels,,,2WD,2710,166,494,,,
+chery-tiggo-8,CSH PHEV 4WD Elite,PHEV,,,,4725,1860,1705,5,18.4,,,https://www.zigwheels.co.th/en/new-cars/chery/tiggo-8-csh/phev-4wd-elite,ZigWheels,,,4WD,2710,161,494,,,
+bmw-4-series,Coupe 430i M Sport,ICE,1998,,350,4640,1825,1377,4,,,,https://www.zigwheels.co.th/en/new-cars/bmw/4-series-coupe/430i-m-sport,ZigWheels,,Automatic,,2810,,445,,,252
+bmw-4-series,Convertible 430i M Sport,ICE,1998,,350,4640,1825,1384,4,,,,https://www.zigwheels.co.th/en/new-cars/bmw/4-series-convertible/430i-m-sport,ZigWheels,,Automatic,,,,220,,,255
+bmw-4-series,Coupe 420i M Sport,ICE,1998,,300,4640,1825,1377,4,,,,https://www.zigwheels.co.th/en/new-cars/bmw/4-series-coupe/420i-m-sport,ZigWheels,,Automatic,,2810,,445,,,184
+bmw-4-series,Coupe M440i xDrive,ICE,2993,,500,4794,1887,1394,4,,,,https://www.zigwheels.co.th/en/new-cars/bmw/4-series-coupe/m440i-xdrive,ZigWheels,,Automatic,,,,,,,387
+mg-vs,HEV Model D,HEV,1498,,,4370,1809,1653,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/vs-hev/model-d,ZigWheels,,,,2585,145,,,,
+mg-vs,HEV Model X,HEV,1498,,,4370,1809,1653,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/vs-hev/model-x,ZigWheels,,,,2585,145,,,,
+mg-vs,HEV 100TH SE,HEV,1498,,,4370,1809,1653,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/vs-hev/100th-se,ZigWheels,,,,2585,145,,,,
+lexus-nx,350h,HEV,2487,,,4660,1865,1670,5,,,,https://www.zigwheels.co.th/en/new-cars/lexus/nx/350h,ZigWheels,,CVT,,2690,185,520,,,
+bmw-ix3,50xDrive M Sport,BEV,,,645,4782,1895,1635,5,113.4,,,https://www.zigwheels.co.th/en/new-cars/bmw/ix3/50xdrive-m-sport,ZigWheels,,Automatic,,,,520,,,469
+mg-extender,DC 2.0 DC Grand D 6MT,ICE,1996,,375,5365,1900,1820,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/extender-dc/2-0-dc-grand-d-6mt,ZigWheels,,,2WD,3155,231,,,,161
+mg-extender,DC 2.0 DC Grand X 6AT,ICE,1996,,375,5365,1900,1820,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/extender-dc/2-0-dc-grand-x-6at,ZigWheels,,,2WD,3155,231,,,,161
+mg-extender,DC 2.0 DC Grand 4WD X 6AT,ICE,1996,,375,5365,1900,1850,5,,,,https://www.zigwheels.co.th/en/new-cars/mg/extender-dc/2-0-dc-grand-4wd-x-6at,ZigWheels,,,4WD,3155,183,,,,161
+mg-extender,GC 2.0 GC D 6MT,ICE,1996,,375,5365,1900,1720,2,,,,https://www.zigwheels.co.th/en/new-cars/mg/extender-gc/2-0-gc-d-6mt,ZigWheels,,,2WD,3155,145,,,,161
+mg-extender,GC 2.0L GC Grand D 6MT,ICE,1996,,375,5365,1900,1820,2,,,,https://www.zigwheels.co.th/en/new-cars/mg/extender-gc/2-0l-gc-grand-d-6mt,ZigWheels,,,2WD,3155,231,,,,161
+mg-extender,GC 2.0L GC Grand D 6AT,ICE,1996,,375,5365,1900,1820,2,,,,https://www.zigwheels.co.th/en/new-cars/mg/extender-gc/2-0l-gc-grand-d-6at,ZigWheels,,,2WD,3155,231,,,,161
+mg-extender,GC 2.0L GC Grand X 6MT,ICE,1996,,375,5365,1900,1820,2,,,,https://www.zigwheels.co.th/en/new-cars/mg/extender-gc/2-0l-gc-grand-x-6mt,ZigWheels,,,2WD,3155,231,,,,161
+suzuki-xl7,Hybrid GLX,MHEV,1462,,,4450,1775,1710,7,,,,https://www.zigwheels.co.th/en/new-cars/suzuki/xl7/glx,ZigWheels + hybrid system reference,https://www.suzuki.co.th/upload/brochures/NEW_XL7_HYBRID_BROCHURE.pdf,,,2740,200,,,,
+bmw-x6,xDrive40i M Sport,ICE,2998,,520,4960,2004,1700,5,,,,https://www.zigwheels.co.th/en/new-cars/bmw/x6/xdrive40i-m-sport,ZigWheels,,Automatic,,,,580,,,386
+porsche-taycan,4 Cross Turismo,BEV,,,500,4974,2144,1409,5,93.4,,,https://www.zigwheels.co.th/en/new-cars/porsche/taycan/4-cross-turismo,ZigWheels,,Automatic,,2904,146,,,,380
+porsche-taycan,4S,BEV,,,640,4963,2144,1379,5,79.2,,,https://www.zigwheels.co.th/en/new-cars/porsche/taycan/4s,ZigWheels,,Automatic,,2900,127,,,,435
+porsche-taycan,4S Cross Turismo,BEV,,,650,4974,2144,1409,5,93.4,,,https://www.zigwheels.co.th/en/new-cars/porsche/taycan/4s-cross-turismo,ZigWheels,,Automatic,,2904,146,,,,490
+porsche-taycan,Turbo,BEV,,,850,4963,2144,1381,5,93.4,,,https://www.zigwheels.co.th/en/new-cars/porsche/taycan/turbo,ZigWheels,,Automatic,,2900,128,,,,625
+porsche-taycan,Turbo Cross Turismo,BEV,,,850,4974,2144,1412,5,93.4,,,https://www.zigwheels.co.th/en/new-cars/porsche/taycan/turbo-cross-turismo,ZigWheels,,Automatic,,2904,148,,,,625
+porsche-taycan,Turbo S,BEV,,,1050,4963,2144,1378,5,93.4,,,https://www.zigwheels.co.th/en/new-cars/porsche/taycan/turbo-s,ZigWheels,,Automatic,,2900,126,,,,625
+porsche-taycan,Turbo GT,BEV,,,1240,4968,2144,1378,4,105,,,https://www.zigwheels.co.th/en/new-cars/porsche/taycan/turbo-gt,ZigWheels,,Automatic,,2900,126,,10-80% in 33 min,,789
+porsche-taycan,Turbo GT with Weissach Package,BEV,,,1240,4968,2144,1378,4,105,,,https://www.zigwheels.co.th/en/new-cars/porsche/taycan/turbo-gt-with-weissach-package,ZigWheels,,Automatic,,2900,126,,10-80% in 33 min,,789
+porsche-macan,2.0L,ICE,1984,,400,4726,2097,1621,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/macan/2-0l,ZigWheels,,Automatic,,2807,187,,,,265
+porsche-macan,S,ICE,2894,,520,4726,2097,1621,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/macan/s,ZigWheels,,Automatic,,2807,187,,,,380
+porsche-macan,GTS,ICE,2894,,550,4726,2097,1596,5,,,,https://www.zigwheels.co.th/en/new-cars/porsche/macan/gts,ZigWheels,,Automatic,,2807,187,,,,440
+porsche-macan,4 Electric,BEV,,,650,4784,2152,1622,5,100,,,https://www.zigwheels.co.th/en/new-cars/porsche/macan/4-electric,ZigWheels,,Automatic,,2893,,,10-80% in 33 min,,387
+porsche-macan,4S Electric,BEV,,,820,4784,2152,1622,5,100,,,https://www.zigwheels.co.th/en/new-cars/porsche/macan/4s-electric,ZigWheels,,Automatic,,2893,,,10-80% in 33 min,,448
+porsche-macan,Turbo Electric,BEV,,,1130,4784,2152,1621,5,100,,,https://www.zigwheels.co.th/en/new-cars/porsche/macan/turbo-electric,ZigWheels,,Automatic,,2893,,,10-80% in 33 min,,584
+subaru-forester,2.0i-L Eyesight,ICE,1995,,196,4625,1815,1730,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/forester/2-0i-l-eyesight,ZigWheels,,CVT,AWD,2670,220,,,,156
+subaru-forester,2.0i-S Eyesight,ICE,1998,,196,4625,1815,1730,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/forester/2-0i-s-eyesight,ZigWheels,,CVT,AWD,2670,220,,,,156
+subaru-forester,GT,ICE,1998,,196,4625,1815,1730,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/forester/gt,ZigWheels,,CVT,AWD,2670,220,,,,156
+subaru-forester,GT Lite,ICE,1998,,196,4625,1815,1730,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/forester/gt-lite,ZigWheels,,CVT,AWD,2670,220,,,,156
+subaru-forester,GT Wild Lite,ICE,1998,,196,4625,1815,1730,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/forester/gt-wild-lite,ZigWheels,,CVT,AWD,2670,220,,,,156
+subaru-forester,GT Wild,ICE,1998,,196,4625,1815,1730,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/forester/gt-wild,ZigWheels,,CVT,AWD,2670,220,,,,156
+mercedes-benz-eqs-suv,450 4MATIC AMG Dynamic,BEV,,,800,5136,1965,1718,5,118,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/eqs-suv/450-4matic-amg-dynamic,ZigWheels,,Automatic,,3210,,645,10-80% in 31 min,,360
+mercedes-benz-eqs-suv,500 4MATIC AMG Dynamic,BEV,,,828,5136,1965,1718,5,118,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/eqs-suv/500-4matic-amg-dynamic,ZigWheels,,Automatic,,3210,,645,10-80% in 31 min,,449
+toyota-gr86,2.4L,ICE,2387,,250,4265,1775,1310,4,,,,https://www.zigwheels.co.th/en/new-cars/toyota/gr86/2-4l,ZigWheels,,Automatic,,2575,130,,,,237
+wuling-air-ev,Standard Range,BEV,,,110,2974,1505,1631,4,17.3,,,https://www.zigwheels.co.th/en/new-cars/wuling/air-ev/standard-range,ZigWheels,,Automatic,RWD,2010,,,30-80% in 45 min,,41
+wuling-air-ev,Long Range,BEV,,,110,2974,1505,1631,4,26.7,,,https://www.zigwheels.co.th/en/new-cars/wuling/air-ev/long-range,ZigWheels,,Automatic,RWD,2010,,,30-80% in 45 min,,41
+bmw-x7,xDrive40d M Sport,ICE,2993,,700,5151,2000,1805,6,,,,https://www.zigwheels.co.th/en/new-cars/bmw/x7/xdrive40d-m-sport,ZigWheels,,Automatic,,,,750,,,340
+bmw-7-series,Sedan 740d M Sport,ICE,2993,,650,5391,1950,1544,4,,,,https://www.zigwheels.co.th/en/new-cars/bmw/7-series-sedan/740d-m-sport,ZigWheels,,Automatic,,,,,,,286
+honda-civic-type-r,2.0L VTEC Turbo,ICE,1996,,420,4593,1890,1407,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/civic-type-r/2-0l-vtec-turbo,ZigWheels,,,,2734,121,,,,320
+subaru-xv,2.0i-P,ICE,1995,,196,4485,1800,1615,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/xv/2-0i-p,ZigWheels,,CVT,,2665,220,345,,,156
+mg-im5,IM5 Premium Long Range RWD,BEV,,300,500,4931,1960,1474,,100,860,NEDC,https://www.headlightmag.com/official-price-mg-im-5-long-range-rwd/,Headlightmag,,,,2950,,,,,
+mercedes-benz-cla,CLA 250+ with EQ Technology,BEV,,200,335,4751,1820,1437,,85,792,WLTP,https://www.headlightmag.com/official-price-mercedes-benz-cla-250-electric/,Headlightmag,,,,2790,,,,,
+byd-seal-6,Seal 6 Standard,BEV,,95,220,4720,1860,1495,,46.08,410,NEDC,https://www.headlightmag.com/official-price-byd-seal-6-2026/,Headlightmag,,,,2820,165,,,,
+byd-seal-6,Seal 6 Dynamic,BEV,,95,220,4720,1860,1495,,56.64,480,NEDC,https://www.headlightmag.com/official-price-byd-seal-6-2026/,Headlightmag,,,,2820,165,,,,
+byd-seal-6,Seal 6 Premium,BEV,,160,330,4720,1860,1495,,56.64,480,NEDC,https://www.headlightmag.com/official-price-byd-seal-6-2026/,Headlightmag,,,,2820,165,,,,
+lexus-rx,RX 350h Luxury AWD,HEV,2487,,,4890,,1695,,,,,https://www.headlightmag.com/2023-11-29-official-price-lexus-rs-500h-f-sport-thailand/,Headlightmag,,,,2850,195,,,4 yr / unlimited km,
+lexus-rx,RX 350h Premium AWD,HEV,2487,,,4890,,1695,,,,,https://www.headlightmag.com/2023-11-29-official-price-lexus-rs-500h-f-sport-thailand/,Headlightmag,,,,2850,195,,,4 yr / unlimited km,
+lexus-rx,RX 500h F SPORT Performance,HEV,2393,,,4890,,1695,,,,,https://www.headlightmag.com/2023-11-29-official-price-lexus-rs-500h-f-sport-thailand/,Headlightmag,,,,2850,195,,,4 yr / unlimited km,
+foton-eview-connect,eView Connect i7,BEV,,,,,,,,50.23,274,NEDC,https://autolifethailand.tv/cp-foton-eview-connect-launch-in-thailand/,AutoLife Thailand,,,,,,,,,
+foton-eview-connect,eView Connect i8,BEV,,,,,,,,66.67,371,NEDC,https://autolifethailand.tv/cp-foton-eview-connect-launch-in-thailand/,AutoLife Thailand,,,,,,,,,
+foton-eview-connect,eView Connect i9,BEV,,,,,,,,66.67,371,NEDC,https://autolifethailand.tv/cp-foton-eview-connect-launch-in-thailand/,AutoLife Thailand,,,,,,,,,
+icaur-v27,V27 REEV PRIDE 2WD,REEV,,,,5045,1976,1894,,20.47,,,https://autolifethailand.tv/official-price-icaur-v27-reev-chery-d-suv-thailand/,AutoLife Thailand,,,,2900,224,,,,
+icaur-v27,V27 REEV PRIME 2WD,REEV,,,,5045,1976,1894,,34.31,,,https://autolifethailand.tv/official-price-icaur-v27-reev-chery-d-suv-thailand/,AutoLife Thailand,,,,2900,224,,,,
+volvo-es90,ES90 Ultra Single Motor Extended Range,BEV,,245,480,5000,1942,1546,,92,755,NEDC,https://www.headlightmag.com/official-price-volvo-es90/,Headlightmag,,,,3102,190,,,3 yr / 100000 km,
+kia-sorento,Sorento Premium Plus PHEV,PHEV,1598,,,4810,1900,1700,,13.8,66,NEDC,https://www.headlightmag.com/2024-05-20-picture-specs-kia-sorento-premium-plus-phev/,Headlightmag,,,,2815,174,,,7 yr / 150000 km,
+mercedes-benz-cls,CLS 220d AMG Premium,ICE,1950,,400,4996,1896,1436,,,,,https://www.headlightmag.com/2024-01-10-picture-specs-mercedes-benz-cls-220d-amg-premium-2/,Headlightmag,,,,2939,,,,,
+volvo-ex30,EX30 Cross Country Ultra Twin Motor Performance,BEV,,,543,4233,1838,1567,,69,427,WLTP,https://www.headlightmag.com/official-price-volvo-ex30-cross-country/,Headlightmag,,,,2650,190,,,3 yr / 100000 km,
+honda-e-n1,e:N1,BEV,,150,310,4387,1790,1584,,68.8,500,NEDC,https://www.headlightmag.com/official-price-honda-en1-cbu-2025/,Headlightmag,,,,2607,142,,,,
+kia-pv5,PV5 Cargo Standard Range,BEV,,89.4,250,4695,1895,1899,,51.5,384,NEDC,https://www.headlightmag.com/official-price-kia-pv5-cargo/,Headlightmag,,,,2995,143,,,7 yr / 150000 km,
+geely-starray-em-r,Starray EM-R Pro,REEV,,,,4740,,1685,,18.4,104.8,NEDC,https://www.headlightmag.com/official-price-geely-starray-em-r-reev/,Headlightmag,,,,2755,172,,,,
+geely-starray-em-r,Starray EM-R Max,REEV,,,,4740,,1685,,18.4,104.8,NEDC,https://www.headlightmag.com/official-price-geely-starray-em-r-reev/,Headlightmag,,,,2755,172,,,,
+gwm-wey-g9,Hi4,PHEV,,,,5050,1985,1900,,44.28,170,NEDC,https://autolifethailand.tv/official-price-gwm-wey-g9-hi4-phev-thailand/,AutoLife Thailand,,,,3085,155,,,5 yr / 150000 km,
+deepal-l07,L07,BEV,,190,320,4820,1890,1480,,66.8,540,NEDC,https://www.headlightmag.com/2023-11-29-official-price-deepal-l07-thailand/,Headlightmag,,,,2900,150,,,,
+mazda-cx-6e,Premium,BEV,,190,290,4850,1935,1620,,77.9,555,NEDC,https://www.headlightmag.com/official-price-mazda-cx-6e/,Headlightmag,,,,2902,160,,,,
+mazda-cx-6e,Premium Sports,BEV,,190,290,4850,1935,1620,,77.9,524,NEDC,https://www.headlightmag.com/official-price-mazda-cx-6e/,Headlightmag,,,,2902,160,,,,
+bmw-i7,i7 50 xDrive M Sport,BEV,,335,660,,,,,118.1,692,NEDC,https://www.headlightmag.com/official-price-bmw-7-series-i7-lci/,Headlightmag,,,,,,,,,
+bmw-i7,i7 50 xDrive M Sport Two-tone,BEV,,335,660,,,,,118.1,692,NEDC,https://www.headlightmag.com/official-price-bmw-7-series-i7-lci/,Headlightmag,,,,,,,,,
+bmw-x5,X5 xDrive30d M Sport,ICE,2993,,670,4935,2004,1765,,,,,https://www.headlightmag.com/2023-09-01-official-price-bmw-x5-lci-30d-50e-xdrive/,Headlightmag,,,,2975,,,,,
+bmw-x5,X5 xDrive50e M Sport,PHEV,2998,,,4935,2004,1765,,24.0,,,https://www.headlightmag.com/2023-09-01-official-price-bmw-x5-lci-30d-50e-xdrive/,Headlightmag,,,,2975,,,,,
+gac-m8,GAC M8 PHEV,PHEV,,,,5212,1893,1823,,25.57,120,NEDC,https://www.headlightmag.com/official-price-gac-m8-phev/,Headlightmag,,,,3070,120,,,,
+honda-e-n2,e:N2,BEV,,150,310,4788,1838,1570,,68.8,530,NEDC,https://www.headlightmag.com/official-price-honda-en2/,Headlightmag,,,,2733,142,,,,
+leapmotor-c10,Leapmotor C10,BEV,,160,320,4739,1900,1680,,69.9,424,WLTP,https://www.headlightmag.com/official-price-leapmotor-c10/,Headlightmag,,,,2825,190,,,,
+mitsubishi-pajero,Pajero GLS 2.4 8AT 4×2,ICE,2442,,480,4920,1925,1900,,,,,https://www.headlightmag.com/official-price-mitsubishi-pajero/,Headlightmag,,,,2870,219,,,5 yr / 100000 km,
+mitsubishi-pajero,Pajero GSR 2.4 8AT 4×2,ICE,2442,,480,4920,1925,1910,,,,,https://www.headlightmag.com/official-price-mitsubishi-pajero/,Headlightmag,,,,2870,228,,,5 yr / 100000 km,
+mitsubishi-pajero,Pajero Super Exceed 2.4 8AT 4×4,ICE,2442,,480,4920,1925,1910,,,,,https://www.headlightmag.com/official-price-mitsubishi-pajero/,Headlightmag,,,,2870,228,,,5 yr / 100000 km,
+byd-t3,T3,BEV,,,,,,,,44.9,,,https://www.bydsuscobeyond.com/filesdirectserver/itp1/z_itp_13082023hglw/BYD-T3-Brochure-THz-z1530377244548.pdf#page=1,BYD T3 brochure,,,,,,,,,
+mercedes-benz-s-class,S 350 d 4MATIC,ICE,2989,,650,5289,,1503,5,,,,https://www.grandprix.co.th/car-specs-mercedes-benz-s-class-2026/,Grand Prix,,,,,,,,,
+mercedes-benz-s-class,S 580 e 4MATIC plug-in hybrid,PHEV,2998,,,5289,,1503,5,21.96,103,WLTP,https://www.grandprix.co.th/car-specs-mercedes-benz-s-class-2026/,Grand Prix,,,,,,,,,
+maxus-edeliver-5,eDeliver 5 L2H1/L2H2,BEV,,,,,,,,64,,,https://www.evantemaxus.com/product/edeliver-5/,Evante Maxus,,,,,,,,,
+toyota-land-cruiser-250,2.8 Diesel (Japan / import reference),ICE,2754,,500,4925,1980,1935,,,,,https://www.headlightmag.com/2024-07-12-toyota-land-cruiser-250-to-launch-in-thailand-this-year/,"Headlightmag (Japan, import reference)",,,,2850,225,,,,
+aion-es,ES,BEV,,,225,4810,1880,1545,5,55.2,,,https://www.zigwheels.co.th/en/new-cars/aion/es/es,ZigWheels,,Automatic,,2750,120,450,,,
+denza-d9,NEW DENZA D9 Extended,BEV,,340,,5250,1960,1900,,115,730,NEDC,https://www.headlightmag.com/official-price-denza-d9-my2026/,Headlightmag,,,,3110,140,,,,
+denza-d9,NEW DENZA D9 Performance AWD,BEV,,,,5250,1960,1900,,115,650,NEDC,https://www.headlightmag.com/official-price-denza-d9-my2026/,Headlightmag,,,,3110,140,,,,
+mg-s5,NEW MGS5 EV PLUS รุ่น D+,BEV,,125,250,4476,1849,1621,,50,416,NEDC,https://www.headlightmag.com/official-price-mg-s5-ev-plus/,Headlightmag,,,,2730,,,,,
+mg-s5,NEW MGS5 EV PLUS รุ่น X+,BEV,,125,250,4476,1849,1621,,50,416,NEDC,https://www.headlightmag.com/official-price-mg-s5-ev-plus/,Headlightmag,,,,2730,,,,,
+mg-s5,NEW MGS5 EV PLUS รุ่น V+,BEV,,180,350,4476,1849,1621,,62.2,550,NEDC,https://www.headlightmag.com/official-price-mg-s5-ev-plus/,Headlightmag,,,,2730,,,,,
+mini-cooper,ALL-ELECTRIC MINI COOPER SE - HIGHTRIM,BEV,,160,330,3858,1756,1460,,54.2,402,WLTP,https://www.headlightmag.com/official-price-mini-cooper-se-my2025-hightrim/,Headlightmag,,,,2526,,,,,
+toyota-alphard,Alphard HEV Smart,HEV,2487,,,,,,,,,,https://www.headlightmag.com/official-price-toyota-alphard-vellfire-my2026/,Headlightmag,,,,,,,,,
+toyota-alphard,Alphard HEV Premium,HEV,2487,,,,,,,,,,https://www.headlightmag.com/official-price-toyota-alphard-vellfire-my2026/,Headlightmag,,,,,,,,,
+toyota-alphard,Alphard HEV Premium Luxury,HEV,2487,,,,,,,,,,https://www.headlightmag.com/official-price-toyota-alphard-vellfire-my2026/,Headlightmag,,,,,,,,,
+mazda-cx-30,2.0 PRIME,ICE,1998,,213,,,,,,,,https://www.headlightmag.com/official-price-mazda-cx-30-essential-my2025/,Headlightmag,,,,,,,,,
+mazda-cx-30,2.0 ULTRA,ICE,1998,,213,,,,,,,,https://www.headlightmag.com/official-price-mazda-cx-30-essential-my2025/,Headlightmag,,,,,,,,,
+mazda-cx-30,2.0 SIGNATURE,ICE,1998,,213,,,,,,,,https://www.headlightmag.com/official-price-mazda-cx-30-essential-my2025/,Headlightmag,,,,,,,,,
+ford-ranger-raptor,Ranger Double Cab Raptor 3.0L V6 Twin-Turbo EcoBoost 4WD 10AT (Extra Pack) (MY2025),ICE,,,583,5360,2028,1926,,,,,https://www.headlightmag.com/official-price-ford-ranger-raptor-v6-extra-pack/,Headlightmag,,,,3270,272,,,,
+byd-atto-3,Extended,BEV,,150,310,4455,1875,1615,5,60.48,480,NEDC,https://www.reverautomotive.com/en/model/newatto3/overview,BYD Rever (unladen clearance),,,,2720,175,440,,,
+byd-atto-3,Premium,BEV,,150,310,4455,1875,1615,5,50.25,410,NEDC,https://www.reverautomotive.com/en/model/newatto3/overview,BYD Rever (unladen clearance),,,,2720,175,440,,,
+byd-sealion-6,Extended,PHEV,,,,4775,1890,1670,,26.6,150,NEDC,https://www.reverautomotive.com/model/sealion6_dm-i/overview,BYD Rever (unladen clearance),,,,2765,180,425,,,
+byd-sealion-6,Premium,PHEV,,,,4775,1890,1670,,18.3,104,NEDC,https://www.reverautomotive.com/model/sealion6_dm-i/overview,BYD Rever (unladen clearance),,,,2765,180,425,,,
+byd-sealion-6,Dynamic,PHEV,,,,4775,1890,1670,,18.3,104,NEDC,https://www.reverautomotive.com/model/sealion6_dm-i/overview,BYD Rever (unladen clearance),,,,2765,180,425,,,
+xpeng-g6,RWD Standard Range,BEV,,,440,4753,1920,1650,,66,435,WLTP,https://www.headlightmag.com/2024-08-21-official-price-xpeng-g6/,Headlightmag,,,,2890,,,,,
+jeep-wrangler,Wrangler Rubicon (2 Doors),ICE,1995,,400,4334,1892,1841,,,,,https://www.jeep.co.th/content/dam/cross-regional/asean/jeep/en_th/specs_wrangler_2023/th/,Jeep Thailand,,,,2459,,,,3 yr / 100000 km,
+jeep-wrangler,Wrangler Rubicon (4 Doors),ICE,1995,,400,4882,1894,1825,,,,,https://www.jeep.co.th/content/dam/cross-regional/asean/jeep/en_th/specs_wrangler_2023/th/,Jeep Thailand,,,,3007,,,,3 yr / 100000 km,
+deepal-s05,S05 REEV / DEEPAL S05 REEV,REEV,,,,4620,1900,1600,5,27.28,170,NEDC,https://www.changan.co.th/th/deepal/s05-reev-th/specification/,Changan Thailand,,,RWD,2880,169,,30-80% in 20 min,,
+deepal-s05,S05 / DEEPAL S05,BEV,,175,320,4620,1900,1600,5,56.1,470,NEDC,https://www.changan.co.th/th/deepal/s05-th/specification/,Changan Thailand,,,RWD,2880,169,,30-80% in 15 min,,
+deepal-s07,DEEPAL NEW S07,BEV,,190,320,4750,1930,1625,5,68.8,485,NEDC,https://www.changan.co.th/th/deepal/s07-th/specification/,Changan Thailand,,,RWD,2900,165,,30-80% in 15 min,,
+mercedes-benz-c-class,C 220 d,ICE,1993,,440,,1820,,5,,,,https://www.siamcar.com/directory/mercedes-benz/c-class,SiamCar,,,RWD,2865,,,,,200
+mercedes-benz-glc,GLC 350 e 4MATIC plug-in hybrid,PHEV,1999,,,4721,1918,1631,5,31.2,,,https://www.siamcar.com/directory/mercedes-benz/glc-class,SiamCar,,,AWD,2888,,,,,313
+tesla-model-y,Model Y Premium ขับเคลื่อนล้อหลังรุ่น Long Range,BEV,,,,4790,,1624,,84.7,691,WLTP,https://autolifethailand.tv/official-price-tesla-model-y-juniper-my2026-motor-show/,AutoLife Thailand,,,RWD,2890,,,,,
+aston-martin-vantage,Coupe,ICE,3999,,800,4495,1980,1275,2,,,,https://www.zigwheels.co.th/en/new-cars/aston-martin/v8-vantage/coupe,ZigWheels,,,,2705,94,,,,670
+aston-martin-vantage,Roadster,ICE,3999,,800,4495,1980,1275,2,,,,https://www.zigwheels.co.th/en/new-cars/aston-martin/v8-vantage/roadster,ZigWheels,,,,2705,94,,,,670
+audi-a4,40 TFSI S Line Icon Black,ICE,1984,,320,4726,2022,1427,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/a4/40-tfsi-s-line-icon-black,ZigWheels,,Automatic,,2820,,480,,,190
+audi-tt,Final Icon Black,ICE,1984,,380,4199,1966,1343,4,,,,https://www.zigwheels.co.th/en/new-cars/audi/tt/final-icon-black,ZigWheels,,Automatic,,2505,,305,,,245
+bmw-z4,M40i,ICE,2998,,500,4234,1864,1304,2,,,,https://www.zigwheels.co.th/en/new-cars/bmw/z4-roadster/m40i,ZigWheels,,,,2470,,281,,,340
+bmw-z4,Roadster sDrive30i M Sport,ICE,1998,,400,4234,1864,1304,2,,,,https://www.zigwheels.co.th/en/new-cars/bmw/z4-roadster/sdrive30i-m-sport,ZigWheels,,,,2470,,281,,,258
+lexus-is,300h,HEV,2494,,,4665,1810,1430,5,,,,https://www.zigwheels.co.th/en/new-cars/lexus/is/300h,ZigWheels,,,,2800,,450,,,
+lexus-is,300 F SPORT,ICE,2500,,252,4665,1810,1430,5,,,,https://www.zigwheels.co.th/en/new-cars/lexus/is/300-f-sport,ZigWheels,,,,2800,,480,,,205
+maserati-ghibli,Trofeo,ICE,3799,,500,4971,2128,1461,5,,,,https://www.zigwheels.co.th/en/new-cars/maserati/ghibli/trofeo,ZigWheels,,Automatic,,2998,,500,,,588
+maserati-ghibli,Modena,ICE,2979,,570,4971,2128,1461,5,,,,https://www.zigwheels.co.th/en/new-cars/maserati/ghibli/modena,ZigWheels,,Automatic,,2998,,500,,,355
+maserati-ghibli,Modena S,ICE,2979,,550,4971,2128,1461,5,,,,https://www.zigwheels.co.th/en/new-cars/maserati/ghibli/modena-s,ZigWheels,,Automatic,,2998,,500,,,355
+maserati-ghibli,S Q4,ICE,2979,,580,4971,2128,1461,5,,,,https://www.zigwheels.co.th/en/new-cars/maserati/ghibli/s-q4,ZigWheels,,Automatic,,2998,,500,,,355
+porsche-718,Cayman,ICE,2706,,280,4374,1978,1282,2,,,,https://www.zigwheels.co.th/en/new-cars/porsche/718/cayman,ZigWheels,,,,2475,,280,,,265
+rolls-royce-phantom,Extended Wheelbase,ICE,6749,,1000,5982,2018,1656,4,,,,https://www.zigwheels.co.th/en/new-cars/rolls-royce/phantom/extended-wheelbase,ZigWheels,,Automatic,,3772,,530,,,544
+rolls-royce-ghost,Series II,ICE,6749,,1000,5545,1998,1573,4,,,,https://www.zigwheels.co.th/en/new-cars/rolls-royce/ghost/series-ii,ZigWheels,,Automatic,,3295,,464,,,544
+rolls-royce-ghost,Series II Extended Wheelbase,ICE,6749,,1000,5715,1998,1574,4,,,,https://www.zigwheels.co.th/en/new-cars/rolls-royce/ghost/series-ii-extended-wheelbase,ZigWheels,,Automatic,,3465,,500,,,544
+bentley-flying-spur,4.0L,PHEV,3998,,,5316,2187,1474,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/bentley/flying-spur/4-0l,ZigWheels,,Automatic,,3194,,,,,
+bentley-continental-gt,4.0L,PHEV,3998,,,4895,2187,1397,4,25.9,,,https://www.zigwheels.co.th/en/new-cars/bentley/continental-gt/4-0l,ZigWheels,,,,2851,,,,,
+porsche-718,Cayman S,ICE,3436,,360,4374,1978,1282,2,,,,https://www.zigwheels.co.th/en/new-cars/porsche/718/cayman-s,ZigWheels,,,,2475,,280,,,315
+porsche-718,Boxster GTS 4.0,ICE,3436,,370,4404,1978,1273,2,,,,https://www.zigwheels.co.th/en/new-cars/porsche/718/boxter-gts-4-0,ZigWheels,,,,2475,,280,,,330
+porsche-718,Cayman GTS 4.0,ICE,3436,,370,4404,1978,1273,2,,,,https://www.zigwheels.co.th/en/new-cars/porsche/718/cayman-gts-4-0,ZigWheels,,,,2475,,280,,,330
+nissan-terra,2.3 E 2WD 7AT,ICE,2298,,450,4890,1865,1865,7,,,,https://www.zigwheels.co.th/en/new-cars/nissan/terra/2-3-e-2wd-7at,ZigWheels,,,2WD,2850,225,,,,190
+nissan-terra,2.3 VL 2WD 7AT,ICE,2298,,450,4890,1865,1865,7,,,,https://www.zigwheels.co.th/en/new-cars/nissan/terra/2-3-vl-2wd-7at,ZigWheels,,,2WD,2850,225,,,,190
+nissan-terra,2.3 VL 4WD 7AT,ICE,2298,,450,4890,1865,1865,7,,,,https://www.zigwheels.co.th/en/new-cars/nissan/terra/2-3-vl-4wd-7at,ZigWheels,,,4WD,2850,225,,,,190
+lexus-es,300h,HEV,2487,,,4975,1865,1445,5,,,,https://www.zigwheels.co.th/en/new-cars/lexus/es/300h,ZigWheels,,CVT,,2870,,473,,,
+subaru-outback,2.5i-T EyeSight,ICE,2498,,235,4870,1875,1675,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/outback/2-5i-t-eyesight,ZigWheels,,CVT,,2745,,559,,,186
+toyota-gr-supra,3.0L,ICE,2998,,500,4379,1854,1299,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/gr-supra/3-0l,ZigWheels,,Automatic,,2470,119,,,,387
+bentley-bentayga,V8,ICE,3998,,770,5125,2222,1728,5,,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/v8,ZigWheels,,Automatic,,2995,,,,,542
+peugeot-3008,Allure,ICE,1598,,240,4510,1850,1662,5,,,,https://www.zigwheels.co.th/en/new-cars/peugeot/3008/allure,ZigWheels,,Automatic,,2730,,,,,167
+peugeot-5008,Allure,ICE,1598,,240,4670,1855,1655,7,,,,https://www.zigwheels.co.th/en/new-cars/peugeot/5008/allure,ZigWheels,,,,2840,,,,,167
+audi-q3,35 TFSI S line,ICE,1395,,250,4484,1849,1616,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/q3/35-tfsi-s-line,ZigWheels,,,2WD,2680,,,,,150
+audi-e-tron-gt,Quattro Performance,BEV,,,630,4989,2158,1413,5,83.7,,,https://www.zigwheels.co.th/en/new-cars/audi/e-tron-gt-quattro/quattro-performance,ZigWheels,,Automatic,AWD,2898,,,,,483
+honda-br-v,E,ICE,1498,,145,4490,1780,1685,7,,,,https://www.zigwheels.co.th/en/new-cars/honda/br-v/e,ZigWheels,,,2WD,2695,209,,,,121
+honda-br-v,EL,ICE,1498,,145,4490,1780,1685,7,,,,https://www.zigwheels.co.th/en/new-cars/honda/br-v/el,ZigWheels,,,2WD,2695,209,,,,121
+nissan-gt-r,T-Spec,ICE,3799,,632,4710,1895,1370,4,,,,https://www.zigwheels.co.th/en/new-cars/nissan/gt-r/t-spec,ZigWheels,,,,2780,110,315,,,555
+honda-wr-v,SV,ICE,1498,,145,4060,1780,1608,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/wr-v/sv,ZigWheels,,,2WD,2481,220,,,,121
+honda-wr-v,RS,ICE,1498,,145,4060,1780,1608,5,,,,https://www.zigwheels.co.th/en/new-cars/honda/wr-v/rs,ZigWheels,,,2WD,2481,220,,,,121
+audi-q8-e-tron,50 Quattro,BEV,,,664,4915,1937,1633,5,95,,,https://www.zigwheels.co.th/en/new-cars/audi/q8-e-tron/50-quattro,ZigWheels,,Automatic,AWD,2928,,,,,313
+audi-q8-e-tron,55 Quattro Black Edition,BEV,,,664,4915,1937,1633,5,114,,,https://www.zigwheels.co.th/en/new-cars/audi/q8-e-tron/55-quattro-black-edition,ZigWheels,,Automatic,AWD,2928,,,,,360
+audi-rs3,Sportback Quattro,ICE,2480,,500,4389,1984,1436,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/rs-3-sportback/quattro,ZigWheels,,Automatic,AWD,2631,,,,,400
+audi-rs-q3,Sportback Quattro,ICE,2480,,480,4507,1851,1557,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/rs-q3-sportback/quattro,ZigWheels,,Automatic,AWD,2680,,,,,400
+audi-s3,Sportback Quattro,ICE,1984,,400,4351,1984,1438,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/s3-sportback/quattro,ZigWheels,,Automatic,,2630,,325,,,294
+audi-a6,Sedan 40 TFSI S line,ICE,1984,,320,4939,2110,1457,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/a6-sedan/40-tfsi-s-line,ZigWheels,,Automatic,FWD,2924,,530,,,190
+audi-rs6,Avant Quattro Performance,ICE,3996,,850,4995,2120,1460,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/rs-6-avant/quattro-performance,ZigWheels,,Automatic,,2929,,548,,,639
+audi-rs7,Sportback Quattro Performance,ICE,3996,,850,5009,2118,1424,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/rs-7-sportback/quattro-performance,ZigWheels,,Automatic,,2930,,523,,,639
+audi-rs-q8,Quattro,ICE,3996,,800,5012,2190,1694,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/rs-q8/quattro,ZigWheels,,Automatic,AWD,2998,,605,,,608
+audi-tt-rs,Coupe Quattro,ICE,2480,,480,4201,1966,1344,4,,,,https://www.zigwheels.co.th/en/new-cars/audi/tt-rs-coupe/quattro,ZigWheels,,Automatic,,2505,,305,,,406
+bmw-xm,50e,PHEV,2998,,,5110,2005,1755,5,29.5,,,https://www.zigwheels.co.th/en/new-cars/bmw/xm/50e,ZigWheels,,Automatic,,,,527,,,
+bmw-xm,50e Shadow Line,PHEV,2998,,,5110,2005,1755,5,29.5,,,https://www.zigwheels.co.th/en/new-cars/bmw/xm/50e-shadow-line,ZigWheels,,Automatic,,,,527,,,
+peugeot-408,GT,PHEV,1598,,,4687,1848,1478,5,12.4,,,https://www.zigwheels.co.th/en/new-cars/peugeot/408/gt,ZigWheels,,,,2787,,,,,
+land-rover-defender,90 3.0 AWD X-Dynamic SE Plus,ICE,2997,,570,4583,2008,1974,5,,,,https://www.zigwheels.co.th/en/new-cars/land-rover/defender-90/3-0-awd-x-dynamic-se-plus,ZigWheels,,Automatic,,,,,,,249
+land-rover-defender,110 3.0 AWD X-Dynamic SE Plus,ICE,2997,,570,5018,2008,1972,7,,,,https://www.zigwheels.co.th/en/new-cars/land-rover/defender-110/3-0-awd-x-dynamic-se-plus,ZigWheels,,Automatic,,,,,,,249
+land-rover-defender,130 3.0 AWD LWB HSE,ICE,2997,,650,5398,1996,1970,8,,,,https://www.zigwheels.co.th/en/new-cars/land-rover/defender-130/3-0-awd-lwb-hse,ZigWheels,,Automatic,,,,,,,300
+peugeot-2008,Allure,ICE,1199,,230,4300,1770,1555,5,,,,https://www.zigwheels.co.th/en/new-cars/peugeot/2008/allure,ZigWheels,,Automatic,,2605,,,,,129
+lexus-rz,450e Premium,BEV,,,574,4805,1895,1635,5,71.4,,,https://www.zigwheels.co.th/en/new-cars/lexus/rz/450e-premium,ZigWheels,,Automatic,AWD,2850,,,,,313
+lexus-rz,450e Luxury,BEV,,,574,4805,1895,1635,5,71.4,,,https://www.zigwheels.co.th/en/new-cars/lexus/rz/450e-luxury,ZigWheels,,Automatic,AWD,2850,,,,,313
+lotus-eletre,S,BEV,,,710,5103,2231,1630,5,112,,,https://www.zigwheels.co.th/en/new-cars/lotus/eletre/s,ZigWheels,,Automatic,RWD,3019,,,10-80% in 20 min,,603
+lotus-eletre,R,BEV,,,985,5103,2231,1630,5,112,,,https://www.zigwheels.co.th/en/new-cars/lotus/eletre/r,ZigWheels,,Automatic,AWD,3019,,,10-80% in 20 min,,905
+lotus-emira,First Edition,ICE,1999,,430,4412,1895,1225,2,,,,https://www.zigwheels.co.th/en/new-cars/lotus/emira/first-edition,ZigWheels,,,,2575,,,,,365
+lotus-emira,V6 First Edition,ICE,3499,,420,4412,1895,1225,2,,,,https://www.zigwheels.co.th/en/new-cars/lotus/emira/v6-first-edition,ZigWheels,,,,2575,,,,,405
+lotus-emeya,S,BEV,,,710,5139,2005,1464,5,102,,,https://www.zigwheels.co.th/en/new-cars/lotus/emeya/s,ZigWheels,,Automatic,RWD,3069,,,10-80% in 18 min,,603
+mclaren-750s,4.0L,ICE,3998,,800,4543,1930,1196,2,,,,https://www.zigwheels.co.th/en/new-cars/mclaren/750s/4-0l,ZigWheels,,Automatic,,,,210,,,740
+mclaren-gt,4.0L,ICE,3998,,630,4683,2095,1213,2,,,,https://www.zigwheels.co.th/en/new-cars/mclaren/gt/4-0l,ZigWheels,,Automatic,,2675,,420,,,612
+mercedes-benz-maybach-gls,600,ICE,3982,,730,5205,2134,1839,5,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/maybach-gls-class/600,ZigWheels,,Automatic,,,,,,,557
+land-rover-range-rover,3.0 AWD SE SWB Plus,PHEV,2996,,,5052,2047,1870,5,38.2,,,https://www.zigwheels.co.th/en/new-cars/land-rover/range-rover/3-0-awd-se-swb-plus,ZigWheels,,Automatic,,2997,219,,,,
+land-rover-range-rover,3.0 AWD SE LWB Plus,PHEV,2996,,,5252,2047,1870,5,38.2,,,https://www.zigwheels.co.th/en/new-cars/land-rover/range-rover/3-0-awd-se-lwb-plus,ZigWheels,,Automatic,,3197,219,,,,
+land-rover-range-rover,3.0 AWD HSE LWB Plus,PHEV,2996,,,5252,2047,1870,5,38.2,,,https://www.zigwheels.co.th/en/new-cars/land-rover/range-rover/3-0-awd-hse-lwb-plus,ZigWheels,,Automatic,,3197,219,,,,
+land-rover-range-rover,3.0 AWD Autobiography LWB Plus,PHEV,2997,,,5252,2047,1870,5,38.2,,,https://www.zigwheels.co.th/en/new-cars/land-rover/range-rover/3-0-awd-autobiography-lwb-plus,ZigWheels,,Automatic,,3197,219,,,,
+land-rover-range-rover,3.0 AWD Autobiography LWB Plus Diesel,ICE,2997,,700,5252,2047,1870,5,,,,https://www.zigwheels.co.th/en/new-cars/land-rover/range-rover/3-0-awd-autobiography-lwb-plus-diesel,ZigWheels,,Automatic,,3197,219,,,,350
+land-rover-range-rover-sport,3.0 AWD Dynamic SE Plus,PHEV,2996,,,4946,2047,1820,5,38.2,,,https://www.zigwheels.co.th/en/new-cars/land-rover/range-rover-sport/3-0-awd-dynamic-se-plus,ZigWheels,,Automatic,,2997,209,,,,
+mercedes-benz-maybach-s-class,580 4MATIC Premium,ICE,3982,,700,5469,1921,1510,4,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/maybach-s-class/580-4matic-premium,ZigWheels,,Automatic,AWD,,,505,,,503
+mercedes-benz-sl,Roadster SL 43,ICE,1991,,480,4700,1915,1359,4,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/sl-roadster/sl-43,ZigWheels,,Automatic,,2700,,213,,,381
+audi-q3,40 TFSI quattro S line Black Edition,ICE,1984,,320,4484,1849,1616,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/q3/40-tfsi-quattro-s-line-black-edition,ZigWheels,,Automatic,,2680,,,,,190
+audi-q5,55 TFSI e Quattro S line,PHEV,1984,,,4682,1893,1662,5,17.9,,,https://www.zigwheels.co.th/en/new-cars/audi/q5/55-tfsi-e-quattro-s-line,ZigWheels,,Automatic,,2819,,465,,,
+audi-q5,55 TFSI e quattro S line Black Edition,PHEV,1984,,,4682,1893,1662,5,17.9,,,https://www.zigwheels.co.th/en/new-cars/audi/q5/55-tfsi-e-quattro-s-line-black-edition,ZigWheels,,Automatic,,2819,,465,,,
+audi-q7,TFSI E Quattro S Line Edition One,PHEV,2995,,,5072,1970,1735,5,17.9,,,https://www.zigwheels.co.th/en/new-cars/audi/q7/tfsi-e-quattro-s-line-edition-one,ZigWheels,,Automatic,,2995,,,,,
+audi-q8,60 TFSI e Quattro S line Black Edition,PHEV,2995,,,4986,1995,1705,5,17.9,,,https://www.zigwheels.co.th/en/new-cars/audi/q8/60-tfsi-e-quattro-s-line-black-edition,ZigWheels,,Automatic,,2995,,505,,,
+nissan-terra,2.3 VL 4WD 7AT Sport,ICE,2298,,450,4890,1865,1865,7,,,,https://www.zigwheels.co.th/en/new-cars/nissan/terra/2-3-vl-4wd-7at-sport,ZigWheels,,,4WD,2850,225,,,,190
+subaru-wrx,2.4 CVT,ICE,2387,,375,4670,1825,1465,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/wrx/2-4-cvt,ZigWheels,,CVT,,2675,,414,,,275
+subaru-wrx,tS ES,ICE,2387,,375,4670,1825,1465,5,,,,https://www.zigwheels.co.th/en/new-cars/subaru/wrx/ts-es,ZigWheels,,CVT,,2675,,414,,,275
+subaru-brz,2.4 MT,ICE,2387,,250,4265,1775,1310,4,,,,https://www.zigwheels.co.th/en/new-cars/subaru/brz/2-4-mt,ZigWheels,,Manual,,2575,,201,,,237
+bentley-bentayga,Azure V8,ICE,3998,,770,5125,2222,1728,5,,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/azure-v8,ZigWheels,,Automatic,,2995,,,,,542
+bentley-bentayga,S V8,ICE,3998,,770,5144,2222,1728,5,,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/s-v8,ZigWheels,,Automatic,,2995,,,,,542
+bentley-bentayga,Hybrid,PHEV,2998,,,5125,2222,1710,5,18,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/hybrid,ZigWheels,,Automatic,,2995,,,,,
+aston-martin-dbx,707 4.0L V8,ICE,3982,,900,5039,2050,1680,5,,,,https://www.zigwheels.co.th/en/new-cars/aston-martin/dbx-707/4-0l-v8,ZigWheels,,Automatic,,3060,,,,,697
+aston-martin-db12,Coupe,ICE,3982,,800,4725,1980,1295,4,,,,https://www.zigwheels.co.th/en/new-cars/aston-martin/db12/coupe,ZigWheels,,,,2805,,262,,,680
+aston-martin-db12,Volante,ICE,3982,,800,4725,1980,1290,4,,,,https://www.zigwheels.co.th/en/new-cars/aston-martin/db12/volante,ZigWheels,,,,2805,,262,,,680
+bentley-flying-spur,Mulliner,PHEV,3998,,,5316,2187,1474,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/bentley/flying-spur/mulliner,ZigWheels,,Automatic,,3194,,,,,
+bentley-flying-spur,Azure,PHEV,3998,,,5316,2187,1474,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/bentley/flying-spur/azure,ZigWheels,,Automatic,,3194,,,,,
+bentley-continental-gt,Mulliner,PHEV,3998,,,4895,2187,1397,4,25.9,,,https://www.zigwheels.co.th/en/new-cars/bentley/continental-gt/mulliner,ZigWheels,,,,2851,,,,,
+bentley-continental-gt,Azure,PHEV,3998,,,4895,2187,1397,4,25.9,,,https://www.zigwheels.co.th/en/new-cars/bentley/continental-gt/azure,ZigWheels,,,,2851,,,,,
+lamborghini-urus,S,ICE,3996,,850,5137,2181,1638,5,,,,https://www.zigwheels.co.th/en/new-cars/lamborghini/urus/s,ZigWheels,,Automatic,4WD,3003,,,,,657
+lamborghini-urus,SE,PHEV,3996,,,5123,2181,1638,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/lamborghini/urus/se,ZigWheels,,,4WD,3003,,,,,
+lamborghini-urus,Performante,ICE,3996,,850,5137,2181,1618,5,,,,https://www.zigwheels.co.th/en/new-cars/lamborghini/urus/performante,ZigWheels,,Automatic,4WD,3006,,,,,657
+lotus-emeya,R,BEV,,,985,5139,2005,1464,5,102,,,https://www.zigwheels.co.th/en/new-cars/lotus/emeya/r,ZigWheels,,Automatic,AWD,3069,,,10-80% in 18 min,,905
+lamborghini-huracan,Sterrato,ICE,5204,,560,4525,2236,1248,2,,,,https://www.zigwheels.co.th/en/new-cars/lamborghini/huracan/sterrato,ZigWheels,,,AWD,2620,,,,,602
+lamborghini-huracan,Tecnica,ICE,5204,,565,4567,2236,1165,2,,,,https://www.zigwheels.co.th/en/new-cars/lamborghini/huracan/tecnica,ZigWheels,,,RWD,2620,,,,,630
+lamborghini-huracan,STO,ICE,5204,,565,4547,2236,1220,2,,,,https://www.zigwheels.co.th/en/new-cars/lamborghini/huracan/sto,ZigWheels,,,RWD,2620,,,,,630
+lamborghini-huracan,Evo Spyder,ICE,5204,,600,4520,2236,1180,2,,,,https://www.zigwheels.co.th/en/new-cars/lamborghini/huracan/evo-spyder,ZigWheels,,,AWD,2620,,,,,630
+porsche-718,Cayman Style Edition,ICE,1988,,380,4379,1994,1295,2,,,,https://www.zigwheels.co.th/en/new-cars/porsche/718/cayman-style-edition,ZigWheels,,Automatic,,2475,,150,,,300
+porsche-718,Boxster Style Edition,ICE,1988,,380,4379,1994,1281,2,,,,https://www.zigwheels.co.th/en/new-cars/porsche/718/boxster-style-edition,ZigWheels,,Automatic,,2475,,150,,,300
+mg-cyberster,Performance,BEV,,,725,4535,1913,1329,2,77,,,https://www.zigwheels.co.th/en/new-cars/mg/cyberster/performance,ZigWheels,,Automatic,,2690,,,,,544
+lexus-ux,300h F Sport,HEV,1987,,,4495,1840,1520,5,,,,https://www.zigwheels.co.th/en/new-cars/lexus/ux/300h-f-sport,ZigWheels,,,FWD,2640,,,,,
+lexus-ux,300h,HEV,1987,,,4495,1840,1520,5,,,,https://www.zigwheels.co.th/en/new-cars/lexus/ux/300h,ZigWheels,,,FWD,2640,,,,,
+lexus-lbx,Premium,HEV,1490,,,4190,1825,1560,5,,,,https://www.zigwheels.co.th/en/new-cars/lexus/lbx/premium,ZigWheels,,,FWD,2580,,,,,
+lexus-lbx,Luxury,HEV,1490,,,4190,1825,1550,5,,,,https://www.zigwheels.co.th/en/new-cars/lexus/lbx/luxury,ZigWheels,,,FWD,2580,,,,,
+mercedes-benz-gls,450 d 4MATIC AMG Dynamic,ICE,2989,,750,5215,2030,1823,7,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/gls-class/450-d-4matic-amg-dynamic,ZigWheels,,Automatic,,,,,,,367
+kia-ev9,GT Line AWD,BEV,,,700,5015,1980,1780,6,99.8,,,https://www.zigwheels.co.th/en/new-cars/kia/ev9/gt-line-awd,ZigWheels,,Automatic,AWD,3100,177,,10-80% in 24 min,,283
+mercedes-benz-eqs,Saloon 450 Plus AMG Dynamic,BEV,,,568,5216,2125,1512,5,108.4,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/eqs/450-plus-amg-dynamic,ZigWheels,,Automatic,,3210,,610,10-80% in 31 min,,360
+mercedes-benz-vito,Tourer 119 CDI Tourer Pro,ICE,1950,,440,5370,1928,1913,11,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/vito/119-cdi-tourer-pro,ZigWheels,,Automatic,,3430,,,,,190
+mercedes-benz-sprinter,419 Business,ICE,1950,,450,5932,2020,2708,11,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/sprinter/419-business,ZigWheels,,Automatic,RWD,3665,,,,,190
+hyundai-creta,Alpha,ICE,1497,,144,4315,1790,1630,5,,,,https://www.zigwheels.co.th/en/new-cars/hyundai/creta/alpha,ZigWheels,,,,2610,,,,,115
+hyundai-ioniq-6,Exclusive,BEV,,,350,4855,1880,1495,5,77.4,,,https://www.zigwheels.co.th/en/new-cars/hyundai/ioniq-6/exclusive,ZigWheels,,Automatic,RWD,2950,141,,10-80% in 18 min,,229
+bmw-ix2,xDrive30 M Sport,BEV,,,494,4554,1845,1560,5,66.5,,,https://www.zigwheels.co.th/en/new-cars/bmw/ix2/xdrive30-m-sport,ZigWheels,,Automatic,AWD,,,525,10-80% in 29 min,,306
+audi-a8,L 60 TFSI e Quattro Prestige S line,PHEV,2995,,,5320,2130,1486,5,17.9,,,https://www.zigwheels.co.th/en/new-cars/audi/a8-l/60-tfsi-e-quattro-prestige-s-line,ZigWheels,,Automatic,AWD,3128,,,,,
+audi-q8,TFSI e quattro S Line Edition One,PHEV,2995,,,4992,2190,1694,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/audi/q8/tfsi-e-quattro-s-line-edition-one,ZigWheels,,Automatic,,2998,,439,,,
+audi-q6-e-tron,Performance,BEV,,,485,4771,2193,1685,5,94.9,,,https://www.zigwheels.co.th/en/new-cars/audi/q6-e-tron/performance,ZigWheels,,Automatic,RWD,2889,,526,10-80% in 21 min,,302
+aston-martin-db12,Goldfinger,ICE,3998,,800,4725,2135,1295,4,,,,https://www.zigwheels.co.th/en/new-cars/aston-martin/db12/goldfinger,ZigWheels,,Automatic,,2805,,262,,,680
+neta-x,Comfort,BEV,,,210,4619,1860,1628,5,51.8,,,https://www.zigwheels.co.th/en/new-cars/neta/x/comfort,ZigWheels,,Automatic,RWD,2770,156,508,,,163
+neta-x,Smart,BEV,,,210,4619,1860,1628,5,62,,,https://www.zigwheels.co.th/en/new-cars/neta/x/smart,ZigWheels,,Automatic,RWD,2770,156,508,,,163
+deepal-e07,Plus,BEV,,,365,5045,1996,1680,5,89.98,,,https://www.zigwheels.co.th/en/new-cars/changan/deepal-e07-plus/electric,ZigWheels,,Automatic,RWD,3120,183,,30-80% in 15 min,,342
+deepal-e07,Performance AWD,BEV,,,645,5045,1996,1680,5,89.98,,,https://www.zigwheels.co.th/en/new-cars/changan/deepal-e07-performance-awd/electric,ZigWheels,,Automatic,AWD,3120,183,,30-80% in 15 min,,598
+mercedes-benz-amg-gt,Coupe 63 4Matic Plus,ICE,3982,,800,4728,2100,1354,2,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/amg-gt-coupe/63-4matic-plus,ZigWheels,,Automatic,AWD,2700,,,,,585
+mercedes-benz-maybach-eqs-suv,680,BEV,,,949,5125,2034,1721,5,122,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/maybach-eqs-suv/680,ZigWheels,,,,3210,,645,10-80% in 31 min,,658
+toyota-gr-yaris,1.6L,ICE,1618,,390,3995,1805,1455,4,,,,https://www.zigwheels.co.th/en/new-cars/toyota/gr-yaris/1-6l,ZigWheels,,Automatic,,2560,,,,,280
+toyota-gr-corolla,1.6L,ICE,1618,,400,4408,1851,1479,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/gr-corolla/1-6l,ZigWheels,,Automatic,,2640,,,,,300
+mercedes-benz-v-class,300 d,ICE,1950,,500,5370,1928,1960,6,,,,https://www.zigwheels.co.th/en/new-cars/mercedes-benz/v-class/300-d,ZigWheels,,Automatic,RWD,3430,,,,,237
+aion-hyptec-ssr,SSR,BEV,,,1230,4556,1988,1230,2,74.69,,,https://www.zigwheels.co.th/en/new-cars/aion/hyptec-ssr/ssr,ZigWheels,,Automatic,,2650,,,,,1224
+aion-hyptec-ssr,Sprint,BEV,,,1230,4556,1988,1230,2,74.69,,,https://www.zigwheels.co.th/en/new-cars/aion/hyptec-ssr/sprint,ZigWheels,,Automatic,,2650,,,,,1224
+maserati-ghibli,GT Hybrid,MHEV,1995,,,4971,2128,1461,5,,,,https://www.zigwheels.co.th/en/new-cars/maserati/ghibli/gt-hybrid,ZigWheels,,Automatic,RWD,2998,,500,,,
+mazda-mazda6,20th Anniversary Edition,ICE,2488,,258,4865,1840,1450,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/6/20th-anniversary-edition,ZigWheels,,,,2830,125,,,,192
+mazda-bt-50,FSC 2.2 XS Hi-Racer 6MT,ICE,2164,,400,5280,1870,1785,2,,,,https://www.zigwheels.co.th/en/new-cars/mazda/bt-50/fsc-2-2-xs-hi-racer-6mt,ZigWheels,,,2WD,3125,235,,,,163
+mazda-bt-50,DBL 2.2 XT Hi-Racer 8AT,ICE,2164,,400,5280,1870,1790,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/bt-50/dbl-2-2-xt-hi-racer-8at,ZigWheels,,,2WD,3125,240,,,,163
+mazda-bt-50,DBL 3.0 XTR Hi-Racer 6AT,ICE,2999,,450,5280,1870,1810,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/bt-50/dbl-3-0-xtr-hi-racer-6at,ZigWheels,,,2WD,3125,240,,,,190
+mazda-bt-50,DBL 3.0 XTR 4x4 6AT,ICE,2999,,450,5280,1870,1810,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/bt-50/dbl-3-0-xtr-4x4-6at,ZigWheels,,,4WD,3125,240,,,,190
+volvo-ex90,Plus,BEV,,,770,5037,1964,1744,7,111,,,https://www.zigwheels.co.th/en/new-cars/volvo/ex90/plus,ZigWheels,,Automatic,AWD,2985,,,10-80% in 30 min,,408
+volvo-ex90,Ultra 6 Seats,BEV,,,910,5037,1964,1744,6,111,,,https://www.zigwheels.co.th/en/new-cars/volvo/ex90/ultra-6-seats,ZigWheels,,Automatic,AWD,2985,,,10-80% in 30 min,,517
+volvo-ex90,Ultra 7 Seats,BEV,,,910,5037,1964,1744,7,111,,,https://www.zigwheels.co.th/en/new-cars/volvo/ex90/ultra-7-seats,ZigWheels,,Automatic,AWD,2985,,,10-80% in 30 min,,517
+volvo-xc90,Ultra,PHEV,1969,,,4953,1931,1767,7,18.8,,,https://www.zigwheels.co.th/en/new-cars/volvo/xc90/ultra,ZigWheels,,Automatic,AWD,2984,,640,,,
+subaru-brz,2.4 AT,ICE,2387,,250,4265,1775,1310,4,,,,https://www.zigwheels.co.th/en/new-cars/subaru/brz/2-4-at,ZigWheels,,Automatic,,2575,,201,,,237
+bentley-flying-spur,4.0L Speed,PHEV,3998,,,5316,2187,1474,5,25.9,,,https://www.zigwheels.co.th/en/new-cars/bentley/flying-spur/4-0l-speed,ZigWheels,,Automatic,,3194,,,,,
+bentley-continental-gt,4.0L Speed,PHEV,3998,,,4895,2187,1397,4,25.9,,,https://www.zigwheels.co.th/en/new-cars/bentley/continental-gt/4-0l-speed,ZigWheels,,,,2851,,,,,
+bentley-bentayga,S Black Edition V8,ICE,3998,,770,5144,2222,1728,5,,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/s-black-edition-v8,ZigWheels,,Automatic,,2995,,,,,542
+bentley-bentayga,S Black Edition Hybrid,PHEV,2998,,,5144,2222,1710,5,18,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/s-black-edition-hybrid,ZigWheels,,Automatic,,2995,,,,,
+bentley-bentayga,S Hybrid,PHEV,2998,,,5144,2222,1710,5,18,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/s-hybrid,ZigWheels,,Automatic,,2995,,,,,
+bentley-bentayga,Azure Hybrid,PHEV,2998,,,5125,2222,1710,5,18,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/azure-hybrid,ZigWheels,,Automatic,,2995,,,,,
+bentley-bentayga,Atelier Edition V8,ICE,3998,,770,5125,2222,1728,5,,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/atelier-edition-v8,ZigWheels,,Automatic,,2995,,,,,542
+bentley-bentayga,Atelier Edition Hybrid,PHEV,2998,,,5125,2222,1710,5,18,,,https://www.zigwheels.co.th/en/new-cars/bentley/bentayga/atelier-edition-hybrid,ZigWheels,,Automatic,,2995,,,,,
+audi-a4,Quattro,ICE,1984,,370,4726,2022,1427,5,,,,https://www.zigwheels.co.th/en/new-cars/audi/a4/quattro,ZigWheels,,Automatic,,2820,,480,,,249
+tesla-model-x,Plaid,BEV,,,1400,5057,2271,1680,7,123,,,https://www.zigwheels.co.th/en/new-cars/tesla/model-x/plaid,ZigWheels,,Automatic,AWD,,,,,,1020
+lotus-emira,Turbo,ICE,1999,,430,4412,1895,1225,2,,,,https://www.zigwheels.co.th/en/new-cars/lotus/emira/turbo,ZigWheels,,,,2575,,,,,360
+lotus-emira,Turbo SE,ICE,1999,,480,4412,1895,1225,2,,,,https://www.zigwheels.co.th/en/new-cars/lotus/emira/turbo-se,ZigWheels,,,,2575,,,,,400
+aston-martin-dbx,S 4.0L V8,ICE,3982,,900,5039,2154,1680,5,,,,https://www.zigwheels.co.th/en/new-cars/aston-martin/dbx-s/4-0l-v8,ZigWheels,,Automatic,,3060,,,,,717
+rolls-royce-ghost,Black Badge,ICE,6749,,1000,5545,1998,1573,4,,,,https://www.zigwheels.co.th/en/new-cars/rolls-royce/ghost/black-badge,ZigWheels,,Automatic,,3295,,464,,,544
+rolls-royce-spectre,Black Badge,BEV,,,900,5490,2015,1575,4,102,,,https://www.zigwheels.co.th/en/new-cars/rolls-royce/spectre/black-badge,ZigWheels,,Automatic,AWD,3210,,380,10-80% in 34 min,,585
+rolls-royce-cullinan,Series II,ICE,6749,,1000,5342,1998,1834,5,,,,https://www.zigwheels.co.th/en/new-cars/rolls-royce/cullinan/series-ii,ZigWheels,,Automatic,,3294,,464,,,563
+rolls-royce-cullinan,Black Badge,ICE,6749,,1000,5342,1998,1834,5,,,,https://www.zigwheels.co.th/en/new-cars/rolls-royce/cullinan/black-badge,ZigWheels,,Automatic,,3294,,500,,,563
+ferrari-12cilindri,6.5L,ICE,6496,,678,4733,2176,1292,2,,,,https://www.zigwheels.co.th/en/new-cars/ferrari/12cilindri/6-5l,ZigWheels,,,,2700,,,,,818
+ferrari-purosangue,6.5L,ICE,6496,,716,4973,2028,1589,4,,,,https://www.zigwheels.co.th/en/new-cars/ferrari/purosangue/6-5l,ZigWheels,,,,3018,,473,,,715
+ferrari-roma,3.9L,ICE,3855,,760,4656,1974,1301,4,,,,https://www.zigwheels.co.th/en/new-cars/ferrari/roma/3-9l,ZigWheels,,,,2670,,272,,,611
+bmw-ix,xDrive45 M Sport,BEV,,,700,4965,1970,1695,5,100.4,,,https://www.zigwheels.co.th/en/new-cars/bmw/ix/xdrive45-m-sport,ZigWheels,,Automatic,,,,500,,,408
+volvo-s60,Recharge Inscription Expression AWD,PHEV,1969,,,4761,1850,1431,,18.8,90.2,NEDC,https://autolifethailand.tv/official-price-volvo-s60-recharge-awd-my2022/,AutoLife Thailand,,,,2872,,,,3 yr / 100000 km,
+volvo-s60,Recharge R-Design AWD,PHEV,1969,,,4761,1850,1431,,18.8,90.2,NEDC,https://autolifethailand.tv/official-price-volvo-s60-recharge-awd-my2022/,AutoLife Thailand,,,,2872,,,,3 yr / 100000 km,
+seres-3,Comfort Sunroof,BEV,,,195,4385,1850,1650,,54,420,NEDC,https://autolifethailand.tv/official-price-discount-dfsk-seres-3-ev-oct2025/,AutoLife Thailand,,,,2655,180,,,,
+volvo-xc40,Recharge Pure Electric Ultimate Twin Motor AWD,BEV,,,660,,1863,1652,,82,535,WLTP,https://autolifethailand.tv/official-price-volvo-xc40-twin-motor-my2023/,AutoLife Thailand,,,,2702,,,,5 yr / 100000 km,
+denza-z9-gt,Performance AWD,BEV,,,1210,5180,1990,1490,,122.5,701,NEDC,https://autolifethailand.tv/offcial-price-denza-z9gt-ev-bev-thailand-2026/,AutoLife Thailand,,,,3125,120,,,6 yr / 150000 km,
+lexus-lx,LX 500d Premium,ICE,3346,,700,5100,1990,1895,,,,,https://autolifethailand.tv/official-price-all-new-lexus-lx-thailand/,AutoLife Thailand,,,,2850,,,,,
+lexus-lx,LX 500d F SPORT,ICE,3346,,700,5100,1990,1895,,,,,https://autolifethailand.tv/official-price-all-new-lexus-lx-thailand/,AutoLife Thailand,,,,2850,,,,,
+ora-07,Performance AWD,BEV,,,680,4871,1862,1500,,83.5,,,https://autolifethailand.tv/official-price-gwm-ora-07-performance-awd-discount-aug-2025/,AutoLife Thailand,,,,2870,,,,5 yr / 150000 km,
+volvo-s90,Recharge AWD Inscription,PHEV,1969,,,4969,1879,1440,,18.8,,,https://autolifethailand.tv/official-price-volvo-s90-recharge-awd-plug-in-hybrid-my2022/,AutoLife Thailand,,,,2941,,,,3 yr / 100000 km,
+volvo-v60,Recharge R-Design Expression AWD,PHEV,1969,,,4761,1850,1427,,18.8,90.2,NEDC,https://autolifethailand.tv/official-price-volvo-v60-recharge-awd-my2022/,AutoLife Thailand,,,,2872,,,,3 yr / 100000 km,
+volvo-v60,Recharge Inscription AWD,PHEV,1969,,,4761,1850,1427,,18.8,90.2,NEDC,https://autolifethailand.tv/official-price-volvo-v60-recharge-awd-my2022/,AutoLife Thailand,,,,2872,,,,3 yr / 100000 km,
+audi-rs4,quattro Competition,ICE,2894,,600,4782,1866,1414,,,,,https://autolifethailand.tv/official-price-audi-rs-4-avant-quattro-competition/,AutoLife Thailand,,,,2826,,,,5 yr / 150000 km,
+hongqi-e-hs9,Long Range AWD,BEV,,,606,5209,2010,1731,6,120,685,NEDC,https://autolifethailand.tv/official-price-hongqi-e-hs9-2027/,AutoLife Thailand,,,,3110,175,,,5 yr / 150000 km,
+mazda-mx-5,MX-5 RF 35th Anniversary 6AT,ICE,1998,,205,3915,1735,1235,,,,,https://autolifethailand.tv/official-price-mazda-mx-5-rf-35th-anniversary/,AutoLife Thailand,,,,2310,,,,5 yr / 150000 km,
+ford-mustang,Mustang 2.3 EcoBoost Coupe,ICE,2264,,441,4788,1915,1379,,,,,https://autolifethailand.tv/discount-price-ford-mustang-ecoboost-v8/,AutoLife Thailand,,,,2720,,,,,
+ford-mustang,Mustang 5.0 V8 NA GT Coupe,ICE,5038,,529,4788,1915,1379,,,,,https://autolifethailand.tv/discount-price-ford-mustang-ecoboost-v8/,AutoLife Thailand,,,,2720,,,,,
+juneyao-air,JY AIR Standard,BEV,,,250,4550,1860,1515,,51,430,NEDC,https://autolifethailand.tv/official-price-juneyao-jy-air-max-ev-thailand/,AutoLife Thailand,,,,2800,,,,8 yr / 150000 km,
+juneyao-air,JY AIR PLUS,BEV,,,250,4550,1860,1515,,64,,,https://autolifethailand.tv/official-price-juneyao-jy-air-max-ev-thailand/,AutoLife Thailand,,,,2800,,,,8 yr / 150000 km,
+suzuki-ertiga,Ertiga 1.5 Hybrid GL AT,MHEV,1462,,,4395,1735,1690,7,,,,https://autolifethailand.tv/official-discount-price-suzuki-ertiga-hybrid-jan2025/,AutoLife Thailand,,,,2740,180,,,3 yr / 100000 km,
+suzuki-ertiga,Ertiga 1.5 Hybrid GX AT,MHEV,1462,,,4395,1735,1690,7,,,,https://autolifethailand.tv/official-discount-price-suzuki-ertiga-hybrid-jan2025/,AutoLife Thailand,,,,2740,180,,,3 yr / 100000 km,
+maserati-levante,Levante Hybrid,MHEV,1995,,,5005,1981,1693,,,,,https://autolifethailand.tv/official-price-maserati-levante-hybrid-thailand/,AutoLife Thailand,,,,3004,,,,,
+hyundai-h-1,H-1 Elite FE,ICE,2497,,441,5169,1920,1925,,,,,https://autolifethailand.tv/official-price-hyundai-h-1-elite-fe-final-edition/,AutoLife Thailand,,,,3200,190,,,,
+nissan-elgrand,G e-4ORCE,HEV,,,,4995,1895,1965,,1.8,,,https://autolifethailand.tv/official-price-nissan-elgrand-e-power-thailand-2026/,AutoLife Thailand,,,,3000,165,,,,
+nissan-elgrand,G e-4ORCE RSE,HEV,,,,4995,1895,1965,,1.8,,,https://autolifethailand.tv/official-price-nissan-elgrand-e-power-thailand-2026/,AutoLife Thailand,,,,3000,165,,,,
+bmw-i4,i4 eDrive35 M Sport,BEV,,,400,4783,1852,1448,,70.2,483,WLTP,https://autolifethailand.tv/official-discount-price-bmw-i4-edrive35-msport-nov2024/,AutoLife Thailand,,,,2856,,,,4 yr / unlimited km,
+byd-e6,e6,BEV,,,,4695,1810,1670,,71.7,500,NEDC,https://autolifethailand.tv/special-price-byd-e6-ev-bev-rever-automotive/,AutoLife Thailand,,,,2800,145,,,6 yr / 150000 km,
+ferrari-296,296 GTS,PHEV,2992,,,4565,1958,1191,,7.45,25,WLTP,https://autolifethailand.tv/official-price-ferrari-296-gts-plug-in-hybrid/,AutoLife Thailand,,,,2600,,,,5 yr / unlimited km,
+maserati-granturismo,GranTurismo Modena,ICE,2992,,600,4959,2113,1353,,,,,https://autolifethailand.tv/official-price-maserati-gran-turismo-thailand/,AutoLife Thailand,,,,2929,,,,,
+maserati-granturismo,GranTurismo Trofeo,ICE,2992,,650,4959,2113,1353,,,,,https://autolifethailand.tv/official-price-maserati-gran-turismo-thailand/,AutoLife Thailand,,,,2929,,,,,
+mclaren-artura,Artura Spider,PHEV,2993,,,4539,1913,1193,,7.4,,,https://autolifethailand.tv/official-price-mclaren-artura-spider-thailand/,AutoLife Thailand,,,,2640,,,,,
+audi-rs5,RS 5 Avant,PHEV,,,,4896,1952,1446,,25.9,,,https://autolifethailand.tv/official-price-audi-rs-5-avant-thailand-nov-2026/,AutoLife Thailand,,,,2907,,,,5 yr / 150000 km,
+toyota-c-hr,1.8 Hybrid Premium Safety,HEV,1798,,,4360,1795,1565,,,,,https://autolifethailand.tv/official-price-toyota-c-hr-gr-sport/,AutoLife Thailand,,,,2640,,,,5 yr / 150000 km,
+toyota-c-hr,1.8 Hybrid Premium Safety GR Sport,HEV,1798,,,4360,1795,1565,,,,,https://autolifethailand.tv/official-price-toyota-c-hr-gr-sport/,AutoLife Thailand,,,,2640,,,,5 yr / 150000 km,
+maserati-grecale,GT,MHEV,1995,,,,,,,,,,https://autolifethailand.tv/official-price-maserati-grecale-gt-trofeo-thailand/,AutoLife Thailand,,,,2901,,,,,
+maserati-grecale,Trofeo,ICE,3000,,620,,,,,,,,https://autolifethailand.tv/official-price-maserati-grecale-gt-trofeo-thailand/,AutoLife Thailand,,,,2901,,,,,
+toyota-sienta,1.5 G CVT,ICE,1496,,140,4235,1695,1695,,,,,https://autolifethailand.tv/official-price-toyota-sienta-my2022/,AutoLife Thailand,,,,2570,170,,,3 yr / 100000 km,
+toyota-sienta,1.5 V CVT,ICE,1496,,140,4235,1695,1695,,,,,https://autolifethailand.tv/official-price-toyota-sienta-my2022/,AutoLife Thailand,,,,2570,170,,,3 yr / 100000 km,
+foton-etunland,eTUNLAND Single Cab,BEV,,,350,5340,1940,1870,,88.02,350,WLTP,https://autolifethailand.tv/cp-foton-etunland-single-cab-official-price-thailand/,AutoLife Thailand,,,,3110,195,,,,
+nio-firefly,Comfort,BEV,,,200,4003,1781,1557,,42.1,400,NEDC,https://autolifethailand.tv/official-price-firefly-comfort-plus-ev-suv-thailand/,AutoLife Thailand,,,,2615,,,,5 yr / 150000 km,
+nio-firefly,Comfort+,BEV,,,,4003,1781,1557,,42.1,,,https://autolifethailand.tv/official-price-firefly-comfort-plus-ev-suv-thailand/,AutoLife Thailand,,,,2615,,,,5 yr / 150000 km,
+forthing-friday,Friday BEV Luxury,BEV,,,,4600,1860,1680,,64.4,,,https://autolifethailand.tv/official-price-forthing-friday-ev-bev-thailand/,AutoLife Thailand,,,,2715,,,,6 yr / 200000 km,
+forthing-friday,Friday BEV Exclusive,BEV,,,,4600,1860,1680,,64.4,,,https://autolifethailand.tv/official-price-forthing-friday-ev-bev-thailand/,AutoLife Thailand,,,,2715,,,,6 yr / 200000 km,
+isuzu-d-max,D-Max Spark 3.0 Ddi S MT,ICE,2999,140,450,5245,1810,1690,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-spark/3-0-ddi-s-mt,ZigWheels,https://assets.isuzu-tis.com/spark_brochure_2027_25b78267ba.pdf,Manual,2WD,3125,190,,,,188
+isuzu-d-max,D-Max Spark 3.0 Ddi S MT 4x4,ICE,2999,140,450,5245,1810,1770,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-spark/3-0-ddi-s-mt-4x4,ZigWheels,https://assets.isuzu-tis.com/spark_brochure_2027_25b78267ba.pdf,Manual,4WD,3125,220,,,,188
+mazda-mazda2,1.3 PRIME,ICE,1299,,123,4355,1695,1470,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/2-sedan/1-3-prime,ZigWheels,,,FWD,2570,140,,,,92
+mazda-mazda2,1.3 ULTRA,ICE,1299,,123,4355,1695,1470,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/2-sedan/1-3-ultra,ZigWheels,,,FWD,2570,140,,,,92
+mazda-mazda2,XDL SIGNATURE,ICE,1299,,250,4355,1695,1470,5,,,,https://www.zigwheels.co.th/en/new-cars/mazda/2-sedan/xdl-signature,ZigWheels,,,FWD,2570,140,,,,103
+toyota-hilux-revo,Double Cab Z Edition 4x2 2.4 Mid,ICE,2393,,343,5315,1855,1700,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/double-cab-4x2-2-4-mid,ZigWheels,,,2WD,,,,,,150
+toyota-hilux-revo,Double Cab Z Edition 4x2 2.4 Mid AT,ICE,2393,,400,5315,1855,1700,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-revo-z-edition/double-cab-4x2-2-4-mid-at,ZigWheels,,,2WD,,,,,,150
+isuzu-d-max,V-Cross 4x4 3.0 Ddi Z 2-door,ICE,2999,,450,5280,1870,1790,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/v-cross-4x4/3-0-ddi-z-2-door,ZigWheels,,,4WD,3125,240,,,,188
+isuzu-d-max,V-Cross 4x4 3.0 Ddi Z 4-door,ICE,2999,,450,5280,1870,1810,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/v-cross-4x4/3-0-ddi-z-4-door,ZigWheels,,,4WD,3125,240,,,,188
+isuzu-d-max,V-Cross 4x4 3.0 Ddi M 4-door A/T,ICE,2999,,450,5280,1870,1810,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/v-cross-4x4/3-0-ddi-m-4-door-at,ZigWheels,,,4WD,3125,240,,,,188
+isuzu-d-max,D-Max Spark 2.2 Ddi B MT,ICE,2164,120,400,5245,1810,1690,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-spark/2-2-ddi-b-mt,ZigWheels,https://assets.isuzu-tis.com/spark_brochure_2027_25b78267ba.pdf,Manual,2WD,3125,190,,,,161
+isuzu-d-max,D-Max Spark 2.2 Ddi S MT,ICE,2164,120,400,5245,1810,1690,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-spark/2-2-ddi-s-mt,ZigWheels,https://assets.isuzu-tis.com/spark_brochure_2027_25b78267ba.pdf,Manual,2WD,3125,190,,,,161
+isuzu-d-max,D-Max Spark / Spark 2.2 Ddi S A/T,ICE,2164,120,400,5245,1810,1690,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-spark/2-2-ddi-s-at,ZigWheels,https://assets.isuzu-tis.com/spark_brochure_2027_25b78267ba.pdf,Automatic,2WD,3125,190,,,,161
+isuzu-d-max,D-Max Spark / Spark 3.0 Ddi S 4x4 A/T,ICE,2999,140,450,5245,1810,1770,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-spark/3-0-ddi-s-at-4x4,ZigWheels,https://assets.isuzu-tis.com/spark_brochure_2027_25b78267ba.pdf,Automatic,4WD,3125,220,,,,188
+isuzu-d-max,D-Max 2-door / Hi-Lander 2.2 Ddi L,ICE,2164,,400,5280,1870,1785,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-2-door/hi-lander-2-2-ddi-l,ZigWheels,,,2WD,3125,235,,,,163
+isuzu-d-max,D-Max 2-door / Hi-Lander 2.2 Ddi L A/T,ICE,2164,,400,5280,1870,1785,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-2-door/hi-lander-2-2-ddi-l-at,ZigWheels,,,2WD,3125,235,,,,163
+isuzu-d-max,D-Max 2-door / Hi-Lander 2.2 Ddi Z,ICE,2164,,400,5280,1870,1785,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-2-door/hi-lander-2-2-ddi-z,ZigWheels,,,2WD,3125,235,,,,163
+isuzu-d-max,D-Max 2 Door Hi-Lander 2.2 Ddi Z A/T,ICE,2164,120,400,5280,1870,1785,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-2-door/hi-lander-2-2-ddi-z-at,ZigWheels,https://link.isuzu-tis.com/brochure/2027/isuzu-pick-up-2-door,Automatic,2WD,3125,235,,,,163
+isuzu-d-max,D-Max 2-door / Spacecab 2.2 Ddi S,ICE,2164,,400,5230,1810,1690,2,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-2-door/spacecab-2-2-ddi-s,ZigWheels,,,2WD,3125,190,,,,163
+isuzu-d-max,D-Max 2-door / Spacecab 2.2 Ddi S A/T,ICE,2164,,400,5230,1810,1690,3,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-2-door/spacecab-2-2-ddi-s-at,ZigWheels,,,2WD,3125,190,,,,163
+isuzu-d-max,D-Max 2-door / Spacecab 2.2 Ddi L,ICE,2164,,400,5300,1810,1700,3,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-2-door/spacecab-2-2-ddi-l,ZigWheels,,,2WD,3125,200,,,,163
+isuzu-d-max,D-Max 2-door / Spacecab 2.2 Ddi L A/T,ICE,2164,,400,5300,1810,1700,3,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/d-max-2-door/spacecab-2-2-ddi-lat,ZigWheels,,,2WD,3125,200,,,,163
+toyota-hilux-travo,Hilux Travo Standard Cab 4TREX 2.8 AT,ICE,2755,,500,5320,1855,1795,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-standard-4trex/2-8-at,ZigWheels,,,4WD,3085,217,,,,204
+toyota-hilux-travo,Hilux Travo Standard Cab 4TREX 2.8 MT,ICE,2755,,420,5320,1855,1795,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-standard-4trex/2-8-mt,ZigWheels,,,4WD,3085,217,,,,204
+toyota-hilux-travo,Hilux Travo Double Cab 4TREX 2.8 Premium MT,ICE,2755,,420,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/double-cab-4trex-2-8-premium-mt,ZigWheels,,,4WD,3085,225,,,,204
+toyota-hilux-travo,Hilux Travo Double Cab Prerunner 2.8 Premium MT,ICE,2755,,420,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/double-cab-prerunner-2-8-premium-mt,ZigWheels,,Manual,,3085,224,,,,204
+toyota-hilux-travo,Hilux Travo Double Cab Prerunner 2.8 Smart AT,ICE,2755,,500,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/double-cab-prerunner-2-8-smart-at,ZigWheels,,Automatic,,3085,224,,,,204
+toyota-hilux-travo,Hilux Travo Double Cab Prerunner 2.8 Smart MT,ICE,2755,,420,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/double-cab-prerunner-2-8-smart-mt,ZigWheels,,Manual,,3085,224,,,,204
+toyota-hilux-travo,Hilux Travo Smart Cab 4TREX 2.8 Premium AT,ICE,2755,,500,5320,1885,1810,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/smart-cab-4trex-2-8-premium-at,ZigWheels,,,4WD,3085,224,,,,204
+toyota-hilux-travo,Hilux Travo Smart Cab 4TREX 2.8 Premium MT,ICE,2755,,420,5320,1885,1810,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/smart-cab-4trex-2-8-premium-mt,ZigWheels,,,4WD,3085,226,,,,204
+toyota-hilux-travo,Hilux Travo Smart Cab Prerunner 2.8 Premium AT,ICE,2755,,500,5320,1885,1810,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/smart-cab-prerunner-2-8-premium-at,ZigWheels,,Automatic,,3085,225,,,,204
+toyota-hilux-travo,Hilux Travo Smart Cab Prerunner 2.8 Premium MT,ICE,2755,,420,5320,1885,1810,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/smart-cab-prerunner-2-8-premium-mt,ZigWheels,,Manual,,3085,225,,,,204
+toyota-hilux-travo,Hilux Travo Smart Cab Prerunner 2.8 Smart AT,ICE,2755,,500,5320,1885,1810,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/smart-cab-prerunner-2-8-smart-at,ZigWheels,,Automatic,,3085,225,,,,204
+toyota-hilux-travo,Hilux Travo Smart Cab Prerunner 2.8 Smart MT,ICE,2755,,420,5320,1885,1810,2,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-prerunner-4trex/smart-cab-prerunner-2-8-smart-mt,ZigWheels,,Manual,,3085,225,,,,204
+toyota-hilux-travo,Hilux Travo Double Cab Prerunner 2.8 Overland AT,ICE,2755,,500,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-overland/double-cab-prerunner-2-8-at,ZigWheels,,Automatic,,3085,224,,,,204
+toyota-hilux-travo,Hilux Travo Double Cab Prerunner 2.8 Overland Plus AT,ICE,2755,,500,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-overland/double-cab-prerunner-2-8-plus-at,ZigWheels,,Automatic,,3085,224,,,,204
+toyota-hilux-travo,Hilux Travo Double Cab 4TREX 2.8 Overland AT,ICE,2755,,500,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-overland/double-cab-4trex-2-8-at,ZigWheels,,,4WD,3085,225,,,,204
+toyota-hilux-travo,Hilux Travo Double Cab 4TREX 2.8 Overland Plus AT,ICE,2755,,500,5320,1885,1815,5,,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-overland/double-cab-4trex-2-8-plus-at,ZigWheels,,,4WD,3085,219,,,,204
+toyota-hilux-travo,Hilux Travo-e Double Cab 4TREX,BEV,,,269,5320,1855,1800,5,59.2,,,https://www.zigwheels.co.th/en/new-cars/toyota/hilux-travo-e/double-cab-4trex,ZigWheels,,Automatic,AWD,3085,215,,,,176
+ford-everest,Everest 3.0L V6 Turbo Platinum 4WD 10AT,ICE,2993,,600,4914,1923,1842,7,,,,https://www.zigwheels.co.th/en/new-cars/ford/everest-platinum/3-0l-turbo-v6-4wd-10at,ZigWheels,,,4WD,2900,227,,,,250
+ford-everest,Everest 2.0L Turbo Active 4x2 10AT,ICE,1996,,405,4914,1923,1842,7,,,,https://www.zigwheels.co.th/en/new-cars/ford/everest-active/2-0l-turbo-4x2-10at,ZigWheels,,Automatic,,2900,227,,,,170
+ford-ranger,Ranger Double Cab XLS 2.0L Turbo HR 10AT,ICE,1996,,405,5370,1918,1884,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-xls/double-cab-2-0l-turbo-hr-10at,ZigWheels,,Automatic,,3270,,,,,168
+ford-ranger,Ranger XL Plus Open Cab 2.0L Turbo 10AT,ICE,1996,,405,5370,1918,1874,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-xl-plus/open-cab-2-0l-turbo-10at,ZigWheels,,Automatic,,3270,,,,,168
+ford-ranger,Ranger Double Cab XL+ 2.0L Turbo 10AT,ICE,1996,,405,5370,1918,1884,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-xl-plus/double-cab-2-0l-turbo-10at,ZigWheels,,Automatic,,3270,,,,,168
+ford-ranger,Ranger XL 2.0L Turbo 4x4 10AT,ICE,1996,,405,5370,1910,1880,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-xl/2-0l-turbo-4x4-10at,ZigWheels,,Automatic,4x4,3270,,,,,168
+ford-ranger,Ranger Double Cab Wildtrak-X 3.0L V6 Turbo 4WD 10AT,ICE,2998,,600,5370,1949,1914,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-wildtrak-x/double-cab-3-0l-v6-turbo-4wd-10at,ZigWheels,,Automatic,4WD,3270,,,,,247
+ford-ranger,Ranger Double Cab Super Duty 3.0L V6 Turbo 4WD 10AT,ICE,2993,,600,5447,2035,1975,5,,,,https://www.zigwheels.co.th/en/new-cars/ford/ranger-super-duty/double-cab-3-0l-v6-turbo-4wd-10at,ZigWheels,,Automatic,4WD,3270,296,,,,247
+isuzu-d-max,V-Cross 4x4 2.2 Ddi Z 4-door A/T,ICE,2164,,400,5280,1870,1810,5,,,,https://www.zigwheels.co.th/en/new-cars/isuzu/v-cross-4x4/2-2-ddi-z-4-door-at,ZigWheels,,,4WD,3125,240,,,,161
+isuzu-d-max,D-Max 2-door / Spacecab 3.0 Ddi S,ICE,2999,140,450,5230,1810,1690,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-pick-up-2-door,Isuzu Thailand,,Manual,2WD,3125,190,,,,
+isuzu-d-max,D-Max 4-door / Cab4 2.2 Ddi Z A/T,ICE,2164,120,400,5300,1810,1700,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-pick-up-4-door,Isuzu Thailand,,Automatic,2WD,3125,200,,,,
+isuzu-d-max,D-Max 4-door / Hi-Lander 2.2 Ddi L A/T,ICE,2164,120,400,5280,1870,1785,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-pick-up-4-door,Isuzu Thailand,,Automatic,2WD,3125,235,,,,
+isuzu-d-max,D-Max 4-door / Hi-Lander 2.2 Ddi Z,ICE,2164,120,400,5280,1870,1790,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-pick-up-4-door,Isuzu Thailand,,Manual,2WD,3125,240,,,,
+isuzu-d-max,D-Max 4-door / Hi-Lander 2.2 Ddi Z A/T,ICE,2164,120,400,5280,1870,1790,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-pick-up-4-door,Isuzu Thailand,,Automatic,2WD,3125,240,,,,
+isuzu-d-max,D-Max 4-door / Hi-Lander 2.2 Ddi Biturbo M A/T,ICE,2164,150,500,5280,1870,1790,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-pick-up-4-door,Isuzu Thailand,,Automatic,2WD,3125,240,,,,
+isuzu-d-max,D-Max X-Series / 2.2 Ddi Speed 2-door,ICE,2164,120,400,5230,1810,1700,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-x-series,Isuzu Thailand,,Manual,2WD,3125,200,,,,
+isuzu-d-max,D-Max X-Series / 2.2 Ddi Speed 4-door,ICE,2164,120,400,5230,1810,1700,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-x-series,Isuzu Thailand,,Manual,2WD,3125,200,,,,
+isuzu-d-max,D-Max X-Series / 2.2 Ddi Hi-Lander 4-door,ICE,2164,120,400,5280,1870,1790,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-x-series,Isuzu Thailand,,Manual,2WD,3125,240,,,,
+isuzu-d-max,D-Max X-Series / 2.2 Ddi Hi-Lander 4-door A/T,ICE,2164,120,400,5280,1870,1790,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-x-series,Isuzu Thailand,,Automatic,2WD,3125,240,,,,
+isuzu-d-max,D-Max V-Cross / 2.2 Ddi Biturbo Z 4-door,ICE,2164,150,500,5280,1870,1810,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-v-cross,Isuzu Thailand,,Manual,4WD,3125,240,,,,
+isuzu-d-max,D-Max V-Cross / 2.2 Ddi Biturbo M 4-door A/T,ICE,2164,150,500,5280,1870,1810,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-v-cross,Isuzu Thailand,,Automatic,4WD,3125,240,,,,
+isuzu-mu-x,2.2 Ddi Biturbo Elegant A/T,ICE,2164,150,500,4860,1870,1875,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-mu-x,Isuzu Thailand,,Automatic,2WD,2855,235,,,,
+isuzu-mu-x,2.2 Ddi Biturbo RS A/T,ICE,2164,150,500,4860,1885,1875,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-mu-x,Isuzu Thailand,,Automatic,2WD,2855,235,,,,
+isuzu-mu-x,2.2 Ddi Biturbo RS 4WD A/T,ICE,2164,150,500,4860,1885,1875,,,,,https://link.isuzu-tis.com/brochure/2027/isuzu-mu-x,Isuzu Thailand,,Automatic,4WD,2855,235,,,,
+toyota-yaris-ativ,Nightshade,ICE,1197,69,110,4425,1740,1480,5,,,,https://www.toyota.co.th/model/yarisativ/specification,Toyota Thailand,,CVT,FWD,2620,160,,,,
+toyota-yaris-cross,Nightshade,HEV,1496,82,,4310,1770,1615,5,,,,https://www.toyota.co.th/model/yariscross/specification,Toyota Thailand,,E-CVT,FWD,2620,210,,,,
+toyota-fortuner,2.4 Leader V 4WD,ICE,2393,110,400,4795,1855,1835,7,,,,https://www.toyota.co.th/model/fortuner_leader/specification,Toyota Thailand,,6AT,4WD,2750,,,,,
+toyota-fortuner,2.4 Leader V,ICE,2393,110,400,4795,1855,1835,7,,,,https://www.toyota.co.th/model/fortuner_leader/specification,Toyota Thailand,,6AT,2WD,2750,,,,,
+toyota-fortuner,2.4 Leader G+,ICE,2393,110,400,4795,1855,1835,7,,,,https://www.toyota.co.th/model/fortuner_leader/specification,Toyota Thailand,,6AT,2WD,2750,,,,,
+toyota-fortuner,2.4 Leader G,ICE,2393,110,400,4795,1855,1835,7,,,,https://www.toyota.co.th/model/fortuner_leader/specification,Toyota Thailand,,6AT,2WD,2750,,,,,
+toyota-fortuner,2.4 Leader S,ICE,2393,110,400,4795,1855,1835,7,,,,https://www.toyota.co.th/model/fortuner_leader/specification,Toyota Thailand,,6AT,2WD,2750,,,,,
+toyota-fortuner,2.8 GR Sport 4WD,ICE,2755,165,550,4795,1855,1835,7,,,,https://www.toyota.co.th/model/fortuner_grsport/specification,Toyota Thailand,,6AT,4WD,,,,,,
+toyota-corolla-cross,Corolla Cross GR Sport / HEV GR Sport,HEV,1798,90,,4460,1825,1620,5,,,,https://www.toyota.co.th/model/corollacross_grsport/specification,Toyota Thailand,,E-CVT,2WD,2640,161,,,,
+toyota-yaris-ativ,Yaris ATIV GR Sport / HEV GR Sport,HEV,1496,82,,4440,1740,1480,5,,,,https://www.toyota.co.th/model/yarisativ_grsport/specification,Toyota Thailand,,E-CVT,FWD,2620,160,,,,
+toyota-corolla,Corolla Altis GR Sport / HEV GR Sport,HEV,1798,90,,4635,1780,1455,5,,,,https://www.toyota.co.th/model/altis_grsport/specification,Toyota Thailand,,E-CVT,FWD,2700,149,,,,
+honda-city-hatchback,S,ICE,988,90,173,4362,1748,1488,,,,,https://www.honda.co.th/en/cityhatchback/specification,Honda Thailand,,CVT,,2589,135,,,,
+honda-city-hatchback,e:HEV V,HEV,1498,,,4362,1748,1501,,,,,https://www.honda.co.th/en/cityhatchback/specification,Honda Thailand,,E-CVT,,2589,149,,,,
+honda-city-hatchback,e:HEV SV,HEV,1498,,,4362,1748,1501,,,,,https://www.honda.co.th/en/cityhatchback/specification,Honda Thailand,,E-CVT,,2589,149,,,,
+honda-city,e:HEV V,HEV,1498,,,4577,1748,1480,,,,,https://www.honda.co.th/en/city/specification,Honda Thailand,,E-CVT,,2589,149,,,,
+honda-hr-v,HRC TRAILSPORT,HEV,1498,,,4347,1790,1590,,,,,https://www.honda.co.th/en/hrvehev/specification,Honda Thailand,,E-CVT,,2610,187,,,,
+honda-cr-v,HRC TRAILSPORT,HEV,1993,,,4691,1866,1691,,,,,https://www.honda.co.th/en/crv/specification,Honda Thailand,,E-CVT,4WD,2700,208,,,,
+jaecoo-5,JAECOO 5 EV ULTRA / JAECOO 5 EV ULTRA,BEV,,155,288,4380,1860,1650,,60.93,480,NEDC,https://dpqbiopi6rdm.cloudfront.net/JAECOO_5_EV_SPEC_TH_8e1966b980.pdf,JAECOO Thailand,,,FWD,2620,174,480,,,
+mg-mg4,D STANDARD RANGE,BEV,,125,250,4287,1836,1516,,50,450,NEDC,https://mg-upload.sgp1.cdn.digitaloceanspaces.com/17b144cf52725d13dd692f4c6cf7d36f.pdf,MG Thailand MY2026,,,,2705,117,,,,
+mg-mg4,X LONG RANGE,BEV,,180,350,4287,1836,1516,,62.2,540,NEDC,https://mg-upload.sgp1.cdn.digitaloceanspaces.com/17b144cf52725d13dd692f4c6cf7d36f.pdf,MG Thailand MY2026,,,,2705,117,,,,
+byd-dolphin,Standard Range,BEV,,70,180,4290,1770,1570,5,50.25,435,NEDC,https://www.reverautomotive.com/model/new-dolphin/overview,Rever Automotive,,,,2700,155,345,,,
+aion-v,500 Premium,BEV,,150,210,4605,1854,1686,5,64.5,500,NEDC,https://www.gacgroup.com/th-th/configuration/aion-v/2024,GAC Thailand,,,,2775,166,427,,,

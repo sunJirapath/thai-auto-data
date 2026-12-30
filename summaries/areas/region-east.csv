@@ -494,6 +494,7 @@ period,category,kind,id,units
 2021-03,RY1,m,bmw-x5,1
 2021-03,RY1,m,chevrolet-captiva,4
 2021-03,RY1,m,chevrolet-colorado,1
+2021-03,RY1,m,ford-ecosport,1
 2021-03,RY1,m,ford-everest,46
 2021-03,RY1,m,ford-mustang,2
 2021-03,RY1,m,ford-ranger,107
@@ -898,7 +899,7 @@ period,category,kind,id,units
 2021-05,RY1,m,chevrolet-colorado,2
 2021-05,RY1,m,chevrolet-trailblazer,1
 2021-05,RY1,m,ford-everest,48
-2021-05,RY1,m,ford-focus,1
+2021-05,RY1,m,ford-focus,3
 2021-05,RY1,m,ford-mustang,1
 2021-05,RY1,m,ford-ranger,136
 2021-05,RY1,m,ford-ranger-raptor,12
@@ -1658,6 +1659,7 @@ period,category,kind,id,units
 2021-09,RY1,m,bmw-x5,4
 2021-09,RY1,m,chevrolet-captiva,1
 2021-09,RY1,m,ford-everest,31
+2021-09,RY1,m,ford-focus,1
 2021-09,RY1,m,ford-ranger,96
 2021-09,RY1,m,ford-ranger-raptor,13
 2021-09,RY1,m,haval-h6,4
@@ -3089,6 +3091,7 @@ period,category,kind,id,units
 2022-04,RY1,m,chevrolet-captiva,1
 2022-04,RY1,m,daihatsu-taft,1
 2022-04,RY1,m,ford-everest,37
+2022-04,RY1,m,ford-focus,1
 2022-04,RY1,m,ford-ranger,133
 2022-04,RY1,m,ford-ranger-raptor,5
 2022-04,RY1,m,haval-h6,28
@@ -3498,6 +3501,7 @@ period,category,kind,id,units
 2022-06,RY1,m,bmw-x7,2
 2022-06,RY1,m,chevrolet-trailblazer,1
 2022-06,RY1,m,daihatsu-taft,1
+2022-06,RY1,m,ford-ecosport,1
 2022-06,RY1,m,ford-everest,27
 2022-06,RY1,m,ford-mustang,1
 2022-06,RY1,m,ford-ranger,104
@@ -16563,6 +16567,7 @@ period,category,kind,id,units
 2026-10,RY1,m,denza-z9-gt,3
 2026-10,RY1,m,farizon-supervan-sv6,1
 2026-10,RY1,m,ford-everest,28
+2026-10,RY1,m,ford-focus,1
 2026-10,RY1,m,ford-mustang,1
 2026-10,RY1,m,ford-ranger,42
 2026-10,RY1,m,ford-ranger-raptor,8

@@ -1012,6 +1012,7 @@ period,category,kind,id,units
 2021-03,RY1,m,ferrari-portofino,2
 2021-03,RY1,m,fiat-abarth-595,2
 2021-03,RY1,m,fomm-one,6
+2021-03,RY1,m,ford-ecosport,1
 2021-03,RY1,m,ford-everest,573
 2021-03,RY1,m,ford-mustang,17
 2021-03,RY1,m,ford-ranger,1629
@@ -1426,6 +1427,7 @@ period,category,kind,id,units
 2021-04,RY1,m,ferrari-488,3
 2021-04,RY1,m,fomm-one,7
 2021-04,RY1,m,ford-everest,505
+2021-04,RY1,m,ford-focus,2
 2021-04,RY1,m,ford-mustang,11
 2021-04,RY1,m,ford-ranger,1377
 2021-04,RY1,m,ford-ranger-raptor,120
@@ -1818,7 +1820,7 @@ period,category,kind,id,units
 2021-05,RY1,m,ferrari-gtc4lusso,1
 2021-05,RY1,m,fomm-one,3
 2021-05,RY1,m,ford-everest,518
-2021-05,RY1,m,ford-focus,1
+2021-05,RY1,m,ford-focus,3
 2021-05,RY1,m,ford-mustang,16
 2021-05,RY1,m,ford-ranger,1558
 2021-05,RY1,m,ford-ranger-raptor,109
@@ -2612,6 +2614,7 @@ period,category,kind,id,units
 2021-07,RY1,m,ferrari-812,1
 2021-07,RY1,m,fomm-one,7
 2021-07,RY1,m,ford-everest,259
+2021-07,RY1,m,ford-focus,1
 2021-07,RY1,m,ford-mustang,4
 2021-07,RY1,m,ford-ranger,875
 2021-07,RY1,m,ford-ranger-raptor,76
@@ -3383,6 +3386,7 @@ period,category,kind,id,units
 2021-09,RY1,m,ferrari-roma,1
 2021-09,RY1,m,fomm-one,5
 2021-09,RY1,m,ford-everest,315
+2021-09,RY1,m,ford-focus,1
 2021-09,RY1,m,ford-mustang,10
 2021-09,RY1,m,ford-ranger,1178
 2021-09,RY1,m,ford-ranger-raptor,131
@@ -5003,7 +5007,7 @@ period,category,kind,id,units
 2022-01,RY1,m,ferrari-488,2
 2022-01,RY1,m,ferrari-f8,4
 2022-01,RY1,m,ford-everest,428
-2022-01,RY1,m,ford-focus,1
+2022-01,RY1,m,ford-focus,2
 2022-01,RY1,m,ford-mustang,18
 2022-01,RY1,m,ford-mustang-mach-e,1
 2022-01,RY1,m,ford-ranger,1523
@@ -5414,7 +5418,7 @@ period,category,kind,id,units
 2022-02,RY1,m,fomm-one,3
 2022-02,RY1,m,ford-everest,556
 2022-02,RY1,m,ford-fiesta,1
-2022-02,RY1,m,ford-focus,1
+2022-02,RY1,m,ford-focus,3
 2022-02,RY1,m,ford-mustang,13
 2022-02,RY1,m,ford-mustang-mach-e,2
 2022-02,RY1,m,ford-ranger,1607
@@ -6264,6 +6268,7 @@ period,category,kind,id,units
 2022-04,RY1,m,ferrari-f8,3
 2022-04,RY1,m,fomm-one,1
 2022-04,RY1,m,ford-everest,450
+2022-04,RY1,m,ford-focus,1
 2022-04,RY1,m,ford-mustang,14
 2022-04,RY1,m,ford-mustang-mach-e,1
 2022-04,RY1,m,ford-ranger,1430
@@ -6686,7 +6691,9 @@ period,category,kind,id,units
 2022-05,RY1,m,ferrari-gtc4lusso,1
 2022-05,RY1,m,ferrari-roma,1
 2022-05,RY1,m,fomm-one,4
+2022-05,RY1,m,ford-ecosport,1
 2022-05,RY1,m,ford-everest,473
+2022-05,RY1,m,ford-focus,1
 2022-05,RY1,m,ford-mustang,11
 2022-05,RY1,m,ford-mustang-mach-e,3
 2022-05,RY1,m,ford-ranger,1609
@@ -7127,6 +7134,7 @@ period,category,kind,id,units
 2022-06,RY1,m,dfsk-glory-580,4
 2022-06,RY1,m,ferrari-488,1
 2022-06,RY1,m,ferrari-f8,7
+2022-06,RY1,m,ford-ecosport,1
 2022-06,RY1,m,ford-everest,453
 2022-06,RY1,m,ford-fiesta,1
 2022-06,RY1,m,ford-mustang,10
@@ -7987,7 +7995,9 @@ period,category,kind,id,units
 2022-08,RY1,m,ferrari-sf90,3
 2022-08,RY1,m,fiat-500,1
 2022-08,RY1,m,fomm-one,4
+2022-08,RY1,m,ford-ecosport,1
 2022-08,RY1,m,ford-everest,493
+2022-08,RY1,m,ford-focus,2
 2022-08,RY1,m,ford-mustang,11
 2022-08,RY1,m,ford-mustang-mach-e,2
 2022-08,RY1,m,ford-ranger,1756
@@ -14118,6 +14128,7 @@ period,category,kind,id,units
 2023-10,RY1,m,ferrari-f8,1
 2023-10,RY1,m,ferrari-sf90,3
 2023-10,RY1,m,fomm-one,2
+2023-10,RY1,m,ford-ecosport,1
 2023-10,RY1,m,ford-everest,869
 2023-10,RY1,m,ford-ranger,1285
 2023-10,RY1,m,ford-ranger-raptor,270
@@ -18274,6 +18285,7 @@ period,category,kind,id,units
 2024-07,RY1,m,ferrari-purosangue,2
 2024-07,RY1,m,ferrari-sf90,1
 2024-07,RY1,m,fomm-one,1
+2024-07,RY1,m,ford-ecosport,1
 2024-07,RY1,m,ford-everest,812
 2024-07,RY1,m,ford-mustang,4
 2024-07,RY1,m,ford-ranger,974
@@ -19263,6 +19275,7 @@ period,category,kind,id,units
 2024-09,RY1,m,ferrari-296,2
 2024-09,RY1,m,ferrari-f8,1
 2024-09,RY1,m,ford-everest,712
+2024-09,RY1,m,ford-focus,1
 2024-09,RY1,m,ford-mustang,1
 2024-09,RY1,m,ford-ranger,978
 2024-09,RY1,m,ford-ranger-raptor,135
@@ -20736,6 +20749,7 @@ period,category,kind,id,units
 2024-12,RY1,m,dfsk-glory-560,2
 2024-12,RY1,m,fomm-one,1
 2024-12,RY1,m,ford-everest,450
+2024-12,RY1,m,ford-focus,2
 2024-12,RY1,m,ford-ranger,583
 2024-12,RY1,m,ford-ranger-raptor,93
 2024-12,RY1,m,gwm-tank-300,36
@@ -22290,6 +22304,7 @@ period,category,kind,id,units
 2025-03,RY1,m,ferrari-purosangue,2
 2025-03,RY1,m,ferrari-roma,1
 2025-03,RY1,m,ford-everest,706
+2025-03,RY1,m,ford-focus,2
 2025-03,RY1,m,ford-mustang,5
 2025-03,RY1,m,ford-mustang-mach-e,1
 2025-03,RY1,m,ford-ranger,777
@@ -23340,6 +23355,7 @@ period,category,kind,id,units
 2025-05,RY1,m,ferrari-812,1
 2025-05,RY1,m,ferrari-purosangue,2
 2025-05,RY1,m,ford-everest,714
+2025-05,RY1,m,ford-focus,1
 2025-05,RY1,m,ford-mustang,4
 2025-05,RY1,m,ford-ranger,845
 2025-05,RY1,m,ford-ranger-raptor,154
@@ -23498,7 +23514,7 @@ period,category,kind,id,units
 2025-05,RY1,m,toyota-corolla,261
 2025-05,RY1,m,toyota-corolla-cross,1254
 2025-05,RY1,m,toyota-crown-crossover,3
-2025-05,RY1,m,toyota-crown-sport,2
+2025-05,RY1,m,toyota-crown-sport,3
 2025-05,RY1,m,toyota-fortuner,1413
 2025-05,RY1,m,toyota-gr-corolla,1
 2025-05,RY1,m,toyota-gr-supra,1
@@ -25659,7 +25675,7 @@ period,category,kind,id,units
 2025-09,RY1,m,toyota-corolla,288
 2025-09,RY1,m,toyota-corolla-cross,1209
 2025-09,RY1,m,toyota-crown-crossover,4
-2025-09,RY1,m,toyota-crown-sport,2
+2025-09,RY1,m,toyota-crown-sport,3
 2025-09,RY1,m,toyota-fortuner,1102
 2025-09,RY1,m,toyota-gr-corolla,1
 2025-09,RY1,m,toyota-gr-yaris,7
@@ -29518,7 +29534,7 @@ period,category,kind,id,units
 2026-04,RY1,m,toyota-corolla,97
 2026-04,RY1,m,toyota-corolla-cross,1202
 2026-04,RY1,m,toyota-crown-estate,1
-2026-04,RY1,m,toyota-crown-sport,1
+2026-04,RY1,m,toyota-crown-sport,2
 2026-04,RY1,m,toyota-fortuner,1381
 2026-04,RY1,m,toyota-gr-corolla,1
 2026-04,RY1,m,toyota-gr-supra,2
@@ -32160,6 +32176,7 @@ period,category,kind,id,units
 2026-09,RY1,m,ferrari-12cilindri,1
 2026-09,RY1,m,ferrari-296,1
 2026-09,RY1,m,ferrari-purosangue,1
+2026-09,RY1,m,ford-ecosport,1
 2026-09,RY1,m,ford-everest,545
 2026-09,RY1,m,ford-mustang,1
 2026-09,RY1,m,ford-mustang-mach-e,1
@@ -32708,6 +32725,7 @@ period,category,kind,id,units
 2026-10,RY1,m,farizon-supervan-sv6,5
 2026-10,RY1,m,ferrari-488,1
 2026-10,RY1,m,ford-everest,462
+2026-10,RY1,m,ford-focus,1
 2026-10,RY1,m,ford-mustang,4
 2026-10,RY1,m,ford-ranger,447
 2026-10,RY1,m,ford-ranger-raptor,83
@@ -33225,16 +33243,17 @@ period,category,kind,id,units
 2026-11,RY1,m,alfa-romeo-4c,1
 2026-11,RY1,m,audi-a5,13
 2026-11,RY1,m,audi-a7,1
-2026-11,RY1,m,audi-q3,10
+2026-11,RY1,m,audi-q3,13
 2026-11,RY1,m,audi-q5,7
 2026-11,RY1,m,audi-q7,1
 2026-11,RY1,m,audi-q8,1
 2026-11,RY1,m,audi-q8-e-tron,1
-2026-11,RY1,m,audi-rs5,1
+2026-11,RY1,m,audi-rs5,2
 2026-11,RY1,m,audi-tt,4
 2026-11,RY1,m,avatr-07,52
 2026-11,RY1,m,avatr-11,48
-2026-11,RY1,m,bentley-continental-gt,1
+2026-11,RY1,m,bentley-bentayga,1
+2026-11,RY1,m,bentley-continental-gt,2
 2026-11,RY1,m,bmw-2-series-coupe,4
 2026-11,RY1,m,bmw-2-series-gran-coupe,20
 2026-11,RY1,m,bmw-3-series,105
@@ -33305,6 +33324,7 @@ period,category,kind,id,units
 2026-11,RY1,m,honda-e-n1,2
 2026-11,RY1,m,honda-e-n2,112
 2026-11,RY1,m,honda-hr-v,1683
+2026-11,RY1,m,honda-prelude,1
 2026-11,RY1,m,honda-step-wgn,43
 2026-11,RY1,m,honda-wr-v,1
 2026-11,RY1,m,hongqi-e-hs9,10
@@ -33348,7 +33368,7 @@ period,category,kind,id,units
 2026-11,RY1,m,mazda-cx-5,42
 2026-11,RY1,m,mazda-cx-6e,149
 2026-11,RY1,m,mazda-cx-8,25
-2026-11,RY1,m,mazda-mazda2,221
+2026-11,RY1,m,mazda-mazda2,222
 2026-11,RY1,m,mazda-mazda3,4
 2026-11,RY1,m,mazda-mazda6,2
 2026-11,RY1,m,mazda-mazda6e,156
@@ -33420,6 +33440,7 @@ period,category,kind,id,units
 2026-11,RY1,m,rolls-royce-spectre,1
 2026-11,RY1,m,subaru-brz,4
 2026-11,RY1,m,subaru-forester,8
+2026-11,RY1,m,subaru-wrx,1
 2026-11,RY1,m,subaru-xv,1
 2026-11,RY1,m,suzuki-celerio,2
 2026-11,RY1,m,suzuki-ciaz,1
@@ -33430,16 +33451,18 @@ period,category,kind,id,units
 2026-11,RY1,m,suzuki-xl7,5
 2026-11,RY1,m,tesla-model-3,438
 2026-11,RY1,m,tesla-model-y,575
-2026-11,RY1,m,toyota-alphard,254
+2026-11,RY1,m,toyota-alphard,262
 2026-11,RY1,m,toyota-bz4x,238
 2026-11,RY1,m,toyota-camry,255
 2026-11,RY1,m,toyota-commuter,45
 2026-11,RY1,m,toyota-corolla,110
 2026-11,RY1,m,toyota-corolla-cross,959
 2026-11,RY1,m,toyota-crown-crossover,1
+2026-11,RY1,m,toyota-crown-sport,1
 2026-11,RY1,m,toyota-fortuner,913
+2026-11,RY1,m,toyota-gr-supra,1
 2026-11,RY1,m,toyota-gr-yaris,5
-2026-11,RY1,m,toyota-gr86,12
+2026-11,RY1,m,toyota-gr86,13
 2026-11,RY1,m,toyota-harrier,1
 2026-11,RY1,m,toyota-hilux-champ,2
 2026-11,RY1,m,toyota-hilux-revo,285
@@ -33468,7 +33491,7 @@ period,category,kind,id,units
 2026-11,RY1,m,wuling-air-ev,6
 2026-11,RY1,m,wuling-binguo,1
 2026-11,RY1,m,wuling-darion,152
-2026-11,RY1,m,xiaomi-su7,1
+2026-11,RY1,m,xiaomi-su7,4
 2026-11,RY1,m,xpeng-g6,196
 2026-11,RY1,m,xpeng-l03,291
 2026-11,RY1,m,xpeng-x9,149

@@ -115,7 +115,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2024-12,RY1,DFSK,GLORY 560,2,dfsk,dfsk-glory-560,dlt-web-5fb201db
 2024-12,RY1,FOMM,FOMM ONE,1,fomm,fomm-one,dlt-web-5fb201db
 2024-12,RY1,FORD,EVEREST,450,ford,ford-everest,dlt-web-5fb201db
-2024-12,RY1,FORD,Ford Focus,2,ford,,dlt-web-5fb201db
+2024-12,RY1,FORD,Ford Focus,2,ford,ford-focus,dlt-web-5fb201db
 2024-12,RY1,FORD,RANGER,583,ford,ford-ranger,dlt-web-5fb201db
 2024-12,RY1,FORD,RANGER RAPTOR,93,ford,ford-ranger-raptor,dlt-web-5fb201db
 2024-12,RY1,GWM TANK,300 HYBRID,36,gwm,gwm-tank-300,dlt-web-5fb201db

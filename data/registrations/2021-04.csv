@@ -103,7 +103,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2021-04,RY1,FORD,FORD RANGER iFBW9AR,1,ford,,dlt-web-5fb201db
 2021-04,RY1,FORD,FORD RANGER iFBW9B4,1,ford,,dlt-web-5fb201db
 2021-04,RY1,FORD,Ford Everest,5,ford,ford-everest,dlt-web-5fb201db
-2021-04,RY1,FORD,Ford Focus,2,ford,,dlt-web-5fb201db
+2021-04,RY1,FORD,Ford Focus,2,ford,ford-focus,dlt-web-5fb201db
 2021-04,RY1,FORD,MUSTANG,4,ford,ford-mustang,dlt-web-5fb201db
 2021-04,RY1,FORD,MUSTANG 2.3L ECOBOOST,4,ford,ford-mustang,dlt-web-5fb201db
 2021-04,RY1,FORD,MUSTANG 5.0 GT V8 PREMIUM,1,ford,ford-mustang,dlt-web-5fb201db

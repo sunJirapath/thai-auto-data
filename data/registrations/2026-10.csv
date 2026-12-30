@@ -137,7 +137,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-10,RY1,FARIZON,FARIZON SUPERVAN SV6,5,farizon,farizon-supervan-sv6,dlt-web-5fb201db
 2026-10,RY1,FERRARI,488 GTB,1,ferrari,ferrari-488,dlt-web-5fb201db
 2026-10,RY1,FORD,EVEREST,462,ford,ford-everest,dlt-web-5fb201db
-2026-10,RY1,FORD,Ford Focus,1,ford,,dlt-web-5fb201db
+2026-10,RY1,FORD,Ford Focus,1,ford,ford-focus,dlt-web-5fb201db
 2026-10,RY1,FORD,MUSTANG,1,ford,ford-mustang,dlt-web-5fb201db
 2026-10,RY1,FORD,MUSTANG 2.3 ECOBOOST PREMIUM,1,ford,ford-mustang,dlt-web-5fb201db
 2026-10,RY1,FORD,MUSTANG 2.3L ECOBOOST FASTBACK,1,ford,ford-mustang,dlt-web-5fb201db

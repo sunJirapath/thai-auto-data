@@ -129,7 +129,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2021-03,RY1,FORD,FORD RANGER,3,ford,ford-ranger,dlt-web-5fb201db
 2021-03,RY1,FORD,FORD RANGER iFBT9AR,1,ford,,dlt-web-5fb201db
 2021-03,RY1,FORD,FORD RANGER iFBW9AR,1,ford,,dlt-web-5fb201db
-2021-03,RY1,FORD,Ford Ecosport,1,ford,,dlt-web-5fb201db
+2021-03,RY1,FORD,Ford Ecosport,1,ford,ford-ecosport,dlt-web-5fb201db
 2021-03,RY1,FORD,Ford Everest,1,ford,ford-everest,dlt-web-5fb201db
 2021-03,RY1,FORD,Ford Fiesta,1,ford,,dlt-web-5fb201db
 2021-03,RY1,FORD,MUSTANG,4,ford,ford-mustang,dlt-web-5fb201db

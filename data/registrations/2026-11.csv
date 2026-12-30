@@ -18,7 +18,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,AUDI,A5 SB e-hybrid q Tech Pro,3,audi,audi-a5,dlt-web-5fb201db
 2026-11,RY1,AUDI,A7 SB 55 TFSIe q Sline,1,audi,audi-a7,dlt-web-5fb201db
 2026-11,RY1,AUDI,Q3 S line Tech Plus,6,audi,audi-q3,dlt-web-5fb201db
-2026-11,RY1,AUDI,Q3 SB S line Tech Plus,3,audi,,dlt-web-5fb201db
+2026-11,RY1,AUDI,Q3 SB S line Tech Plus,3,audi,audi-q3,dlt-web-5fb201db
 2026-11,RY1,AUDI,Q3 SB quattro S line Tech Pro,2,audi,audi-q3,dlt-web-5fb201db
 2026-11,RY1,AUDI,Q3 quattro S line Tech Pro,2,audi,audi-q3,dlt-web-5fb201db
 2026-11,RY1,AUDI,Q5 SB e-hybrid q Tech Pro,2,audi,audi-q5,dlt-web-5fb201db
@@ -26,7 +26,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,AUDI,Q7 TFSI e q S line edition one,1,audi,audi-q7,dlt-web-5fb201db
 2026-11,RY1,AUDI,Q8 60 TFSI e q S line BE,1,audi,audi-q8,dlt-web-5fb201db
 2026-11,RY1,AUDI,Q8 etron 55 q BE,1,audi,audi-q8-e-tron,dlt-web-5fb201db
-2026-11,RY1,AUDI,RS 5 COUPE,1,audi,,dlt-web-5fb201db
+2026-11,RY1,AUDI,RS 5 COUPE,1,audi,audi-rs5,dlt-web-5fb201db
 2026-11,RY1,AUDI,RS 5 Coupe q competition,1,audi,audi-rs5,dlt-web-5fb201db
 2026-11,RY1,AUDI,TT Coupe 45 TFSI q S line,1,audi,audi-tt,dlt-web-5fb201db
 2026-11,RY1,AUDI,TT Coupe Final Icon Black,3,audi,audi-tt,dlt-web-5fb201db
@@ -37,9 +37,9 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,AVATR,AVATR 11 STANDARD RANGE,1,avatr,avatr-11,dlt-web-5fb201db
 2026-11,RY1,AVATR,AVATR 11 ULTRA,10,avatr,avatr-11,dlt-web-5fb201db
 2026-11,RY1,AVATR,AVATR 11 ULTRA AWD,9,avatr,avatr-11,dlt-web-5fb201db
-2026-11,RY1,BENTLEY,BENTAYGA AZURE V8,1,bentley,,dlt-web-5fb201db
+2026-11,RY1,BENTLEY,BENTAYGA AZURE V8,1,bentley,bentley-bentayga,dlt-web-5fb201db
 2026-11,RY1,BENTLEY,CONTINENTAL GT,1,bentley,bentley-continental-gt,dlt-web-5fb201db
-2026-11,RY1,BENTLEY,CONTINENTAL GT MULLINER,1,bentley,,dlt-web-5fb201db
+2026-11,RY1,BENTLEY,CONTINENTAL GT MULLINER,1,bentley,bentley-continental-gt,dlt-web-5fb201db
 2026-11,RY1,BMW,220 Gran Coupe M Sport Pr,17,bmw,bmw-2-series-gran-coupe,dlt-web-5fb201db
 2026-11,RY1,BMW,220i Gran Coupe M Sport,3,bmw,bmw-2-series-gran-coupe,dlt-web-5fb201db
 2026-11,RY1,BMW,320Li Limousine LWB RHD,10,bmw,bmw-3-series,dlt-web-5fb201db
@@ -163,7 +163,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,HONDA,CIVIC TYPE R RACING BLACK,2,honda,honda-civic-type-r,dlt-web-5fb201db
 2026-11,RY1,HONDA,CR-V,418,honda,honda-cr-v,dlt-web-5fb201db
 2026-11,RY1,HONDA,HR-V,1683,honda,honda-hr-v,dlt-web-5fb201db
-2026-11,RY1,HONDA,PRELUDE ON LIMITED EDITION,1,honda,,dlt-web-5fb201db
+2026-11,RY1,HONDA,PRELUDE ON LIMITED EDITION,1,honda,honda-prelude,dlt-web-5fb201db
 2026-11,RY1,HONDA,STEP WGN,37,honda,honda-step-wgn,dlt-web-5fb201db
 2026-11,RY1,HONDA,STEP WGN e-HEV SPADA PREMIUM,6,honda,honda-step-wgn,dlt-web-5fb201db
 2026-11,RY1,HONDA,WR-V,1,honda,honda-wr-v,dlt-web-5fb201db
@@ -226,7 +226,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,MAZDA,CX-3,26,mazda,mazda-cx-3,dlt-web-5fb201db
 2026-11,RY1,MAZDA,CX-6e,149,mazda,mazda-cx-6e,dlt-web-5fb201db
 2026-11,RY1,MAZDA,MAZDA 2,221,mazda,mazda-mazda2,dlt-web-5fb201db
-2026-11,RY1,MAZDA,MAZDA 2 15MB,1,mazda,,dlt-web-5fb201db
+2026-11,RY1,MAZDA,MAZDA 2 15MB,1,mazda,mazda-mazda2,dlt-web-5fb201db
 2026-11,RY1,MAZDA,MAZDA 3,4,mazda,mazda-mazda3,dlt-web-5fb201db
 2026-11,RY1,MAZDA,MAZDA 6,2,mazda,mazda-mazda6,dlt-web-5fb201db
 2026-11,RY1,MAZDA,MAZDA BT-50,3,mazda,mazda-bt-50,dlt-web-5fb201db
@@ -370,7 +370,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,SUBARU,BRZ STI SPORT YELLOW EDITION,1,subaru,subaru-brz,dlt-web-5fb201db
 2026-11,RY1,SUBARU,FORESTER 2.0i-S ES,1,subaru,subaru-forester,dlt-web-5fb201db
 2026-11,RY1,SUBARU,FORESTER 2.5i-S AWD CVT,7,subaru,subaru-forester,dlt-web-5fb201db
-2026-11,RY1,SUBARU,WRX S4 STI S210,1,subaru,,dlt-web-5fb201db
+2026-11,RY1,SUBARU,WRX S4 STI S210,1,subaru,subaru-wrx,dlt-web-5fb201db
 2026-11,RY1,SUBARU,XV 2.0i-P ES,1,subaru,subaru-xv,dlt-web-5fb201db
 2026-11,RY1,SUZUKI,CELERIO GL 1.0L,2,suzuki,suzuki-celerio,dlt-web-5fb201db
 2026-11,RY1,SUZUKI,CIAZ GLX 1.25L CVT,1,suzuki,suzuki-ciaz,dlt-web-5fb201db
@@ -403,17 +403,17 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,TOYOTA,ALPHARD 2.5 SC PACKAGE,1,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID EXECUTIVE,9,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID G,5,toyota,toyota-alphard,dlt-web-5fb201db
-2026-11,RY1,TOYOTA,ALPHARD HYBRID G 2WD,4,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID G 2WD,4,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID G E-FOUR,7,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID X,9,toyota,toyota-alphard,dlt-web-5fb201db
-2026-11,RY1,TOYOTA,ALPHARD HYBRID X 2WD,3,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD HYBRID X 2WD,3,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID X E-FOUR,1,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID Z,2,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID Z 2.5L,18,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID Z 2.5L E-FOUR,2,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID Z 2WD,102,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD HYBRID Z E-FOUR,8,toyota,toyota-alphard,dlt-web-5fb201db
-2026-11,RY1,TOYOTA,ALPHARD X E-FOUR  HYBRID 2.5L,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,ALPHARD X E-FOUR  HYBRID 2.5L,1,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD Z 2.5L,2,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD Z 2WD,9,toyota,toyota-alphard,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,ALPHARD Z HYBRID 2.5L,7,toyota,toyota-alphard,dlt-web-5fb201db
@@ -423,11 +423,11 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,TOYOTA,COMMUTER,45,toyota,toyota-commuter,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,COROLLA CROSS,959,toyota,toyota-corolla-cross,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,CROWN CROSSOVER RS ADVANCED,1,toyota,toyota-crown-crossover,dlt-web-5fb201db
-2026-11,RY1,TOYOTA,CROWN HYBRID SPORT Z 4WD,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,CROWN HYBRID SPORT Z 4WD,1,toyota,toyota-crown-sport,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,Corolla,110,toyota,toyota-corolla,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,Fortuner,913,toyota,toyota-fortuner,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,GR 86 RZ,1,toyota,toyota-gr86,dlt-web-5fb201db
-2026-11,RY1,TOYOTA,GR SUPRA RZ 2WD,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR SUPRA RZ 2WD,1,toyota,toyota-gr-supra,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,GR YARIS,2,toyota,toyota-gr-yaris,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,GR YARIS RZ HIGH PERFORMANCE,2,toyota,toyota-gr-yaris,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,GR86 CUP CAR BASIC,2,toyota,toyota-gr86,dlt-web-5fb201db
@@ -435,7 +435,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,TOYOTA,GR86 RZ,2,toyota,toyota-gr86,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,GR86 RZ 2WD,3,toyota,toyota-gr86,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,GR86 RZ AT,1,toyota,toyota-gr86,dlt-web-5fb201db
-2026-11,RY1,TOYOTA,GR86 SZ AT,1,toyota,,dlt-web-5fb201db
+2026-11,RY1,TOYOTA,GR86 SZ AT,1,toyota,toyota-gr86,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,HARRIER HYBRID Z LEATHER,1,toyota,toyota-harrier,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,HILUX CHAMP,2,toyota,toyota-hilux-champ,dlt-web-5fb201db
 2026-11,RY1,TOYOTA,HILUX REVO,285,toyota,toyota-hilux-revo,dlt-web-5fb201db
@@ -482,10 +482,10 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-11,RY1,WULING,Air EV LR,6,wuling,wuling-air-ev,dlt-web-5fb201db
 2026-11,RY1,WULING,Bingou SRDTH CCS2,1,wuling,wuling-binguo,dlt-web-5fb201db
 2026-11,RY1,WULING,DARION EV,152,wuling,wuling-darion,dlt-web-5fb201db
-2026-11,RY1,XIAOMI,SU7,1,xiaomi,,dlt-web-5fb201db
+2026-11,RY1,XIAOMI,SU7,1,xiaomi,xiaomi-su7,dlt-web-5fb201db
 2026-11,RY1,XIAOMI,SU7 MAX,1,xiaomi,xiaomi-su7,dlt-web-5fb201db
-2026-11,RY1,XIAOMI,SU7 PRO,1,xiaomi,,dlt-web-5fb201db
-2026-11,RY1,XIAOMI,SU7 ULTRA,1,xiaomi,,dlt-web-5fb201db
+2026-11,RY1,XIAOMI,SU7 PRO,1,xiaomi,xiaomi-su7,dlt-web-5fb201db
+2026-11,RY1,XIAOMI,SU7 ULTRA,1,xiaomi,xiaomi-su7,dlt-web-5fb201db
 2026-11,RY1,XPENG,G6 AWD Performance,12,xpeng,xpeng-g6,dlt-web-5fb201db
 2026-11,RY1,XPENG,G6 RWD Long Range,129,xpeng,xpeng-g6,dlt-web-5fb201db
 2026-11,RY1,XPENG,G6 RWD Standard Range,54,xpeng,xpeng-g6,dlt-web-5fb201db

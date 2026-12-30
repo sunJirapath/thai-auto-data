@@ -134,7 +134,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-09,RY1,FERRARI,296 GTS,1,ferrari,ferrari-296,dlt-web-5fb201db
 2026-09,RY1,FERRARI,PUROSANGUE,1,ferrari,ferrari-purosangue,dlt-web-5fb201db
 2026-09,RY1,FORD,EVEREST,545,ford,ford-everest,dlt-web-5fb201db
-2026-09,RY1,FORD,Ford Ecosport,1,ford,,dlt-web-5fb201db
+2026-09,RY1,FORD,Ford Ecosport,1,ford,ford-ecosport,dlt-web-5fb201db
 2026-09,RY1,FORD,MUSTANG ECOBOOST PREMIUM,1,ford,ford-mustang,dlt-web-5fb201db
 2026-09,RY1,FORD,MUSTANG MACH-E RWD,1,ford,ford-mustang-mach-e,dlt-web-5fb201db
 2026-09,RY1,FORD,RANGER,541,ford,ford-ranger,dlt-web-5fb201db
