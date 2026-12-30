@@ -547,16 +547,18 @@ def page_html(slug, p):
 <meta property="og:title" content="{escape(social_title)}">
 <meta property="og:description" content="{social_desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}site/og-image.png">
+<meta property="og:image" content="{SITE}site/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Thai new-vehicle registrations · ยอดจดทะเบียนรถใหม่ในไทย">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{escape(social_title)}">
 <meta name="twitter:description" content="{social_desc}">
-<meta name="twitter:image" content="{SITE}site/og-image.png">
+<meta name="twitter:image" content="{SITE}site/og-image.png?v=2">
 <meta name="twitter:image:alt" content="Thai new-vehicle registrations · ยอดจดทะเบียนรถใหม่ในไทย">
 <meta property="og:locale" content="th_TH">
+<link rel="icon" href="{up}site/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}site/icon-192.png?v=2">
 <script src="{up}site/theme.js"></script>
 <script defer src="{up}site/mobile-nav.js" data-root="{up}"></script>
 <script defer src="{up}site/search.js" data-root="{up}"></script>
@@ -569,6 +571,7 @@ def page_html(slug, p):
 <body>
 <main style="max-width:1000px;margin:0 auto;padding:16px">
 <section class="card">
+  <a class="brand" href="{up}"><img src="{up}site/favicon.svg?v=2" width="32" height="32" alt="">Thai Auto Data</a>
   <div class="global-search" id="globalSearch" role="search" hidden></div>
   <button type="button" id="themeToggle" hidden></button>
   <h1>{p['h1']}</h1>
