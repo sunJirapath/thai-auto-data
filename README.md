@@ -88,7 +88,7 @@ Or clone the whole repository: `git clone https://github.com/sunJirapath/thai-au
 - **These are new-vehicle registrations, not sales.** A car sold in one month may be registered the next, so these numbers will not match sales figures from the Federation of Thai Industries or the manufacturers.
 - **Vehicle categories:** `RY1` = private passenger car, up to 7 seats (ร.ย.1); `RY2` = private passenger car, more than 7 seats (ร.ย.2); `RY3` = private truck (ร.ย.3). Motorcycles and all other categories are excluded. Many four-door pickups are registered as RY1.
 - **New vehicles only.** Only the DLT's new-registration statistics are used, never its general registration statistics (which include used vehicles registered again).
-- **January is almost double December every year.** This pattern is in the DLT data itself, not an error.
+- **January is far above the previous December every year.** Total registrations were about 1.7 to 2.1 times the December level in January 2022 through January 2026. This pattern is in the DLT data itself, not an error.
 - **Provinces count where a vehicle is registered.** Company and leasing vehicles registered in Bangkok make Bangkok more than half the country.
 - **Model level only.** The DLT names vehicles inconsistently. Some brands report the model (`YARIS ATIV`), others report a variant (`BYD ATTO3 (480KM-EXT)`). Everything is grouped at model level, and counts are never split down to trims.
 - **Brand totals follow the DLT brand; models follow the car.** A few GWM-group cars are recorded under GWM but sold as Haval or POER (Haval H6, POER Sahar). They count in GWM's brand total and in the Haval H6 / POER Sahar model, so a brand's models need not add up to its total.
@@ -112,6 +112,14 @@ python scripts/build_seo.py
 python scripts/build_seo.py --check
 ```
 
+Run the data and calculation tests before committing. They need only Python and Node.js, with no packages to install.
+
+```sh
+python scripts/test_car_data.py
+python scripts/test_vehicle_details.py
+node --test scripts/test_costs.js scripts/test_variants.js
+```
+
 ## Questions this data can answer
 
 - How many new cars were registered in Thailand last month, and how does that compare with last year?
@@ -123,7 +131,7 @@ python scripts/build_seo.py --check
 
 **Note:** these are registrations, a close proxy for "car sales in Thailand" but not the same thing. When quoting a number, call it registrations.
 
-See [llms.txt](llms.txt) for a dataset overview and [datapackage.json](datapackage.json) for machine-readable schemas.
+See [llms.txt](llms.txt) for a dataset overview and [datapackage.json](datapackage.json) for machine-readable schemas of the registration, price and reference files. It does not yet cover the specification, equipment, trim-alias, price-year, lifecycle, source-review or provisional-total files.
 
 **Keywords:** Thailand car sales, Thai new vehicle registrations, Thailand EV market, Thailand automotive statistics, car market share Thailand, Thai car prices, Department of Land Transport (DLT) open data, ยอดขายรถยนต์, ยอดจดทะเบียนรถใหม่
 
