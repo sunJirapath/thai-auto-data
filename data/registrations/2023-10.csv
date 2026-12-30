@@ -115,7 +115,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2023-10,RY1,FOMM,FOMM ONE,2,fomm,fomm-one,dlt-web-5fb201db
 2023-10,RY1,FORD,EVEREST,869,ford,ford-everest,dlt-web-5fb201db
 2023-10,RY1,FORD,FORD RANGER iFBT9AR,1,ford,,dlt-web-5fb201db
-2023-10,RY1,FORD,Ford Ecosport,1,ford,,dlt-web-5fb201db
+2023-10,RY1,FORD,Ford Ecosport,1,ford,ford-ecosport,dlt-web-5fb201db
 2023-10,RY1,FORD,RANGER,1280,ford,ford-ranger,dlt-web-5fb201db
 2023-10,RY1,FORD,RANGER RAPTOR,270,ford,ford-ranger-raptor,dlt-web-5fb201db
 2023-10,RY1,FORD,RANGER SWB,5,ford,ford-ranger,dlt-web-5fb201db

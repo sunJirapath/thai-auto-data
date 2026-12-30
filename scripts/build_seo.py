@@ -282,11 +282,16 @@ def car_stats():
     return {k: sorted(v) for k, v in by.items()}
 
 
+def history_only(r):
+    """Same as historyOnly() in site/variants.js."""
+    return "[history-only]" in (r.get("note") or "")
+
+
 def current_low(price_rows):
     """Same as priceRange(id, true)[0] in site/app.js: newest list row per variant first, then verified only, then lowest."""
     latest = {}
     for r in price_rows:
-        if r["price_type"] != "list":
+        if r["price_type"] != "list" or history_only(r):
             continue
         k = (r["model_id"], r["variant"])
         when = (r["effective_from"] or r["published_on"] or r["observed_on"], r["observed_on"])
@@ -305,18 +310,29 @@ def car_prices():
     return current_low(rows("data/prices.csv"))
 
 
+def norm(name):
+    """Trim-name key, same as norm() in site/variants.js."""
+    return " ".join((name or "").split()).lower()
+
+
 @lru_cache(maxsize=None)
 def car_specs():
-    """One representative trim per model (the priced trim when it has specs). Blank = unknown. Needs an explicit source."""
+    """One representative trim per model (the cheapest priced trim when it has specs). Blank = unknown. Needs an explicit source."""
     if not (ROOT / "data/specs.csv").exists():
         return {}
-    price, out = car_prices(), {}
+    price, out, best = car_prices(), {}, {}
+    listed = {(r["model_id"], norm(r["variant"])) for r in rows("data/prices.csv") if r["price_type"] == "list" and not history_only(r)}
+    aliases = {(r["model_id"], norm(r["spec_variant"])): norm(r["price_variant"])
+               for r in rows("data/variant_aliases.csv")} if (ROOT / "data/variant_aliases.csv").exists() else {}
     for r in rows("data/specs.csv"):
         if not r["source_url"]:
             continue
-        want = price.get(r["model_id"], {}).get("variant")
-        if r["model_id"] not in out or (r["variant"] == want and out[r["model_id"]]["variant"] != want):
-            out[r["model_id"]] = r
+        mid, k = r["model_id"], norm(r["variant"])
+        want = norm(price.get(mid, {}).get("variant"))
+        # An exact trim beats an alias, and a name that is itself a listed trim is never aliased (site/variants.js).
+        rank = 0 if not want else 2 if k == want else int((mid, k) not in listed and aliases.get((mid, k)) == want)
+        if mid not in out or rank > best[mid]:
+            out[mid], best[mid] = r, rank
     return out
 
 
@@ -385,10 +401,16 @@ def price_source(mid):
     return f"{source_link(p['source_url'], p['source_publisher'] or 'source')}, {p['observed_on']}" if p else "–"
 
 
+def spec_links(s, fallback="source"):
+    extra = s.get("supplement_url")  # optional column
+    return (source_link(s["source_url"], s["source_label"] or fallback)
+            + (f" · {source_link(extra, 'supplement · แหล่งเสริม')}" if extra else ""))
+
+
 def spec_source(s):
     if not s:
         return "–"
-    return f"{escape(s['variant'] or '–')}<br>{source_link(s['source_url'], s['source_label'] or 'source')}"
+    return f"{escape(s['variant'] or '–')}<br>{spec_links(s)}"
 
 
 def models_hub(f):
@@ -436,7 +458,7 @@ def cars(f):
                       f'ราคาเป็นข้อมูลจากแหล่งที่ระบุ ไม่รวมโปรโมชันชั่วคราว · Not a promotion; check the dealer for today\'s price.</p>')
         if spec:
             notes += (f'<p class="note">สเปกรุ่นตัวแทน · Representative trim; blank = unknown. Source: '
-                      f'<a href="{escape(spec_s["source_url"])}" rel="nofollow">{escape(spec_s["source_label"] or spec_s["source_url"])}</a></p>')
+                      f'{spec_links(spec_s, spec_s["source_url"])}</p>')
         csvs = ["summaries/model_monthly.csv"] + (["data/prices.csv"] if p else []) + (["data/specs.csv"] if spec else [])
         th = f"{names[mid]} จดทะเบียนใหม่ {n(s['total'])} คันใน {s['months']} เดือนที่มีข้อมูล" + (f" ({n(s['y12'])} คันใน 12 เดือนล่าสุด)" if s["n12"] else "")
         en = f"{names[mid]}: {n(s['total'])} new registrations across {s['months']} months with data" + (f", {n(s['y12'])} in the latest 12 months" if s["n12"] else "")
@@ -617,6 +639,8 @@ def main():
     row = lambda day, thb, status: dict(model_id="m", variant="v", price_type="list", price_thb=thb, effective_from="",
                                         published_on="", observed_on=day, status=status)
     assert not current_low([row("2026-01-01", "1", "verified"), row("2026-02-01", "2", "unverified")]), "stale price resurfaced"
+    past = dict(row("2026-03-01", "0", "verified"), note="x [history-only]")
+    assert current_low([row("2026-01-01", "1", "verified"), past])["m"]["price_thb"] == "1" and not current_low([past]), "history-only price is current"
     assert len({c[0] for c in COMPARES}) == len({frozenset(c[1:3]) for c in COMPARES}) == len(COMPARES), "duplicate comparison"
     f = build_facts()
     idx_p, map_p = ROOT / "index.html", ROOT / "sitemap.xml"

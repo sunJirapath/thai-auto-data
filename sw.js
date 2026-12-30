@@ -1,20 +1,23 @@
 'use strict';
 
 const cachePrefix = 'thai-auto-data-offline-';
-const cacheName = cachePrefix + '18';
+const cacheName = cachePrefix + '21';
 const scope = new URL(self.registration.scope);
 const chart = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
 const shell = [
   './', 'manifest.webmanifest', 'site/icon-192.png', 'site/icon-512.png',
   'summaries/areas/all.csv', 'data/prices.csv', 'summaries/model_monthly.csv',
-  'site/drive.svg', 'site/favicon.svg', 'site/style.css', 'site/theme.js', 'site/search.js', 'site/tables.js', 'site/costs.js', 'site/th-provinces.geojson', 'summaries/province_bev.csv', 'data/sources.csv', 'site/mobile-nav.js', 'site/app.js', 'site/i18n-th.js', 'site/analytics.js', 'site/analytics.css', 'data/specs.csv', chart,
+  'site/drive.svg', 'site/favicon.svg', 'site/style.css', 'site/theme.js', 'site/search.js', 'site/tables.js', 'site/costs.js', 'site/variants.js', 'data/variant_aliases.csv', 'site/th-provinces.geojson', 'summaries/province_bev.csv', 'data/sources.csv', 'site/mobile-nav.js', 'site/app.js', 'site/i18n-th.js', 'site/analytics.js', 'site/analytics.css', 'data/specs.csv', chart,
   'summaries/market_monthly.csv', 'summaries/province_monthly.csv',
   'data/brands.csv', 'data/models.csv', 'data/provinces.csv', 'data/population.csv'
 ];
+// addAll would fail the whole install if one of these were missing
+const optional = ['data/price_years.csv', 'data/vehicle_details.csv', 'data/model_lifecycle.csv', 'data/source_review.csv'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName)
-    .then(cache => cache.addAll(shell.map(path => new URL(path, scope)))));
+    .then(cache => cache.addAll(shell.map(path => new URL(path, scope)))
+      .then(() => Promise.all(optional.map(path => cache.add(new URL(path, scope)).catch(() => {}))))));
 });
 
 self.addEventListener('message', event => {

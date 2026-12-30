@@ -2476,7 +2476,7 @@ period,category,kind,id,units
 2022-01,RY1,m,chevrolet-colorado,1
 2022-01,RY1,m,dfsk-glory-580,1
 2022-01,RY1,m,ford-everest,59
-2022-01,RY1,m,ford-focus,1
+2022-01,RY1,m,ford-focus,2
 2022-01,RY1,m,ford-mustang,2
 2022-01,RY1,m,ford-ranger,134
 2022-01,RY1,m,ford-ranger-raptor,13
@@ -2690,7 +2690,7 @@ period,category,kind,id,units
 2022-02,RY1,m,chevrolet-captiva,1
 2022-02,RY1,m,ford-everest,53
 2022-02,RY1,m,ford-fiesta,1
-2022-02,RY1,m,ford-focus,1
+2022-02,RY1,m,ford-focus,2
 2022-02,RY1,m,ford-ranger,131
 2022-02,RY1,m,ford-ranger-raptor,13
 2022-02,RY1,m,haval-h6,12
@@ -3318,6 +3318,7 @@ period,category,kind,id,units
 2022-05,RY1,m,dfsk-glory-560,1
 2022-05,RY1,m,dfsk-glory-580,1
 2022-05,RY1,m,ford-everest,32
+2022-05,RY1,m,ford-focus,1
 2022-05,RY1,m,ford-ranger,82
 2022-05,RY1,m,ford-ranger-raptor,7
 2022-05,RY1,m,haval-h6,22
@@ -3967,6 +3968,7 @@ period,category,kind,id,units
 2022-08,RY1,m,bmw-z4,2
 2022-08,RY1,m,dfsk-glory-580,1
 2022-08,RY1,m,ford-everest,48
+2022-08,RY1,m,ford-focus,2
 2022-08,RY1,m,ford-mustang,1
 2022-08,RY1,m,ford-ranger,176
 2022-08,RY1,m,ford-ranger-raptor,5
@@ -7118,6 +7120,7 @@ period,category,kind,id,units
 2023-10,RY1,m,byd-atto-3,104
 2023-10,RY1,m,byd-dolphin,185
 2023-10,RY1,m,chevrolet-corvette,1
+2023-10,RY1,m,ford-ecosport,1
 2023-10,RY1,m,ford-everest,94
 2023-10,RY1,m,ford-ranger,142
 2023-10,RY1,m,ford-ranger-raptor,39

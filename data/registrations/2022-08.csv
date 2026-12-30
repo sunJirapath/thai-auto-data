@@ -114,8 +114,8 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2022-08,RY1,FORD,FORD RANGER iJBT9AR,1,ford,,dlt-web-5fb201db
 2022-08,RY1,FORD,FORD RANGER iJBW9AH,1,ford,,dlt-web-5fb201db
 2022-08,RY1,FORD,FORD RANGER iJBW9B4,1,ford,,dlt-web-5fb201db
-2022-08,RY1,FORD,Ford Ecosport,1,ford,,dlt-web-5fb201db
-2022-08,RY1,FORD,Ford Focus,2,ford,,dlt-web-5fb201db
+2022-08,RY1,FORD,Ford Ecosport,1,ford,ford-ecosport,dlt-web-5fb201db
+2022-08,RY1,FORD,Ford Focus,2,ford,ford-focus,dlt-web-5fb201db
 2022-08,RY1,FORD,MUSTANG,5,ford,ford-mustang,dlt-web-5fb201db
 2022-08,RY1,FORD,MUSTANG 2.3L ECOBOOST,1,ford,ford-mustang,dlt-web-5fb201db
 2022-08,RY1,FORD,MUSTANG 2.3L ECOBOOST FASTBACK,2,ford,ford-mustang,dlt-web-5fb201db

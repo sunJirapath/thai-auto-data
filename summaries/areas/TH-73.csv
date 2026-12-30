@@ -4575,6 +4575,7 @@ period,category,kind,id,units
 2024-07,RY1,m,byd-dolphin,7
 2024-07,RY1,m,byd-seal,1
 2024-07,RY1,m,deepal-s07,4
+2024-07,RY1,m,ford-ecosport,1
 2024-07,RY1,m,ford-everest,6
 2024-07,RY1,m,ford-ranger,3
 2024-07,RY1,m,ford-ranger-raptor,1
@@ -5521,6 +5522,7 @@ period,category,kind,id,units
 2025-03,RY1,m,byd-sealion-7,5
 2025-03,RY1,m,deepal-s07,2
 2025-03,RY1,m,ford-everest,3
+2025-03,RY1,m,ford-focus,1
 2025-03,RY1,m,ford-ranger,4
 2025-03,RY1,m,ford-ranger-raptor,1
 2025-03,RY1,m,honda-accord,2

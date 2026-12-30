@@ -1012,6 +1012,7 @@ period,model_id,category,variant,units
 2021-03,fiat-abarth-595,RY1,500 ABARTH 595 TURISMO MTA,1
 2021-03,fiat-abarth-595,RY1,ABARTH 595 PISTA,1
 2021-03,fomm-one,RY1,FOMM ONE,6
+2021-03,ford-ecosport,RY1,FORD ECOSPORT,1
 2021-03,ford-everest,RY1,EVEREST,563
 2021-03,ford-everest,RY1,FORD EVEREST,1
 2021-03,ford-everest,RY1,FORD EVEREST ZFAE9GD,2
@@ -1496,6 +1497,7 @@ period,model_id,category,variant,units
 2021-04,ford-everest,RY1,FORD EVEREST,5
 2021-04,ford-everest,RY1,FORD EVEREST ZFAE9BC,1
 2021-04,ford-everest,RY1,FORD EVEREST ZJAE9BC,2
+2021-04,ford-focus,RY1,FORD FOCUS,2
 2021-04,ford-mustang,RY1,MUSTANG,4
 2021-04,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST,4
 2021-04,ford-mustang,RY1,MUSTANG 5.0 GT V8 PREMIUM,1
@@ -1903,6 +1905,7 @@ period,model_id,category,variant,units
 2021-05,ford-everest,RY1,FORD EVEREST,1
 2021-05,ford-everest,RY1,FORD EVEREST ZFAE9GD,1
 2021-05,ford-focus,RY1,FOCUS,1
+2021-05,ford-focus,RY1,FORD FOCUS,2
 2021-05,ford-mustang,RY1,MUSTANG,7
 2021-05,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST,1
 2021-05,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST,3
@@ -2763,6 +2766,7 @@ period,model_id,category,variant,units
 2021-07,ferrari-812,RY1,812 GTS,1
 2021-07,fomm-one,RY1,FOMM ONE,7
 2021-07,ford-everest,RY1,EVEREST,259
+2021-07,ford-focus,RY1,FORD FOCUS,1
 2021-07,ford-mustang,RY1,MUSTANG,1
 2021-07,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST,1
 2021-07,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST,1
@@ -3550,6 +3554,7 @@ period,model_id,category,variant,units
 2021-09,ford-everest,RY1,FORD EVEREST ZFAE9BC,1
 2021-09,ford-everest,RY1,FORD EVEREST ZFAE9GD,1
 2021-09,ford-everest,RY1,FORD EVEREST ZJAE9BC,2
+2021-09,ford-focus,RY1,FORD FOCUS,1
 2021-09,ford-mustang,RY1,MUSTANG,5
 2021-09,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST,1
 2021-09,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST,2
@@ -5278,6 +5283,7 @@ period,model_id,category,variant,units
 2022-01,ford-everest,RY1,FORD EVEREST ZFAE9GD,1
 2022-01,ford-everest,RY1,FORD EVEREST ZJAE9BC,1
 2022-01,ford-focus,RY1,FOCUS,1
+2022-01,ford-focus,RY1,FORD FOCUS,1
 2022-01,ford-mustang,RY1,MUSTANG,6
 2022-01,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST PREMIUM,3
 2022-01,ford-mustang,RY1,MUSTANG 2.3L CONVERTIBLE,2
@@ -5709,6 +5715,7 @@ period,model_id,category,variant,units
 2022-02,ford-everest,RY1,FORD EVEREST ZJAE9BC,1
 2022-02,ford-fiesta,RY1,FIESTA,1
 2022-02,ford-focus,RY1,FOCUS,1
+2022-02,ford-focus,RY1,FORD FOCUS,2
 2022-02,ford-mustang,RY1,MUSTANG,5
 2022-02,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST PREMIUM,1
 2022-02,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST,1
@@ -6641,6 +6648,7 @@ period,model_id,category,variant,units
 2022-04,fomm-one,RY1,FOMM ONE,1
 2022-04,ford-everest,RY1,EVEREST,449
 2022-04,ford-everest,RY1,FORD EVEREST ZFAE9GD,1
+2022-04,ford-focus,RY1,FORD FOCUS,1
 2022-04,ford-mustang,RY1,MUSTANG,4
 2022-04,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST FASTBACK,1
 2022-04,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST PREMIUM,2
@@ -7105,8 +7113,10 @@ period,model_id,category,variant,units
 2022-05,ferrari-gtc4lusso,RY1,GTC4LUSSO T,1
 2022-05,ferrari-roma,RY1,ROMA,1
 2022-05,fomm-one,RY1,FOMM ONE,4
+2022-05,ford-ecosport,RY1,FORD ECOSPORT,1
 2022-05,ford-everest,RY1,EVEREST,472
 2022-05,ford-everest,RY1,FORD EVEREST ZFAE9BC,1
+2022-05,ford-focus,RY1,FORD FOCUS,1
 2022-05,ford-mustang,RY1,MUSTANG,4
 2022-05,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST PREMIUM,1
 2022-05,ford-mustang,RY1,MUSTANG 2.3L CONVERTIBLE,1
@@ -7556,6 +7566,7 @@ period,model_id,category,variant,units
 2022-06,ferrari-488,RY1,488 PISTA SPIDER,1
 2022-06,ferrari-f8,RY1,F8 SPIDER,2
 2022-06,ferrari-f8,RY1,F8 TRIBUTO,5
+2022-06,ford-ecosport,RY1,FORD ECOSPORT,1
 2022-06,ford-everest,RY1,EVEREST,449
 2022-06,ford-everest,RY1,FORD EVEREST,3
 2022-06,ford-everest,RY1,FORD EVEREST ZJAJ9BC,1
@@ -8481,7 +8492,9 @@ period,model_id,category,variant,units
 2022-08,ferrari-sf90,RY1,SF90 STRADALE,2
 2022-08,fiat-500,RY1,500ELECTRIC HATCHBACK LA PRIMA,1
 2022-08,fomm-one,RY1,FOMM ONE,4
+2022-08,ford-ecosport,RY1,FORD ECOSPORT,1
 2022-08,ford-everest,RY1,EVEREST,493
+2022-08,ford-focus,RY1,FORD FOCUS,2
 2022-08,ford-mustang,RY1,MUSTANG,5
 2022-08,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST,1
 2022-08,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST FASTBACK,2
@@ -14933,6 +14946,7 @@ period,model_id,category,variant,units
 2023-10,ferrari-f8,RY1,F8 SPIDER,1
 2023-10,ferrari-sf90,RY1,SF90 STRADALE,3
 2023-10,fomm-one,RY1,FOMM ONE,2
+2023-10,ford-ecosport,RY1,FORD ECOSPORT,1
 2023-10,ford-everest,RY1,EVEREST,869
 2023-10,ford-ranger,RY1,RANGER,1280
 2023-10,ford-ranger,RY1,RANGER SWB,5
@@ -19160,6 +19174,7 @@ period,model_id,category,variant,units
 2024-07,ferrari-purosangue,RY1,PUROSANGUE,2
 2024-07,ferrari-sf90,RY1,SF90 SPIDER,1
 2024-07,fomm-one,RY1,FOMM ONE,1
+2024-07,ford-ecosport,RY1,FORD ECOSPORT,1
 2024-07,ford-everest,RY1,EVEREST,812
 2024-07,ford-mustang,RY1,MUSTANG,4
 2024-07,ford-ranger,RY1,RANGER,974
@@ -20150,6 +20165,7 @@ period,model_id,category,variant,units
 2024-09,ferrari-296,RY1,296 GTS,1
 2024-09,ferrari-f8,RY1,F8 SPIDER,1
 2024-09,ford-everest,RY1,EVEREST,712
+2024-09,ford-focus,RY1,FORD FOCUS,1
 2024-09,ford-mustang,RY1,MUSTANG,1
 2024-09,ford-ranger,RY1,RANGER,978
 2024-09,ford-ranger,RY2,RANGER,2
@@ -21668,6 +21684,7 @@ period,model_id,category,variant,units
 2024-12,dfsk-glory-560,RY1,GLORY 560,2
 2024-12,fomm-one,RY1,FOMM ONE,1
 2024-12,ford-everest,RY1,EVEREST,450
+2024-12,ford-focus,RY1,FORD FOCUS,2
 2024-12,ford-ranger,RY1,RANGER,583
 2024-12,ford-ranger,RY2,RANGER,2
 2024-12,ford-ranger,RY3,RANGER,84
@@ -23184,6 +23201,7 @@ period,model_id,category,variant,units
 2025-03,ferrari-purosangue,RY1,PUROSANGUE,2
 2025-03,ferrari-roma,RY1,ROMA SPIDER,1
 2025-03,ford-everest,RY1,EVEREST,706
+2025-03,ford-focus,RY1,FORD FOCUS,2
 2025-03,ford-mustang,RY1,MUSTANG,2
 2025-03,ford-mustang,RY1,MUSTANG 5.0 GT FASTBACK,1
 2025-03,ford-mustang,RY1,MUSTANG DARK HORSE,1
@@ -24221,6 +24239,7 @@ period,model_id,category,variant,units
 2025-05,ferrari-purosangue,RY1,PUROSANGUE,2
 2025-05,ford-everest,RY1,EVEREST,713
 2025-05,ford-everest,RY1,FORD EVEREST,1
+2025-05,ford-focus,RY1,FORD FOCUS,1
 2025-05,ford-mustang,RY1,MUSTANG,3
 2025-05,ford-mustang,RY1,MUSTANG ECOBOOST FASTBACK,1
 2025-05,ford-ranger,RY1,RANGER,845
@@ -24549,6 +24568,7 @@ period,model_id,category,variant,units
 2025-05,toyota-corolla,RY1,COROLLA,261
 2025-05,toyota-corolla-cross,RY1,COROLLA CROSS,1254
 2025-05,toyota-crown-crossover,RY1,CROWN CROSSOVER RS ADVANCED,3
+2025-05,toyota-crown-sport,RY1,CROWN HYBRID SPORT Z,1
 2025-05,toyota-crown-sport,RY1,CROWN SPORT Z,2
 2025-05,toyota-fortuner,RY1,FORTUNER,1413
 2025-05,toyota-gr-corolla,RY1,GR COROLLA,1
@@ -26681,6 +26701,7 @@ period,model_id,category,variant,units
 2025-09,toyota-corolla-cross,RY1,COROLLA CROSS,1209
 2025-09,toyota-crown-crossover,RY1,CROWN CROSSOVER RS ADVANCE,1
 2025-09,toyota-crown-crossover,RY1,CROWN CROSSOVER RS ADVANCED,3
+2025-09,toyota-crown-sport,RY1,CROWN HYBRID SPORT Z,1
 2025-09,toyota-crown-sport,RY1,CROWN SPORT RS,1
 2025-09,toyota-crown-sport,RY1,CROWN SPORT Z,1
 2025-09,toyota-fortuner,RY1,FORTUNER,1102
@@ -30508,6 +30529,7 @@ period,model_id,category,variant,units
 2026-04,toyota-corolla,RY1,COROLLA,97
 2026-04,toyota-corolla-cross,RY1,COROLLA CROSS,1202
 2026-04,toyota-crown-estate,RY1,CROWN ESTATE Z HYBRID E FOUR,1
+2026-04,toyota-crown-sport,RY1,CROWN HYBRID SPORT Z,1
 2026-04,toyota-crown-sport,RY1,CROWN SPORT Z 2.5L,1
 2026-04,toyota-fortuner,RY1,FORTUNER,1381
 2026-04,toyota-gr-corolla,RY1,GR COROLLA RZ AT,1
@@ -32954,6 +32976,7 @@ period,model_id,category,variant,units
 2026-09,ferrari-12cilindri,RY1,12CILINDRI SPIDER,1
 2026-09,ferrari-296,RY1,296 GTS,1
 2026-09,ferrari-purosangue,RY1,PUROSANGUE,1
+2026-09,ford-ecosport,RY1,FORD ECOSPORT,1
 2026-09,ford-everest,RY1,EVEREST,545
 2026-09,ford-mustang,RY1,MUSTANG ECOBOOST PREMIUM,1
 2026-09,ford-mustang-mach-e,RY1,MUSTANG MACH-E RWD,1
@@ -33494,6 +33517,7 @@ period,model_id,category,variant,units
 2026-10,farizon-supervan-sv6,RY1,FARIZON SUPERVAN SV6,5
 2026-10,ferrari-488,RY1,488 GTB,1
 2026-10,ford-everest,RY1,EVEREST,462
+2026-10,ford-focus,RY1,FORD FOCUS,1
 2026-10,ford-mustang,RY1,MUSTANG,1
 2026-10,ford-mustang,RY1,MUSTANG 2.3 ECOBOOST PREMIUM,1
 2026-10,ford-mustang,RY1,MUSTANG 2.3L ECOBOOST FASTBACK,1
@@ -33915,11 +33939,13 @@ period,model_id,category,variant,units
 2026-11,audi-q3,RY1,Q3 QUATTRO S LINE TECH PRO,2
 2026-11,audi-q3,RY1,Q3 S LINE TECH PLUS,6
 2026-11,audi-q3,RY1,Q3 SB QUATTRO S LINE TECH PRO,2
+2026-11,audi-q3,RY1,Q3 SB S LINE TECH PLUS,3
 2026-11,audi-q5,RY1,Q5 E-HYBRID Q TECH PRO,5
 2026-11,audi-q5,RY1,Q5 SB E-HYBRID Q TECH PRO,2
 2026-11,audi-q7,RY1,Q7 TFSI E Q S LINE EDITION ONE,1
 2026-11,audi-q8,RY1,Q8 60 TFSI E Q S LINE BE,1
 2026-11,audi-q8-e-tron,RY1,Q8 ETRON 55 Q BE,1
+2026-11,audi-rs5,RY1,RS 5 COUPE,1
 2026-11,audi-rs5,RY1,RS 5 COUPE Q COMPETITION,1
 2026-11,audi-tt,RY1,TT COUPE 45 TFSI Q S LINE,1
 2026-11,audi-tt,RY1,TT COUPE FINAL ICON BLACK,3
@@ -33930,7 +33956,9 @@ period,model_id,category,variant,units
 2026-11,avatr-11,RY1,AVATR 11 STANDARD RANGE,1
 2026-11,avatr-11,RY1,AVATR 11 ULTRA,10
 2026-11,avatr-11,RY1,AVATR 11 ULTRA AWD,9
+2026-11,bentley-bentayga,RY1,BENTAYGA AZURE V8,1
 2026-11,bentley-continental-gt,RY1,CONTINENTAL GT,1
+2026-11,bentley-continental-gt,RY1,CONTINENTAL GT MULLINER,1
 2026-11,bmw-2-series-coupe,RY1,M2 COUPE RHD,1
 2026-11,bmw-2-series-coupe,RY1,M2 COUPE RHD MX,1
 2026-11,bmw-2-series-coupe,RY1,M2 CS,2
@@ -34058,6 +34086,7 @@ period,model_id,category,variant,units
 2026-11,honda-e-n1,RY1,E:N1,2
 2026-11,honda-e-n2,RY1,E:N2,112
 2026-11,honda-hr-v,RY1,HR-V,1683
+2026-11,honda-prelude,RY1,PRELUDE ON LIMITED EDITION,1
 2026-11,honda-step-wgn,RY1,STEP WGN,37
 2026-11,honda-step-wgn,RY1,STEP WGN E-HEV SPADA PREMIUM,6
 2026-11,honda-wr-v,RY1,WR-V,1
@@ -34131,6 +34160,7 @@ period,model_id,category,variant,units
 2026-11,mazda-cx-6e,RY1,CX-6E,149
 2026-11,mazda-cx-8,RY1,MAZDA CX-8,25
 2026-11,mazda-mazda2,RY1,MAZDA 2,221
+2026-11,mazda-mazda2,RY1,MAZDA 2 15MB,1
 2026-11,mazda-mazda3,RY1,MAZDA 3,4
 2026-11,mazda-mazda6,RY1,MAZDA 6,2
 2026-11,mazda-mazda6e,RY1,MAZDA6E,156
@@ -34273,6 +34303,7 @@ period,model_id,category,variant,units
 2026-11,subaru-brz,RY1,BRZ STI SPORT YELLOW EDITION,1
 2026-11,subaru-forester,RY1,FORESTER 2.0I-S ES,1
 2026-11,subaru-forester,RY1,FORESTER 2.5I-S AWD CVT,7
+2026-11,subaru-wrx,RY1,WRX S4 STI S210,1
 2026-11,subaru-xv,RY1,XV 2.0I-P ES,1
 2026-11,suzuki-carry,RY2,CARRY 1.5L MT,8
 2026-11,suzuki-carry,RY3,CARRY 1.5L MT,39
@@ -34306,14 +34337,17 @@ period,model_id,category,variant,units
 2026-11,toyota-alphard,RY1,ALPHARD 2.5 SC PACKAGE,1
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID EXECUTIVE,9
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID G,5
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID G 2WD,4
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID G E-FOUR,7
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID X,9
+2026-11,toyota-alphard,RY1,ALPHARD HYBRID X 2WD,3
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID X E-FOUR,1
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z,2
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z 2.5L,18
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z 2.5L E-FOUR,2
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z 2WD,102
 2026-11,toyota-alphard,RY1,ALPHARD HYBRID Z E-FOUR,8
+2026-11,toyota-alphard,RY1,ALPHARD X E-FOUR HYBRID 2.5L,1
 2026-11,toyota-alphard,RY1,ALPHARD Z 2.5L,2
 2026-11,toyota-alphard,RY1,ALPHARD Z 2WD,9
 2026-11,toyota-alphard,RY1,ALPHARD Z HYBRID 2.5L,7
@@ -34326,7 +34360,9 @@ period,model_id,category,variant,units
 2026-11,toyota-corolla,RY1,COROLLA,110
 2026-11,toyota-corolla-cross,RY1,COROLLA CROSS,959
 2026-11,toyota-crown-crossover,RY1,CROWN CROSSOVER RS ADVANCED,1
+2026-11,toyota-crown-sport,RY1,CROWN HYBRID SPORT Z 4WD,1
 2026-11,toyota-fortuner,RY1,FORTUNER,913
+2026-11,toyota-gr-supra,RY1,GR SUPRA RZ 2WD,1
 2026-11,toyota-gr-yaris,RY1,GR YARIS,2
 2026-11,toyota-gr-yaris,RY1,GR YARIS RZ HIGH PERFORMANCE,2
 2026-11,toyota-gr-yaris,RY1,YARIS GRMN CIRCUIT PACKAGE,1
@@ -34336,6 +34372,7 @@ period,model_id,category,variant,units
 2026-11,toyota-gr86,RY1,GR86 RZ,2
 2026-11,toyota-gr86,RY1,GR86 RZ 2WD,3
 2026-11,toyota-gr86,RY1,GR86 RZ AT,1
+2026-11,toyota-gr86,RY1,GR86 SZ AT,1
 2026-11,toyota-harrier,RY1,HARRIER HYBRID Z LEATHER,1
 2026-11,toyota-hiace,RY2,HIACE,32
 2026-11,toyota-hiace,RY3,HIACE,9
@@ -34387,7 +34424,10 @@ period,model_id,category,variant,units
 2026-11,wuling-binguo,RY1,BINGOU SRDTH CCS2,1
 2026-11,wuling-darion,RY1,DARION EV,152
 2026-11,wuling-porta-ev,RY3,PORTA EV,178
+2026-11,xiaomi-su7,RY1,SU7,1
 2026-11,xiaomi-su7,RY1,SU7 MAX,1
+2026-11,xiaomi-su7,RY1,SU7 PRO,1
+2026-11,xiaomi-su7,RY1,SU7 ULTRA,1
 2026-11,xpeng-g6,RY1,G6 AWD PERFORMANCE,12
 2026-11,xpeng-g6,RY1,G6 RWD LONG RANGE,129
 2026-11,xpeng-g6,RY1,G6 RWD STANDARD RANGE,54

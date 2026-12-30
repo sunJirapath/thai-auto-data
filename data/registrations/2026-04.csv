@@ -440,7 +440,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2026-04,RY1,TOYOTA,COMMUTER,33,toyota,toyota-commuter,dlt-web-5fb201db
 2026-04,RY1,TOYOTA,COROLLA CROSS,1202,toyota,toyota-corolla-cross,dlt-web-5fb201db
 2026-04,RY1,TOYOTA,CROWN ESTATE Z HYBRID E FOUR,1,toyota,toyota-crown-estate,dlt-web-5fb201db
-2026-04,RY1,TOYOTA,CROWN HYBRID SPORT Z,1,toyota,,dlt-web-5fb201db
+2026-04,RY1,TOYOTA,CROWN HYBRID SPORT Z,1,toyota,toyota-crown-sport,dlt-web-5fb201db
 2026-04,RY1,TOYOTA,CROWN SPORT Z 2.5L,1,toyota,toyota-crown-sport,dlt-web-5fb201db
 2026-04,RY1,TOYOTA,Corolla,97,toyota,toyota-corolla,dlt-web-5fb201db
 2026-04,RY1,TOYOTA,Fortuner,1381,toyota,toyota-fortuner,dlt-web-5fb201db

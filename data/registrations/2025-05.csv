@@ -135,7 +135,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2025-05,RY1,FERRARI,PUROSANGUE,2,ferrari,ferrari-purosangue,dlt-web-5fb201db
 2025-05,RY1,FORD,EVEREST,713,ford,ford-everest,dlt-web-5fb201db
 2025-05,RY1,FORD,Ford Everest,1,ford,ford-everest,dlt-web-5fb201db
-2025-05,RY1,FORD,Ford Focus,1,ford,,dlt-web-5fb201db
+2025-05,RY1,FORD,Ford Focus,1,ford,ford-focus,dlt-web-5fb201db
 2025-05,RY1,FORD,MUSTANG,3,ford,ford-mustang,dlt-web-5fb201db
 2025-05,RY1,FORD,MUSTANG ECOBOOST FASTBACK,1,ford,ford-mustang,dlt-web-5fb201db
 2025-05,RY1,FORD,RANGER,845,ford,ford-ranger,dlt-web-5fb201db
@@ -445,7 +445,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2025-05,RY1,TOYOTA,COROLLA,261,toyota,toyota-corolla,dlt-web-5fb201db
 2025-05,RY1,TOYOTA,COROLLA CROSS,1254,toyota,toyota-corolla-cross,dlt-web-5fb201db
 2025-05,RY1,TOYOTA,CROWN CROSSOVER RS ADVANCED,3,toyota,toyota-crown-crossover,dlt-web-5fb201db
-2025-05,RY1,TOYOTA,CROWN HYBRID SPORT Z,1,toyota,,dlt-web-5fb201db
+2025-05,RY1,TOYOTA,CROWN HYBRID SPORT Z,1,toyota,toyota-crown-sport,dlt-web-5fb201db
 2025-05,RY1,TOYOTA,CROWN HYBRID Z,1,toyota,,dlt-web-5fb201db
 2025-05,RY1,TOYOTA,CROWN SPORT Z,2,toyota,toyota-crown-sport,dlt-web-5fb201db
 2025-05,RY1,TOYOTA,Fortuner,1413,toyota,toyota-fortuner,dlt-web-5fb201db

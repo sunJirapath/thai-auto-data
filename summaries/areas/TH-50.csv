@@ -566,6 +566,7 @@ period,category,kind,id,units
 2021-04,RY1,m,bmw-x3,1
 2021-04,RY1,m,bmw-x4,1
 2021-04,RY1,m,ford-everest,15
+2021-04,RY1,m,ford-focus,2
 2021-04,RY1,m,ford-ranger,41
 2021-04,RY1,m,ford-ranger-raptor,9
 2021-04,RY1,m,honda-accord,8
@@ -2217,6 +2218,7 @@ period,category,kind,id,units
 2022-02,RY1,m,bmw-x5,1
 2022-02,RY1,m,bmw-z4,1
 2022-02,RY1,m,ford-everest,12
+2022-02,RY1,m,ford-focus,1
 2022-02,RY1,m,ford-ranger,35
 2022-02,RY1,m,ford-ranger-raptor,4
 2022-02,RY1,m,haval-h6,13

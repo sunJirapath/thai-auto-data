@@ -2903,6 +2903,7 @@ period,category,kind,id,units
 2023-10,RY1,f,diesel,59
 2023-10,RY1,f,hev,12
 2023-10,RY1,f,petrol,83
+2023-10,RY1,m,ford-ecosport,1
 2023-10,RY1,m,ford-everest,3
 2023-10,RY1,m,ford-ranger,10
 2023-10,RY1,m,ford-ranger-raptor,2

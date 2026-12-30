@@ -459,7 +459,7 @@ period,category,brand_raw,model_raw,count,brand_id,model_id,source_id
 2025-09,RY1,TOYOTA,CROWN 2.5L SPORT Z HYBRID,1,toyota,,dlt-web-5fb201db
 2025-09,RY1,TOYOTA,CROWN CROSSOVER RS ADVANCE,1,toyota,toyota-crown-crossover,dlt-web-5fb201db
 2025-09,RY1,TOYOTA,CROWN CROSSOVER RS ADVANCED,3,toyota,toyota-crown-crossover,dlt-web-5fb201db
-2025-09,RY1,TOYOTA,CROWN HYBRID SPORT Z,1,toyota,,dlt-web-5fb201db
+2025-09,RY1,TOYOTA,CROWN HYBRID SPORT Z,1,toyota,toyota-crown-sport,dlt-web-5fb201db
 2025-09,RY1,TOYOTA,CROWN SPORT RS,1,toyota,toyota-crown-sport,dlt-web-5fb201db
 2025-09,RY1,TOYOTA,CROWN SPORT Z,1,toyota,toyota-crown-sport,dlt-web-5fb201db
 2025-09,RY1,TOYOTA,Corolla,288,toyota,toyota-corolla,dlt-web-5fb201db
