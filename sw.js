@@ -1,13 +1,13 @@
 'use strict';
 
 const cachePrefix = 'thai-auto-data-offline-';
-const cacheName = cachePrefix + '15';
+const cacheName = cachePrefix + '18';
 const scope = new URL(self.registration.scope);
 const chart = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
 const shell = [
   './', 'manifest.webmanifest', 'site/icon-192.png', 'site/icon-512.png',
   'summaries/areas/all.csv', 'data/prices.csv', 'summaries/model_monthly.csv',
-  'site/drive.svg', 'site/favicon.svg', 'site/style.css', 'site/theme.js', 'site/search.js', 'site/tables.js', 'site/costs.js', 'site/th-provinces.geojson', 'summaries/province_bev.csv', 'data/sources.csv', 'site/mobile-nav.js', 'site/app.js', 'site/i18n-th.js', chart,
+  'site/drive.svg', 'site/favicon.svg', 'site/style.css', 'site/theme.js', 'site/search.js', 'site/tables.js', 'site/costs.js', 'site/th-provinces.geojson', 'summaries/province_bev.csv', 'data/sources.csv', 'site/mobile-nav.js', 'site/app.js', 'site/i18n-th.js', 'site/analytics.js', 'site/analytics.css', 'data/specs.csv', chart,
   'summaries/market_monthly.csv', 'summaries/province_monthly.csv',
   'data/brands.csv', 'data/models.csv', 'data/provinces.csv', 'data/population.csv'
 ];
@@ -34,7 +34,7 @@ self.addEventListener('fetch', event => {
   const local = url.origin === scope.origin && url.pathname.startsWith(scope.pathname);
   if (!local && url.href !== chart) return;
   const path = url.pathname.slice(scope.pathname.length);
-  if (local && !/^(?:$|pages\/(?:brands|models|ev)\/$|index\.html$|manifest\.webmanifest$|(?:site|summaries|data)\/)/.test(path)) return;
+  if (local && !/^(?:$|pages\/(?:brands|models|ev|compare)\/$|index\.html$|manifest\.webmanifest$|(?:site|summaries|data)\/)/.test(path)) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);

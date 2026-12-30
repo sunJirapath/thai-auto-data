@@ -104,9 +104,10 @@
       sections.forEach(function (g) {
         var matches = 0, groupMatch = g.heading && g.heading.textContent.toLowerCase().includes(q);
         g.rows.forEach(function (row) {
-          row.hidden = !!q && !groupMatch && !Array.from(row.cells).some(function (c) {
+          // grid-excluded: hidden by the page itself (compare: differences only), whatever the search
+          row.hidden = row.classList.contains('grid-excluded') || (!!q && !groupMatch && !Array.from(row.cells).some(function (c) {
             return !c.hidden && c.textContent.toLowerCase().replace(/,/g, '').includes(q);
-          });
+          }));
           if (!row.hidden) matches++;
         });
         if (g.heading) g.heading.hidden = !matches;
@@ -171,6 +172,7 @@
       sort(-1, 0); filter(); search.focus();
     };
     tools.ontoggle = function () { if (tools.open) filter(); };
+    t.refreshGrid = filter;
   }
   window.AutoUI.enhanceTable = enhance;
   document.querySelectorAll('.table-wrap table').forEach(enhance);
