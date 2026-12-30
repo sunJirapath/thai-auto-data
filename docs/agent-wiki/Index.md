@@ -5,6 +5,8 @@ Keep project-safe summaries here. Verify current state before resuming work.
 
 ## Tasks
 
+- [[docs/agent-wiki/tasks/readme-refresh]] — Bilingual dataset guide
+
 - [[docs/agent-wiki/tasks/vehicle-coverage-release]]
 
 - [[docs/agent-wiki/tasks/high-volume-trims]]
