@@ -7,6 +7,10 @@ Keep project-safe summaries here. Verify current state before resuming work.
 
 - [[docs/agent-wiki/tasks/readme-refresh]] — Bilingual dataset guide
 
+- [[docs/agent-wiki/tasks/dashboard-ui]] — Dashboard and SEO verification
+- [[docs/agent-wiki/tasks/vehicle-coverage]] — Verify trim-level coverage
+- [[docs/agent-wiki/tasks/spark-trims]] — Verify D-Max Spark evidence
+
 - [[docs/agent-wiki/tasks/vehicle-coverage-release]]
 
 - [[docs/agent-wiki/tasks/high-volume-trims]]
@@ -14,5 +18,9 @@ Keep project-safe summaries here. Verify current state before resuming work.
 - [[docs/agent-wiki/tasks/wiki-setup]] — Shared handoffs for Codex and Claude
 
 ## Topics
+
+- [[docs/agent-wiki/topics/site-checks]] — Preview and production checks
+- [[docs/agent-wiki/topics/pricing]] — Price and specification matching
+- [[docs/agent-wiki/topics/spark-evidence]] — Variant evidence
 
 ## Messages
