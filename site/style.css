@@ -732,12 +732,8 @@ body:has(#chartViewer[open]) { overflow: hidden; }
   #filterbar .global-search { flex-basis: 100%; }
   #filterbar .filter-actions { width: 100%; justify-content: space-between; }
 }
-.report-trend { display: grid; gap: 5px; font-size: .85rem; font-variant-numeric: tabular-nums; }
-.report-trend > div { display: grid; grid-template-columns: 6em 1fr 5em; gap: 8px; align-items: center; }
-.report-trend strong { text-align: right; }
-.report-trend > div > div { background: var(--grid); border-radius: 4px; }
-.report-trend [aria-hidden] { display: block; background: var(--ink-2); height: 9px; border-radius: 4px; print-color-adjust: exact; }
-.report-trend > div:last-child [aria-hidden] { background: var(--primary); }
+.report-print-data { display: none; }
+#report .report-trend .chart-box, #ev .chart-box { height: clamp(260px, 52cqi, 340px); }
 @media print {
   html:has(#report:not([hidden])) { color-scheme: light; background: white; }
   @page { size: A4; margin: 14mm; }
@@ -754,6 +750,8 @@ body:has(#chartViewer[open]) { overflow: hidden; }
   #report .value { font-size: 16pt; }
   #report .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #report .table-wrap { overflow: visible; background: none; }
+  #report .report-trend > :is(.chart-box, .chart-tools) { display: none; }
+  #report .report-print-data { display: block; }
   #report :is(th, td) { font-size: 10pt; padding: 6px 4px; position: static; }
   #report tr { break-inside: avoid; }
 }
@@ -785,6 +783,10 @@ body:has(#chartViewer[open]) { overflow: hidden; }
   .finder-form { grid-template-columns: 1fr 1fr; }
   .finder-form .btn { justify-self: stretch; grid-column: 1 / -1; margin-top: 0; }
   #ev .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ev-chart-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ev-chart-modes button { white-space: normal; padding-inline: 4px; }
 }
 
 

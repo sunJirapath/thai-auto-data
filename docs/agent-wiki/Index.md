@@ -5,6 +5,8 @@ Keep project-safe summaries here. Verify current state before resuming work.
 
 ## Tasks
 
+- [[docs/agent-wiki/tasks/report-ev-regional-charts]] — Mobile chart consistency and CSV verification
+
 - [[docs/agent-wiki/tasks/qa-pr-36-fixes]] — QA fixes and statistics-first dashboard
 
 - [[docs/agent-wiki/tasks/ownership-compare]] — Five-year trim ownership cost comparison

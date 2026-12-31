@@ -1,6 +1,9 @@
 """Run with python scripts/test_ui.py from repo root. Requires Playwright, Chrome and CDN access."""
+import csv
 import json
+from collections import Counter
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from math import isclose
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
@@ -22,6 +25,151 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Content-Type', 'application/javascript')
         self.end_headers()
         self.wfile.write(data)
+
+
+def check_mobile_chart_data(browser, url):
+    def csv_rows(path):
+        with open(path, newline='', encoding='utf-8-sig') as source:
+            return list(csv.DictReader(source))
+
+    market = {row['period']: int(row['total']) for row in csv_rows('summaries/market_monthly.csv')
+              if row['status'] == 'ok'}
+    periods = [f'2026-{month:02d}' for month in range(6, 12)]
+    current = [market[period] for period in periods]
+    previous = [market['2025' + period[4:]] for period in periods]
+    fuel_codes = {row['fuel_th']: row['fuel_code'] for row in csv_rows('data/fuel_types.csv')}
+    fuels = ['bev', 'phev', 'hev']
+    raw = csv_rows('data/registrations_by_fuel/2026-11.csv')
+    old_raw = csv_rows('data/registrations_by_fuel/2025-11.csv')
+
+    def fuel_totals(rows):
+        totals = Counter()
+        for row in rows:
+            totals[fuel_codes[row['fuel']]] += int(row['count'])
+        return totals
+
+    fuel = fuel_totals(raw)
+    old_fuel = fuel_totals(old_raw)
+    october_fuel = fuel_totals(csv_rows('data/registrations_by_fuel/2026-10.csv'))
+    assert sum(fuel.values()) == current[-1]
+    province_regions = {row['province_iso']: row['region'] for row in csv_rows('data/provinces.csv')}
+    province_regions['TH-10'] = 'bkk'
+    populations = Counter()
+    for row in csv_rows('data/population.csv'):
+        populations[province_regions[row['province_iso']]] += int(row['population'])
+    region_totals = Counter()
+    province_totals = Counter()
+    for row in csv_rows('summaries/province_monthly.csv'):
+        if row['period'] == periods[-1]:
+            province_totals[row['province_iso']] += int(row['units'])
+            region_totals[province_regions[row['province_iso']]] += int(row['units'])
+    province_bev = Counter()
+    bev_brand = Counter()
+    for row in raw:
+        if fuel_codes[row['fuel']] == 'bev':
+            province_bev[row['province_iso']] += int(row['count'])
+            bev_brand[row['brand_raw']] += int(row['count'])
+    region_order = ['bkk', 'central', 'east', 'northeast', 'north', 'west', 'south']
+
+    def chart_data(page, chart_id, kind):
+        chart = page.locator('#' + chart_id)
+        chart.scroll_into_view_if_needed()
+        page.wait_for_function("([id, kind]) => Chart.getChart(id)?.config.type === kind", arg=[chart_id, kind])
+        return page.evaluate("""id => Chart.getChart(id).data.datasets.map(d => ({
+            label: d.label, data: d.data, color: d.borderColor || d.backgroundColor, dash: d.borderDash
+        }))""", chart_id)
+
+    def chart_csv(page, chart_id):
+        tools = page.locator('#' + chart_id).locator('xpath=../following-sibling::*[1]')
+        with page.expect_download() as download:
+            tools.locator('[data-format=CSV]').tap()
+        with open(download.value.path(), newline='', encoding='utf-8-sig') as result:
+            return list(csv.reader(result))[1:]
+
+    def close_values(actual, expected, tolerance=1e-8):
+        assert len(actual) == len(expected)
+        assert all(isclose(a, b, abs_tol=tolerance, rel_tol=0) for a, b in zip(actual, expected)), (actual, expected)
+
+    month_filter = 'range=custom&from=2026-11&to=2026-11'
+    for width, height, lang, theme in [(320, 568, 'th', 'light'), (390, 844, 'en', 'dark'), (430, 844, 'th', 'dark')]:
+        context = browser.new_context(viewport={'width': width, 'height': height}, is_mobile=True, has_touch=True,
+                                      color_scheme=theme, service_workers='block', ignore_https_errors=True)
+        try:
+            page = context.new_page()
+            page.set_default_timeout(10000)
+            page.add_init_script("localStorage.setItem('thai-auto-data.analytics.ga-consent', 'denied')")
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+
+            def check_width():
+                assert page.evaluate('document.documentElement.scrollWidth') == width
+
+            page.goto(url + f'#/report?month={periods[-1]}&lang={lang}')
+            report = chart_data(page, 'reportTrendChart', 'line')
+            assert [d['data'] for d in report] == [current, previous]
+            assert report[1]['dash']
+            exported = chart_csv(page, 'reportTrendChart')
+            assert [[int(row[1]), int(row[2])] for row in exported] == [list(values) for values in zip(current, previous)]
+            assert all(row[5:7] == [periods[0], periods[-1]] for row in exported)
+            report_values = page.locator('#report .tiles .value').all_inner_texts()
+            assert int(report_values[0].replace(',', '')) == current[-1]
+            assert report_values[1:3] == [f'{100 * (current[-1] / base - 1):+.1f}%' for base in [current[-2], previous[-1]]]
+            page.emulate_media(media='print')
+            assert page.locator('.report-print-data').is_visible() and not page.locator('#reportTrendChart').is_visible()
+            page.emulate_media(media='screen')
+            check_width()
+
+            page.goto(url + '#/ev?' + month_filter + '&lang=' + lang)
+            volume = chart_data(page, 'evTrendChart', 'bar')
+            penetration = chart_data(page, 'evCompareChart', 'bar')
+            assert [d['data'][0] for d in volume] == [fuel[key] for key in fuels]
+            assert [d['color'] for d in volume] == [d['color'] for d in penetration]
+            expected_share = [100 * fuel[key] / current[-1] for key in fuels]
+            close_values([d['data'][0] for d in penetration], expected_share)
+            close_values([float(v) for v in chart_csv(page, 'evCompareChart')[0][1:4]], expected_share, 0.0051)
+            page.locator('#evMap path').first.wait_for(state='attached')
+            mapped = page.locator('#evMap').locator('../..').locator('tbody tr').evaluate_all("""rows =>
+                Object.fromEntries(rows.map(row => [
+                    new URLSearchParams(row.querySelector('a').hash.split('?')[1]).get('area').slice(5),
+                    [...row.querySelectorAll('td')].slice(2, 4).map(td => Number(td.textContent.replaceAll(',', '')))
+                ]))
+            """)
+            assert len(mapped) == len(province_regions)
+            assert mapped == {iso: [province_bev[iso], province_totals[iso]] for iso in province_regions}
+            page.locator('#ev [data-mode=growth]').tap()
+            growth = chart_data(page, 'evCompareChart', 'bar')
+            close_values([d['data'][0] for d in growth], [100 * (fuel[k] - old_fuel[k]) / old_fuel[k] for k in fuels])
+            page.locator('#ev [data-mode=battle]').tap()
+            # The controls and chart share a card; exclude the unrelated province picker.
+            brands = page.locator('#ev .card').filter(has=page.locator('#evCompareChart')).locator('select')
+            brands.nth(0).select_option('byd')
+            brands.nth(1).select_option('tesla')
+            battle = chart_data(page, 'evCompareChart', 'bar')
+            close_values([d['data'][0] for d in battle], [100 * bev_brand[key] / fuel['bev'] for key in ['BYD', 'TESLA']])
+            check_width()
+
+            page.goto(url + f'#/ev?range=custom&from=2026-10&to=2026-11&lang={lang}')
+            trend = chart_data(page, 'evTrendChart', 'line')
+            assert [d['data'] for d in trend] == [[october_fuel[key], fuel[key]] for key in fuels]
+            assert [d['color'] for d in trend] == [d['color'] for d in volume]
+            assert len({tuple(d['dash']) for d in trend}) == len(fuels)
+            check_width()
+
+            page.goto(url + '#/regions?' + month_filter + '&lang=' + lang)
+            regions = chart_data(page, 'regionChart', 'bar')
+            expected_regions = [region_totals[region] for region in region_order]
+            assert regions[0]['data'] == expected_regions and sum(expected_regions) == current[-1]
+            assert page.evaluate("Chart.getChart('regionChart').scales.x.max") >= max(expected_regions)
+            assert [int(row[1]) for row in chart_csv(page, 'regionChart')] == expected_regions
+            page.locator('#geoMetric button').nth(1).tap()
+            page.wait_for_function("Chart.getChart('regionChart')?.exportContext.unit === 'percap'")
+            per_capita = chart_data(page, 'regionChart', 'bar')
+            close_values(per_capita[0]['data'], [1000 * region_totals[r] / populations[r] for r in region_order])
+            check_width()
+            assert not errors, errors
+            print(f'{width}px {lang}/{theme}: report, EV and regional charts match CSV')
+        finally:
+            context.close()
 
 
 def check_ownership(page, url):
@@ -301,6 +449,7 @@ if __name__ == '__main__':
         browser = pw.chromium.launch(channel='chrome')
         try:
             check(browser, f'http://127.0.0.1:{server.server_port}/')
+            check_mobile_chart_data(browser, f'http://127.0.0.1:{server.server_port}/')
         finally:
             browser.close()
             server.shutdown()
