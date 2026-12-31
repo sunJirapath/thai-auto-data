@@ -480,7 +480,7 @@
   var GRAINS = [['m', L('Monthly', 'รายเดือน')], ['q', L('Quarterly', 'รายไตรมาส')], ['y', L('Yearly', 'รายปี')]];
   var M = { range: '12', grain: 'm', cats: { RY1: true, RY2: true, RY3: true }, area: 'all', from: null, to: null, metric: 'units' };
 
-  // Region bars retain the four-region hues. The map uses a single metric scale.
+  // Region bars and comparison columns use the same hues. Maps use a single metric scale.
   var HUE = { north: '--r-north', northeast: '--r-northeast', central: '--r-central', east: '--r-east', west: '--r-west', south: '--r-south', bkk: '--r-bkk' };
   function regionGroup(iso) { return iso === 'TH-10' ? 'bkk' : D.provinceInfo[iso].region; }
   function areaProvinces(area) {
@@ -780,28 +780,24 @@
       return add(el('div', { class: 'stat' }), el('span', { class: 'label' }, label), el('span', { class: 'value' }, value),
         el('span', { class: 'detail ' + (cls || '') }, detail));
     }
-    function changeText(value) {
-      var rounded = Math.round(value * 10) / 10;
-      return (rounded > 0 ? '+' : '') + rounded.toFixed(1) + '%';
-    }
     var yoy = prevOk && prev ? 100 * (total - prev) / prev : null;
     var mom = beforeV ? 100 * (lastV - beforeV) / beforeV : null;
     var stats = document.getElementById('mStats');
     stats.textContent = '';
     add(stats,
       stat(L('Total · ', 'รวม · ') + areaLabel(M.area), fmt(total) + L(' units', ' คัน'), monthLabel(months[0]) + ' – ' + monthLabel(last)),
-      stat(prevOk ? L('vs ', 'เทียบ') + priorText(months, 'noun') : L('vs an earlier period', 'เทียบช่วงก่อนหน้า'), yoy === null ? '—' : changeText(yoy),
+      stat(prevOk ? L('vs ', 'เทียบ') + priorText(months, 'noun') : L('vs an earlier period', 'เทียบช่วงก่อนหน้า'), signedPercent(yoy),
         prevOk ? monthLabel(priorMonths(months)[0]) + ' – ' + monthLabel(priorMonths(months)[months.length - 1]) + ': ' + fmt(prev) + L(' units', ' คัน')
           : L('The data starts in ', 'ข้อมูลเริ่ม ') + monthLabel(okPeriods()[0], true) + L('; choose a shorter range', ' เลือกช่วงที่สั้นลง'),
         yoy === null ? '' : yoy >= 0 ? 'up' : 'down'),
       stat(L('Monthly average', 'เฉลี่ยต่อเดือน'), fmt(Math.round(total / months.length)) + L(' units', ' คัน'), months.length + L(' months', ' เดือน')),
-      stat(L('Latest month · ', 'เดือนล่าสุด · ') + monthLabel(last, true), fmt(lastV) + L(' units', ' คัน'), mom === null ? '' : L('vs previous month ', 'จากเดือนก่อน ') + changeText(mom), mom === null ? '' : mom >= 0 ? 'up' : 'down'));
+      stat(L('Latest month · ', 'เดือนล่าสุด · ') + monthLabel(last, true), fmt(lastV) + L(' units', ' คัน'), mom === null ? '' : L('vs previous month ', 'จากเดือนก่อน ') + signedPercent(mom), mom === null ? '' : mom >= 0 ? 'up' : 'down'));
     if (prov) {
       var provV = 0, okV = 0;
       cats.forEach(function (c) { provV += unitsFor(prov, null, c); okV += unitsFor(lastOk(), null, c); });
       var provMom = okV ? 100 * (provV - okV) / okV : null;
       add(stats, stat(monthLabel(prov, true) + L(' · national total only', ' · ยอดรวมทั้งประเทศเท่านั้น'), fmt(provV) + L(' units', ' คัน'),
-        (provMom === null ? '' : changeText(provMom) + ' ' + L('vs previous month · ', 'จากเดือนก่อน · ')) + L('awaiting brand and model data', 'รอข้อมูลยี่ห้อและรุ่น'),
+        (provMom === null ? '' : signedPercent(provMom) + ' ' + L('vs previous month · ', 'จากเดือนก่อน · ')) + L('awaiting brand and model data', 'รอข้อมูลยี่ห้อและรุ่น'),
         provMom === null ? '' : provMom >= 0 ? 'up' : 'down'));
     }
 
@@ -869,7 +865,7 @@
       label: function (c) { return c.raw === null ? ' ' + c.dataset.label + L(': no data', ': ไม่มีข้อมูล') : ' ' + c.dataset.label + ': ' + fmt(c.raw) + L(' units', ' คัน'); },
       footer: function (items) {
         var b = buckets[order[items[0].dataIndex]];
-        return L('Total ', 'รวม ') + fmt(b.total) + L(' units', ' คัน') + (b.prevOk && b.prev ? L(' · vs last year ', ' · เทียบปีก่อน ') + changeText(100 * (b.total - b.prev) / b.prev) : '');
+        return L('Total ', 'รวม ') + fmt(b.total) + L(' units', ' คัน') + (b.prevOk && b.prev ? L(' · vs last year ', ' · เทียบปีก่อน ') + signedPercent(100 * (b.total - b.prev) / b.prev) : '');
       }
     };
     var marketCanvas = document.getElementById('marketChart');
@@ -941,7 +937,10 @@
     ro.plugins.legend.display = false;
     ro.scales.x.grid = { color: css('--grid') }; ro.scales.x.ticks.callback = kTicks;
     ro.scales.y.grid = { display: false };
-    ro.scales.y.ticks.callback = function (v) { return wrapLabel(this.getLabelForValue(v), Math.max(30, this.maxWidth - 14)); };
+    ro.scales.y.ticks.callback = function (v) {
+      var label = this.chart.width < 420 && REGION_GROUPS[v][0] === 'central' ? L('Central*', 'ภาคกลาง*') : this.getLabelForValue(v);
+      return wrapLabel(label, Math.max(30, this.maxWidth - 14));
+    };
     var groupPop = {};
     REGION_GROUPS.forEach(function (g) { groupPop[g[0]] = 0; });
     Object.keys(byIso).forEach(function (i) { groupPop[regionGroup(i)] += D.population[i]; });
@@ -952,22 +951,17 @@
     } };
     if (percap) ro.scales.x.ticks.callback = function (v) { return v; };
     var values = REGION_GROUPS.map(function (g) { return percap ? 1000 * groups[g[0]] / groupPop[g[0]] : groups[g[0]]; });
-    // Bangkok (company and leasing registrations) is often several times any region: cap the axis so the others stay readable
-    var rest = Math.max.apply(null, values.slice(1)), capped = !percap && values[0] > 3 * rest;
-    if (capped) ro.scales.x.max = Math.ceil(1.3 * rest / 10000) * 10000;
     var valueLabels = values.map(function (v) { return percap ? v.toFixed(1) : fmt(v); });
     var labelWidth = Math.max.apply(null, valueLabels.map(function (label) { return textWidth(label, '12px ' + css('--font')); }));
     ro.layout = { padding: { right: 12 + Math.ceil(labelWidth) } };
     ro.plugins.barLabels = { labels: valueLabels };
     document.getElementById('regionBasis').textContent = L('All regions · ', 'ทุกภูมิภาค · ') +
       (percap ? L('registrations per 1,000 people', 'ยอดจดทะเบียนต่อประชากร 1,000 คน') : L('new registrations (vehicles)', 'ยอดจดทะเบียนใหม่ (คัน)')) +
-      (capped ? L(' · Bangkok’s bar is shortened to keep the other regions readable', ' · ตัดความยาวแท่งกรุงเทพฯ เพื่อให้อ่านค่าในภาคอื่นได้') : '');
+      L(' · * Central excludes Bangkok', ' · * ภาคกลางไม่รวมกรุงเทพฯ');
     ro.onClick = function (e, els) {
       if (!els.length) return;
       var g = REGION_GROUPS[els[0].index][0], next = g === 'bkk' ? 'bkk' : 'region:' + g;
-      M.area = M.area === next ? 'all' : next;
-      document.getElementById('fArea').value = M.area;
-      renderExplorer();
+      applyMapArea(M.area === next ? 'all' : next);
     };
     var regionCanvas = document.getElementById('regionChart');
     regionCanvas.dataset.unit = percap ? 'percap' : 'registrations';
@@ -1049,7 +1043,10 @@
     var breaks = [0.2, 0.4, 0.6, 0.8].map(function (q) { return vals[Math.floor(q * (vals.length - 1))]; })
       .filter(function (v, i, a) { return v < vals[vals.length - 1] && a.indexOf(v) === i; });
     function cls(v) { var k = 0; while (k < breaks.length && v > breaks[k]) k++; return k; }
-    function shade(k) { return 'var(--q' + (breaks.length ? 1 + Math.round(4 * k / breaks.length) : 3) + ')'; }
+    function shade(k) {
+      var t = breaks.length ? k / breaks.length : 0.5;
+      return g.color ? tint(g.color, 24 + 68 * t).bg : 'var(--q' + (1 + Math.round(4 * t)) + ')';
+    }
     var wrap = g.wrap || document.getElementById('mapWrap');
     wrap.textContent = '';
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -1194,7 +1191,7 @@
     var f = pageFilters(D.page), ms = selectedMonths(), cats = selCats(), parts = [];
     if (f.area) parts.push(areaLabel(M.area));
     if (D.page === 'seasonality') ms = okPeriods().concat(provPeriod() || []);
-    if (f.range || D.page === 'seasonality') parts.push(monthLabel(ms[0]) + ' – ' + monthLabel(ms[ms.length - 1]));
+    if (f.range || D.page === 'seasonality') parts.push(monthLabel(ms[0]) + (ms.length > 1 ? ' – ' + monthLabel(ms[ms.length - 1]) : ''));
     if (f.cats) parts.push(cats.length === 3 ? L('RY1–3', 'ร.ย.1–3') : cats.map(function (c) { return CAT_LABEL[c]; }).join(', '));
     return parts.join(' · ');
   }
@@ -1413,6 +1410,24 @@
 
   var seriesDashes = [[], [8, 4], [3, 3], [10, 3, 2, 3], [2, 4], [12, 4], [6, 2, 2, 2], [8, 2, 2, 2, 2, 2], [1, 3]];
   var seriesMarkers = ['circle', 'triangle', 'rect', 'rectRot', 'cross', 'crossRot', 'star', 'line', 'dash'];
+  function lineLegend(options) {
+    Object.assign(options.plugins.legend.labels, { pointStyle: 'line', pointStyleWidth: 22,
+      generateLabels: function (chart) {
+        return Chart.defaults.plugins.legend.labels.generateLabels(chart).map(function (item) {
+          var series = chart.data.datasets[item.datasetIndex];
+          return Object.assign(item, { strokeStyle: series.borderColor, lineWidth: 2.5, lineDash: series.borderDash });
+        });
+      } });
+  }
+  function timeSeries(label, values, color, dash, highlightLast) {
+    return { label: label, data: values, borderColor: color, backgroundColor: color, borderDash: dash,
+      borderWidth: 2.5, pointStyle: 'circle', spanGaps: false, pointHoverRadius: 4,
+      pointRadius: function (context) {
+        var i = context.dataIndex;
+        return Number.isFinite(values[i]) && (highlightLast && i === values.length - 1 ||
+          !Number.isFinite(values[i - 1]) && !Number.isFinite(values[i + 1])) ? 4 : 0;
+      } };
+  }
   if (window.Chart) Chart.register({
     id: 'seriesStyle',
     beforeInit: function (chart) {
@@ -1959,6 +1974,11 @@
   function periodLink(kind, id, months) { return link(periodHref(kind, id, months), nameFor(kind, id)); }
   function rate(now, base) { return base ? 100 * (now - base) / base : null; }
   function signedUnits(n) { return (n > 0 ? '+' : '') + fmt(n); }
+  function signedPercent(value) {
+    if (!Number.isFinite(value)) return '—';
+    var rounded = Math.round(value * 10) / 10;
+    return (rounded > 0 ? '+' : '') + rounded.toFixed(1) + '%';
+  }
   function shareText(n, total) { return total ? (100 * n / total).toFixed(1) + '%' : '—'; }
   // Advanced analytics always use complete calendar months. Brand totals include
   // vehicles whose model is not identified, so they are the market denominator.
@@ -2344,23 +2364,27 @@
     function comparison(offset, title) {
       var p = shiftMonth(month, offset), available = ps.includes(p);
       var base = available ? sumValues(fuelMix(idx, [p], cats)) : null;
-      return tile(title, pctText(rate(total, base)), monthLabel(p, true) + ' · ' + (available ? signedUnits(total - base) + L(' units', ' คัน') : L('No data', 'ไม่มีข้อมูล')));
+      return tile(title, signedPercent(rate(total, base)), monthLabel(p, true) + ' · ' + (available ? signedUnits(total - base) + L(' units', ' คัน') : L('No data', 'ไม่มีข้อมูล')));
     }
     add(report, add(el('div', { class: 'tiles' }),
       tile(L('New registrations', 'จดทะเบียนใหม่'), fmt(total), L('vehicles', 'คัน')),
       comparison(-1, L('Month over month', 'เทียบเดือนก่อน')),
       comparison(-12, L('Year over year', 'เทียบปีก่อน')),
       tile(L('BEV share', 'สัดส่วน BEV'), shareText(fuels.bev, total), fmt(fuels.bev) + L(' units', ' คัน'))));
-    var recent = ps.slice(Math.max(0, ps.indexOf(month) - 5), ps.indexOf(month) + 1);
-    var trend = el('div', { class: 'report-trend' });
-    var totals = recent.map(function (p) { return sumValues(fuelMix(idx, [p], cats)); });
-    var peak = Math.max.apply(null, totals) || 1;
-    recent.forEach(function (p, i) {
-      var bar = el('span', { 'aria-hidden': 'true' });
-      bar.style.width = (100 * totals[i] / peak) + '%';
-      add(trend, add(el('div'), el('span', {}, monthLabel(p, true)), add(el('div'), bar), el('strong', {}, fmt(totals[i]))));
+    var recent = Array.from({ length: 6 }, function (_, i) { return shiftMonth(month, i - 5); }).filter(function (p) { return p >= ps[0]; });
+    function registrations(p) { return D.okSet[p] ? sumValues(fuelMix(idx, [p], cats)) : null; }
+    var totals = recent.map(registrations);
+    var previous = recent.map(function (p) { return registrations(shiftMonth(p, -12)); });
+    var title = L('Monthly registrations', 'แนวโน้มยอดจดทะเบียนรายเดือน');
+    var currentLabel = L('Registrations', 'ยอดจดทะเบียน'), priorLabel = L('Same month last year', 'เดือนเดียวกันปีก่อน');
+    var chart = el('canvas', { id: 'reportTrendChart', 'aria-label': title, 'data-export-from': recent[0], 'data-export-to': month });
+    var printRows = recent.map(function (p, i) {
+      return add(el('tr'), el('td', {}, monthLabel(p, true)),
+        el('td', { class: 'n' }, totals[i] === null ? '—' : fmt(totals[i])),
+        el('td', { class: 'n' }, previous[i] === null ? '—' : fmt(previous[i])));
     });
-    add(report, add(el('div'), el('h3', {}, L('Monthly registrations', 'แนวโน้มยอดจดทะเบียนรายเดือน')), trend));
+    add(report, add(el('div', { class: 'report-trend' }), el('h3', {}, title), add(el('div', { class: 'chart-box' }), chart),
+      add(el('div', { class: 'report-print-data' }), table([[L('Month', 'เดือน')], [currentLabel, 1], [priorLabel, 1]], printRows))));
     function leaders(kind, title) {
       var counts = sumById(idx, kind, [month], cats);
       var rows = sortedIds(counts).slice(0, 10).map(function (id, i) {
@@ -2373,7 +2397,22 @@
     if (total) add(report, add(el('div', { class: 'two' }), leaders('b', L('Top 10 brands', '10 อันดับยี่ห้อ')), leaders('m', L('Top 10 models', '10 อันดับรุ่นรถ'))));
     else add(report, el('p', { class: 'note empty-state' }, L('No registrations for these filters', 'ไม่มียอดจดทะเบียนตามตัวกรองนี้')));
     add(report, el('p', { class: 'note' }, L('Source · Department of Land Transport, Thailand · New registrations by registration area', 'ที่มา · กรมการขนส่งทางบก · ยอดจดทะเบียนใหม่ตามพื้นที่จดทะเบียน') + ' · thai-auto-data'));
+    destroyCharts('reportTrend');
     document.getElementById('report').replaceChildren(report);
+    var options = baseOptions();
+    lineLegend(options);
+    options.scales.x.ticks.autoSkip = false;
+    options.scales.x.ticks.callback = function (value, i, ticks) {
+      if (this.chart.width >= 420 || i === 0 || i === ticks.length - 1 || i === Math.floor((ticks.length - 1) / 2)) {
+        return this.getLabelForValue(value);
+      }
+      return '';
+    };
+    options.scales.y.ticks.callback = kTicks;
+    options.plugins.tooltip.callbacks.label = function (c) { return ' ' + c.dataset.label + ': ' + fmt(c.raw) + L(' vehicles', ' คัน'); };
+    var series = [timeSeries(currentLabel, totals, css('--s6'), [], true)];
+    if (previous.some(Number.isFinite)) series.push(timeSeries(priorLabel, previous, css('--ink'), [6, 4]));
+    charts.reportTrend = createChart(chart, { type: 'line', data: { labels: recent.map(function (p) { return monthLabel(p); }), datasets: series }, options: options });
   }
 
   // Save the same validated route used for sharing, without pinning the UI language.
@@ -2888,15 +2927,17 @@
       var natShare = 100 * nat[id] / natTot, tr = el('tr');
       var rowMax = Math.max.apply(null, REGION_GROUPS.map(function (r) { return regTot[r[0]] ? (gt[r[0]][id] || 0) / regTot[r[0]] : 0; })) * 100;
       add(tr, add(el('td', { class: 'name' }), link(hrefFor(kind, id), nameFor(kind, id))), el('td', { class: 'n' }, natShare.toFixed(1) + '%'));
-      REGION_GROUPS.forEach(function (r, j) {
+      REGION_GROUPS.forEach(function (r) {
         var v = share(r[0], id), td;
         if (RG.mode === 'share') {
-          var max = RG.shade === 'col' ? colMax[r[0]] : rowMax, c = tint(seriesColor(j), max && v ? 10 + 70 * Math.sqrt(v / max) : 0);   // square root: one dominant brand would leave the rest pale
+          var max = RG.shade === 'col' ? colMax[r[0]] : rowMax, c = tint(css(HUE[r[0]]), max && v ? 10 + 70 * Math.sqrt(v / max) : 0);   // square root: one dominant brand would leave the rest pale
           td = el('td', { class: 'n heat' }, v.toFixed(1) + '%');
           td.style.background = c.bg; td.style.color = c.fg;
         } else {
           var ix = natShare ? 100 * v / natShare : 0, dev = ix - 100;
-          td = heatCell(Math.round(ix) + '', Math.min(80, Math.abs(dev) * 0.9), dev < 0);
+          var shade = tint(css(dev < 0 ? '--down' : '--r-east'), Math.min(80, Math.abs(dev) * 0.9));
+          td = el('td', { class: 'n heat' }, String(Math.round(ix)));
+          td.style.background = shade.bg; td.style.color = shade.fg;
         }
         td.title = nameFor(kind, id) + L(' in ', ' ใน') + r[1] + ': ' + fmt(gt[r[0]][id] || 0) + L(' units · ', ' คัน · ') + v.toFixed(2) + '%';
         tr.appendChild(td);
@@ -2906,7 +2947,9 @@
     var box = document.getElementById('regionHeat');
     box.textContent = '';
     var t = table(head, trs); t.classList.add('heatmap');
-    Array.prototype.slice.call(t.querySelectorAll('thead th'), 2).forEach(function (th, j) { th.style.boxShadow = 'inset 0 3px 0 ' + seriesColor(j); });
+    Array.prototype.slice.call(t.querySelectorAll('thead th'), 2).forEach(function (th, j) {
+      th.style.boxShadow = 'inset 0 3px 0 ' + css(HUE[REGION_GROUPS[j][0]]);
+    });
     box.appendChild(t);
     var what = kind === 'b' ? L('brand', 'ยี่ห้อ') : L('model', 'รุ่น');
     document.getElementById('regionHeatNote').textContent = RG.mode === 'share'
@@ -3735,9 +3778,13 @@
       ids.sort(function (a,b) { return Number(!!totals[b]) - Number(!!totals[a]) || metric(b) - metric(a) || counts[b] - counts[a]; });
       var trs = ids.map(function (id, i) {
         var q = new URLSearchParams(filterQuery()); q.set('area', 'prov:' + id);
+        var shade = tint(fuelColor('bev'), Math.min(85, metric(id)));
+        var share = el('td', { class: 'n heat' }, shareText(counts[id], totals[id]));
+        share.style.background = shade.bg;
+        share.style.color = shade.fg;
         return add(el('tr', selected[id] ? { class: 'sel-row' } : {}), el('td', {}, totals[id] ? i + 1 : '—'),
           add(el('td'), link('#/ev?' + q, provName(id))), el('td', { class: 'n' }, fmt(counts[id])),
-          el('td', { class: 'n' }, fmt(totals[id])), heatCell(shareText(counts[id], totals[id]), Math.min(85, metric(id))));
+          el('td', { class: 'n' }, fmt(totals[id])), share);
       });
       var province = el('select', { id: 'evProvince' });
       province.add(new Option(L('Whole country', 'ทั้งประเทศ'), 'all'));
@@ -3767,7 +3814,7 @@
           });
           return;
         }
-        renderProvinceMap({ totals: counts, selected: selected, metric: metric, wrap: map, legend: legend,
+        renderProvinceMap({ totals: counts, selected: selected, metric: metric, wrap: map, legend: legend, color: fuelColor('bev'),
           label: function (id) { return provName(id) + ' · ' + fmt(counts[id]) + ' BEV · ' + shareText(counts[id], totals[id]); } });
       }
       draw();
@@ -3778,23 +3825,62 @@
     });
   }
 
-  function evExplorer(root, idx, months, cats, b, ids, per, prior) {
+  var evBarValues = {
+    id: 'evBarValues',
+    afterDatasetsDraw: function (chart, args, options) {
+      var ctx = chart.ctx;
+      ctx.save();
+      ctx.fillStyle = css('--ink-2');
+      ctx.font = '600 11px ' + css('--font');
+      ctx.textAlign = 'center';
+      chart.getSortedVisibleDatasetMetas().forEach(function (meta) {
+        var value = chart.data.datasets[meta.index].data[0];
+        if (!Number.isFinite(value)) return;
+        var bar = meta.data[0];
+        ctx.textBaseline = value < 0 ? 'top' : 'bottom';
+        ctx.fillText(options.format(value), bar.x, bar.y + (value < 0 ? 4 : -4));
+      });
+      ctx.restore();
+    }
+  };
+  function drawEVSeries(key, canvas, labels, series, colors, mode) {
+    var options = baseOptions(), singlePeriod = labels.length === 1;
+    function format(value) { return mode === 'growth' ? signedPercent(value) : mode ? value.toFixed(1) + '%' : fmt(value); }
+    if (singlePeriod) {
+      options.plugins.legend.labels.usePointStyle = false;
+      options.plugins.evBarValues = { format: format };
+      options.scales.y.grace = '18%';
+    } else lineLegend(options);
+    options.scales.y.ticks.callback = mode ? function (v) { return v + '%'; } : kTicks;
+    if (mode === 'growth') options.scales.y.grid.color = function (c) { return css(c.tick?.value === 0 ? '--axis' : '--grid'); };
+    options.plugins.tooltip.callbacks.label = function (c) {
+      return ' ' + c.dataset.label + ': ' + format(c.raw) + (mode ? '' : L(' vehicles', ' คัน'));
+    };
+    charts[key] = createChart(canvas, { type: singlePeriod ? 'bar' : 'line', options: options, plugins: singlePeriod ? [evBarValues] : [], data: { labels: labels,
+      datasets: series.map(function ([label, values], i) {
+        return singlePeriod ? { label: label, data: values, backgroundColor: colors[i], borderRadius: 4, maxBarThickness: 42 }
+          : timeSeries(label, values, colors[i], seriesDashes[i]);
+      })
+    } });
+  }
+
+  function evExplorer(root, idx, months, cats, b, ids, per, prior, ranking) {
     var tracker = card(L('Growth tracker', 'ติดตามการเติบโต'), '', prior ? priorText(months, 'title') : L('No comparison period', 'ไม่มีช่วงเปรียบเทียบ'));
     var current = fuelMix(idx, months, cats);
     var fuels = ['bev','phev','hev'];
     add(tracker, add(el('div', { class: 'tiles' }), ...fuels.map(function (f) {
-      return tile(f.toUpperCase(), fmt(current[f]), prior ? signedUnits(current[f] - prior[f]) + L(' units · ', ' คัน · ') + pctText(rate(current[f], prior[f])) : '—');
+      return tile(f.toUpperCase(), fmt(current[f]), prior ? signedUnits(current[f] - prior[f]) + L(' units · ', ' คัน · ') + signedPercent(rate(current[f], prior[f])) : '—');
     })));
     var view = card(L('EV trends & brand comparison', 'แนวโน้มและการแข่งขันในตลาด EV'), '', filterText());
-    var controls = el('div', { class: 'seg', role: 'group', 'aria-label': L('EV chart', 'กราฟ EV') });
-    var labels = { share: L('Market penetration', 'ส่วนแบ่งตลาด'), growth: L('YoY growth', 'เติบโตเทียบปีก่อน'), battle: L('BEV brands', 'เทียบยี่ห้อ BEV') };
+    var controls = el('div', { class: 'seg ev-chart-modes', role: 'group', 'aria-label': L('EV chart', 'กราฟ EV') });
+    var labels = { share: L('Market share', 'ส่วนแบ่งตลาด'), growth: L('YoY growth', 'เทียบปีก่อน'), battle: L('BEV brands', 'เทียบยี่ห้อ BEV') };
     var picks = el('div', { class: 'controls' }), note = el('p', { class: 'note' }), plot = el('div');
     add(view, controls, picks, note, plot);
     var geo = card(L('BEV adoption by province', 'สัดส่วนรถไฟฟ้าล้วนรายจังหวัด'), '',
       L('BEV registrations divided by all registrations in each province. Includes all provinces for the selected months and categories. Select a province to filter the dashboard.',
         'ยอด BEV หารด้วยยอดจดทะเบียนทั้งหมดในแต่ละจังหวัด แสดงทุกจังหวัดตามช่วงเวลาและประเภทรถที่เลือก กดจังหวัดเพื่อกรองแดชบอร์ด'));
     var region = el('div');
-    add(root, tracker, view, add(geo, region));
+    add(root, view, tracker, ranking, add(geo, region));
     var totals = per.map(sumValues);
     var before = b.order.map(function (k) {
       var p = b.months[k].map(function (m) { return shiftMonth(m,-12); });
@@ -3836,13 +3922,7 @@
       if (!series.some(function (s) { return s[1].some(Number.isFinite); })) return add(plot, el('p',{class:'empty-state'},L('No comparable data','ไม่มีข้อมูลให้เปรียบเทียบ')));
       var canvas = el('canvas', { id: 'evCompareChart', 'aria-label': labels[mode], 'data-unit': mode === 'growth' ? 'growth' : 'share', 'data-export-note': note.textContent });
       add(plot, add(el('div', { class: 'chart-box' }), canvas));
-      var options = baseOptions();
-      options.scales.y.ticks.callback = function (v) { return v + '%'; };
-      charts.evCompare = createChart(canvas, { type: 'line', options: options, data: { labels: b.labels,
-        datasets: series.map(function (s,i) {
-          var color = battle ? (i ? seriesColor(0) : css('--primary')) : fuelColor(fuels[i]);
-          return { label: s[0], data: s[1].map(function (v) { return v === null ? null : +v.toFixed(2); }), borderColor: color, backgroundColor: color, borderWidth: 2.5 };
-        }) } });
+      drawEVSeries('evCompare', canvas, b.labels, series, battle ? [css('--primary'), seriesColor(0)] : fuels.map(fuelColor), mode);
     }
     draw();
     evRegions(region, months, cats);
@@ -3886,16 +3966,13 @@
       add(ranking, add(el('div', { class: 'table-wrap' }), table([['#'], [L('Brand', 'ยี่ห้อ')], [L('BEV units', 'BEV (คัน)'), 1],
         [L('Share of BEVs', 'ส่วนแบ่งในตลาด BEV'), 1], [L('BEV share within brand', 'สัดส่วน BEV ในยี่ห้อ'), 1]], rows)));
     } else add(ranking, el('p', { class: 'note empty-state' }, L('No BEV registrations in this selection.', 'ไม่พบยอดจดทะเบียน BEV ตามตัวกรองนี้')));
-    root.replaceChildren(head, trend, ranking);
+    root.replaceChildren(head, trend);
     var per = b.order.map(function (k) { return fuelMix(idx, b.months[k], cats); });
-    evExplorer(root, idx, months, cats, b, ids, per, prior);
-    charts.evTrend = createChart(canvas, { type: 'line', options: baseOptions(), data: {
-      labels: b.labels, datasets: ['bev', 'phev', 'hev'].map(function (key) {
-        var color = key === 'bev' ? css('--primary') : fuelColor(key);
-        return { label: key.toUpperCase(), data: per.map(function (m) { return m[key]; }),
-          borderColor: color, backgroundColor: color, borderWidth: 2.5, pointRadius: per.length > 36 ? 1 : 3 };
-      })
-    } });
+    evExplorer(root, idx, months, cats, b, ids, per, prior, ranking);
+    var fuels = ['bev', 'phev', 'hev'];
+    drawEVSeries('evTrend', canvas, b.labels, fuels.map(function (key) {
+      return [key.toUpperCase(), per.map(function (m) { return m[key]; })];
+    }), fuels.map(fuelColor));
   }
 
   function renderPricePage(idx) {
