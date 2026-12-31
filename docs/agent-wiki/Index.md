@@ -5,6 +5,8 @@ Keep project-safe summaries here. Verify current state before resuming work.
 
 ## Tasks
 
+- [[docs/agent-wiki/tasks/qa-pr-36-fixes]] — QA fixes and statistics-first dashboard
+
 - [[docs/agent-wiki/tasks/ownership-compare]] — Five-year trim ownership cost comparison
 - [[docs/agent-wiki/tasks/logo-options]] — Thai Auto Data logo concepts
 

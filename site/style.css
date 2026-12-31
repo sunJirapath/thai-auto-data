@@ -191,6 +191,7 @@ tr.sel-row td { background: var(--accent-soft); }
 .global-search .combo-list li { min-height: 44px; align-items: center; overflow-wrap: anywhere; }
 body > main .global-search { max-width: calc(100% - 54px); }
 #insights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.insights-period { grid-column: 1 / -1; margin: 0; color: var(--ink-2); font-size: .95rem; font-weight: 600; }
 .insight { min-width: 0; position: relative; display: grid; align-content: start; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; }
 .insight .label { display: flex; align-items: center; gap: 7px; color: var(--ink-2); font-size: .87rem; padding-right: 18px; }
 .insight .icon { color: var(--accent); }
@@ -470,6 +471,7 @@ tbody tr:hover { background: var(--accent-soft); }
   .links > a:last-child, .filter-actions .btn, .menu-btn { font-size: .82rem; padding-inline: 8px; }
 }
 @media (max-width: 540px) {
+  .snapshot { background-image: var(--banner); padding-bottom: 18px; }
   .links > a:first-of-type span { display: none; }
   .links > a:first-of-type .icon { display: block; }
   .links > a:first-of-type { justify-content: center; min-width: 36px; }
@@ -600,12 +602,17 @@ tbody tr:last-child td { border-bottom: 0; }
 .trend-grid, .chart-summary { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0,1fr); }
 .trend-grid .card { align-content: start; }
 .chart-summary > .chart-tools, .chart-summary > .basis { grid-column: 1 / -1; }
+.chart-box:has(> #shareChart[data-single-period]) { height: 170px; }
+#market .chart-summary > .chart-box { height: clamp(280px, 48cqi, 375px); }
 #mInsight:empty { display: none; }
 @container (min-width: 860px) {
   .trend-grid { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
   .chart-summary { grid-template-columns: minmax(275px, 33%) minmax(0, 1fr); align-items: center; }
   .chart-summary > .stats { grid-area: 1 / 1; grid-template-columns: repeat(2,minmax(0,1fr)); align-self: stretch; }
   .chart-summary > .chart-box { grid-area: 1 / 2; }
+  #market .chart-summary { grid-template-columns: minmax(0, 1fr) minmax(275px, 31%); }
+  #market .chart-summary > .chart-box { grid-area: 1 / 1; }
+  #market .chart-summary > .stats { grid-area: 1 / 2; }
   .chart-summary .stat { align-content: center; padding: 10px; }
   .chart-summary .stat .value { font-size: clamp(1.1rem, 2cqi, 1.45rem); }
   .chart-summary .stat .detail { text-wrap: pretty; }
@@ -753,9 +760,12 @@ body:has(#chartViewer[open]) { overflow: hidden; }
 
 /* Car discovery and EV overview */
 #finder, #ev { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-.finder-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+.finder-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; align-items: start; }
 .finder-form .field { min-width: 0; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .finder-form :is(input,select) { width: 100%; min-width: 0; background: var(--page); color: var(--ink); font: inherit; font-size: 1rem; border: 1px solid var(--axis); border-radius: 8px; padding: 6px 8px; min-height: 44px; }
+.finder-form .btn { margin-top: calc(1.2rem + 6px); }
+.finder-form input[aria-invalid="true"] { border-color: var(--down); }
+.finder-budget-error { margin: 4px 0 0; color: var(--down); font-size: .8rem; }
 #main .btn.discover-action { color: var(--on-primary); background: var(--primary); border-color: transparent; font-weight: 600; }
 #main .btn.discover-action:hover { background: var(--primary-hover); }
 .car-grid, .rival-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
@@ -773,7 +783,7 @@ body:has(#chartViewer[open]) { overflow: hidden; }
 #ev .tile:first-child { border-top: 3px solid var(--primary); }
 @media (max-width: 1050px) {
   .finder-form { grid-template-columns: 1fr 1fr; }
-  .finder-form .btn { justify-self: stretch; grid-column: 1 / -1; }
+  .finder-form .btn { justify-self: stretch; grid-column: 1 / -1; margin-top: 0; }
   #ev .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -971,6 +981,8 @@ a.kpi:hover { border-color: var(--accent); box-shadow: 0 4px 14px #16161612; }
 .update-strip { justify-content: space-between; background: var(--accent-soft); color: var(--accent); padding: 10px 14px; border-radius: 12px; }
 #startTour { margin-top: 10px; min-height: 40px; }
 #evMap { width: 100%; max-width: 255px; }
+.ev-province-field { max-width: 255px; margin-bottom: 10px; }
+.ev-province-field select { width: 100%; font-size: 1rem; }
 #ev .controls .field { min-width: 0; flex: 1 1 145px; }
 #ev .controls select { min-width: 0; max-width: 100%; }
 .price-filters .field { flex: 1 1 180px; min-width: 0; grid-template-columns: minmax(0,1fr); }
@@ -1000,6 +1012,8 @@ canvas[aria-busy=true] { width: 100%; height: 100%; background: var(--page); bor
 #ownershipCompare > summary { font-weight: 600; color: var(--ink); }
 .ownership-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 10px; }
 .ownership-body .scenario { margin-top: 10px; }
+.ownership-scroll-hint { display: flex; align-items: baseline; gap: 6px; margin: 0 0 5px; }
+.ownership-scroll-hint span { color: var(--accent); font-size: 1rem; }
 #ownershipResults tbody th { top: auto; min-width: 7rem; white-space: normal; overflow-wrap: anywhere; text-align: start; }
 #ownershipResults .ownership-total { color: var(--accent); background: var(--accent-soft); font-size: 1rem; }
 .trim-field { grid-template-columns: minmax(0,1fr); min-width: 0; max-width: 420px; }

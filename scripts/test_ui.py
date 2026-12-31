@@ -47,18 +47,27 @@ def check_ownership(page, url):
     assert result.evaluate("""node => node.compareDocumentPosition(
         document.getElementById('ownershipAssumptions')) & Node.DOCUMENT_POSITION_FOLLOWING""")
     assert result.locator('thead th').nth(1).inner_text() == 'รวม 5 ปี'
-    assert assumptions.inner_text() == 'สมมติฐาน · 15,000 กม./ปี · ดาวน์ 20% · 60 งวด'
+    assert assumptions.inner_text() == 'สมมติฐาน · 15,000 กม./ปี · ดาวน์ 20% · 60 งวด · เงินต้นคงที่ 3%/ปี'
     assert_costs(sport, '฿8,725', '฿38,571', '฿645,637')
     assert_costs(premium, '฿12,265', '฿12,000', '฿655,938')
-    assert result.locator('.table-wrap').evaluate("""wrap => {
-        const name = wrap.querySelector('tbody th');
-        const left = name.getBoundingClientRect().left;
-        wrap.scrollLeft = wrap.scrollWidth;
-        return wrap.scrollLeft > 0 && Math.abs(name.getBoundingClientRect().left - left) < 1;
-    }""")
+    scroll_hint = result.locator('#ownershipScrollHint')
+    for width in (320, 390, 430):
+        page.set_viewport_size(dict(width=width, height=844))
+        scroll_hint.wait_for()
+        assert result.locator('.table-wrap').evaluate("""wrap => {
+            const name = wrap.querySelector('tbody th');
+            wrap.scrollLeft = 0;
+            const left = name.getBoundingClientRect().left;
+            wrap.scrollLeft = wrap.scrollWidth;
+            return wrap.scrollLeft > 0 && Math.abs(name.getBoundingClientRect().left - left) < 1;
+        }""")
+        assert page.evaluate('document.documentElement.scrollWidth') == width
+    page.set_viewport_size(viewport)
+    scroll_hint.wait_for(state='hidden')
+    page.set_viewport_size(dict(width=390, height=844))
     assumptions.click()
     panel.locator('[name=km]').fill('0')
-    assert assumptions.inner_text() == 'สมมติฐาน · 0 กม./ปี · ดาวน์ 20% · 60 งวด'
+    assert assumptions.inner_text() == 'สมมติฐาน · 0 กม./ปี · ดาวน์ 20% · 60 งวด · เงินต้นคงที่ 3%/ปี'
     assert_costs(sport, '฿8,725', '฿0', '฿452,780')
     assert_costs(premium, '฿12,265', '฿0', '฿595,938')
     models.nth(1).select_option('toyota-yaris-ativ')
@@ -83,6 +92,11 @@ def check_ownership(page, url):
     assert page.evaluate('document.documentElement.scrollWidth') == 390
     panel.locator('[name=down]').fill('35')
     panel.locator('[name=method]').select_option('reducing')
+    assert 'ลดต้นลดดอก 3%/ปี' in assumptions.inner_text()
+    panel.locator('[name=rate]').fill('0')
+    assert 'ลดต้นลดดอก 0%/ปี' in assumptions.inner_text()
+    panel.locator('[name=rate]').fill('3.25')
+    assert 'ลดต้นลดดอก 3.25%/ปี' in assumptions.inner_text()
     expected_rows = result.locator('tbody tr').all_text_contents()
     page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
     page.locator('#shareLink').click()
@@ -95,7 +109,9 @@ def check_ownership(page, url):
         copied_rows = copied_panel.locator('#ownershipResults tbody tr')
         copied_rows.nth(2).wait_for()
         assert copied_rows.all_text_contents() == expected_rows
-        assert '0 กม./ปี · ดาวน์ 35%' in copied_panel.locator('#ownershipAssumptions').inner_text()
+        copied_summary = copied_panel.locator('#ownershipAssumptions').inner_text()
+        assert '0 กม./ปี · ดาวน์ 35%' in copied_summary
+        assert 'ลดต้นลดดอก 3.25%/ปี' in copied_summary
         assert copied_panel.locator('[name=method]').input_value() == 'reducing'
     finally:
         recipient.close()
@@ -129,6 +145,22 @@ def check(browser, url):
     p.fill('#costs [name=rate]', '0')
     assert '800,000' in p.inner_text('#costs .tiles')
     p.goto(url + '#/finder')
+    min_budget = p.locator('#finder [name=min]')
+    max_budget = p.locator('#finder [name=max]')
+    budget_error = p.locator('#finderBudgetError')
+    min_budget.fill('900000')
+    max_budget.fill('800000')
+    p.click('.finder-form button')
+    assert max_budget.get_attribute('aria-invalid') == 'true'
+    assert max_budget.get_attribute('aria-describedby') == 'finderBudgetError'
+    assert 'ราคาสูงสุดต้องไม่น้อยกว่าราคาต่ำสุด' in budget_error.inner_text()
+    assert p.evaluate("document.activeElement.name") == 'max'
+    p.select_option('#finder [name=use]', 'city')
+    max_budget.fill('850000')
+    assert budget_error.is_visible()
+    min_budget.fill('')
+    budget_error.wait_for(state='hidden')
+    assert max_budget.evaluate('input => input.validity.valid')
     p.select_option('#finder [name=use]', 'city')
     p.fill('#finder [name=max]', '1000000')
     p.click('.finder-form button')
@@ -154,6 +186,14 @@ def check(browser, url):
         p.click(f'[data-mode={mode}]')
         p.wait_for_function("!!Chart.getChart('evCompareChart')")
     assert 'brands=' in p.url
+    p.locator('#evProvince').select_option('prov:TH-50')
+    p.wait_for_selector('#evMap .sel')
+    assert p.locator('#evProvince').input_value() == 'prov:TH-50'
+    assert p.locator('#evMap').locator('../..').locator('tr.sel-row').count() == 1
+    assert 'from=2026-11' in p.url and 'to=2026-11' in p.url and 'brands=' in p.url
+    p.locator('#evProvince').select_option('all')
+    p.wait_for_selector('#evMap path')
+    assert not p.locator('#evMap .sel').count()
     p.set_viewport_size(dict(width=390, height=844))
     p.locator('#evMap path').first.dispatch_event('click')
     p.wait_for_selector('#evMap .sel')
@@ -183,6 +223,8 @@ def check(browser, url):
     assert p.evaluate('key => localStorage.getItem(key)', key) == saved
     p.set_viewport_size(dict(width=390, height=844))
     p.goto(url + '#/')
+    p.locator('#insights .insights-period').wait_for()
+    assert 'ช่วงที่เลือก' in p.locator('#insights .insights-period').inner_text()
     p.locator('#marketChart').scroll_into_view_if_needed()
     p.wait_for_function("!!Chart.getChart('marketChart')")
     p.goto(url + '#/ranking')
@@ -191,6 +233,23 @@ def check(browser, url):
     p.click('#market .expand-chart')
     p.wait_for_selector('#chartViewer[open] #marketChart')
     p.keyboard.press('Escape')
+    month = 'range=custom&from=2026-11&to=2026-11'
+    p.goto(url + '#/?' + month)
+    p.locator('#marketChart').scroll_into_view_if_needed()
+    p.wait_for_function("""() => Chart.getChart('marketChart')?.data.datasets
+        .map(dataset => dataset.data[0]).join() === '46255,901,5694,43877'""")
+    assert p.evaluate("Chart.getChart('marketChart').data.datasets.at(-1).borderDash.length") > 0
+    assert p.locator('#seoStatic .change:visible').inner_text() == '+20.5%'
+    assert p.locator('#mStats .stat .value').nth(1).inner_text() == '+20.5%'
+    p.goto(url + '#/trends?' + month)
+    p.locator('#shareChart').scroll_into_view_if_needed()
+    p.wait_for_function("Chart.getChart('shareChart')?.config.type === 'bar'")
+    shares = p.evaluate("Chart.getChart('shareChart').data.datasets.map(d => [d.label, d.data[0]])")
+    assert abs(sum(value for _, value in shares) - 100) < 1e-9
+    assert abs(dict(shares)['Toyota'] - 100 * 16081 / 52850) < 1e-9
+    p.goto(url + '#/trends?range=12')
+    p.locator('#shareChart').scroll_into_view_if_needed()
+    p.wait_for_function("Chart.getChart('shareChart')?.config.type === 'line'")
     p.goto(url + '#/analytics?view=share&kind=m')
     grid = p.locator('table.windowed:visible').first
     grid.wait_for()

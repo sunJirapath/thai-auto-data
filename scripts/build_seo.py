@@ -105,10 +105,12 @@ def static_html(f):
     total = n(complete["total"])
     previous = f"{int(per[:4]) - 1}{per[4:]}"
     prev_th, prev_en = month_names(previous)
-    yoy = pct(complete["yoy_pct"])
-    change = f'<b class="change{" decline" if float(complete["yoy_pct"] or 0) < 0 else ""}">{yoy}</b>'
-    compare_th = f"{change} เทียบกับ {prev_th}" if complete["yoy_pct"] else "ไม่มีข้อมูลเทียบกับปีก่อน"
-    compare_en = f"{change} vs {prev_en}" if complete["yoy_pct"] else "Year-over-year comparison unavailable"
+    previous_total = next((int(r["total"]) for r in f["months"] if r["period"] == previous), 0)
+    compare_th, compare_en = "ไม่มีข้อมูลเทียบกับปีก่อน", "Year-over-year comparison unavailable"
+    if previous_total:
+        yoy = 100 * (int(complete["total"]) - previous_total) / previous_total
+        change = f'<b class="change{" decline" if yoy < 0 else ""}">{yoy:+.1f}%</b>'
+        compare_th, compare_en = f"{change} เทียบกับ {prev_th}", f"{change} vs {prev_en}"
     leader = f["top_b"][0]
     leader_name = escape(f["brands"][leader["brand_id"]])
     leader_units = n(leader["units"])
@@ -135,9 +137,9 @@ def static_html(f):
     </div>{provisional}
     <div class="controls">
       <a class="btn" href="#/ranking?range=custom&amp;from={per}&amp;to={per}"><span class="locale-copy" lang="th">ดูอันดับ</span><span class="locale-copy" lang="en">View rankings</span></a>
-      <a class="btn" href="#/compare/"><span class="locale-copy" lang="th">เปรียบเทียบรุ่น</span><span class="locale-copy" lang="en">Compare models</span></a>
-      <a class="btn" href="#/prices"><span class="locale-copy" lang="th">ดูตามช่วงราคา</span><span class="locale-copy" lang="en">Browse by budget</span></a>
-      <a class="btn" href="#/powertrain"><span class="locale-copy" lang="th">สัดส่วนรถไฟฟ้า</span><span class="locale-copy" lang="en">Electric vehicle share</span></a>
+      <a class="btn" href="#/trends"><span class="locale-copy" lang="th">แนวโน้มส่วนแบ่ง</span><span class="locale-copy" lang="en">Market share trends</span></a>
+      <a class="btn" href="#/report?month={per}"><span class="locale-copy" lang="th">รายงานรายเดือน</span><span class="locale-copy" lang="en">Monthly report</span></a>
+      <a class="btn" href="#/ev?range=custom&amp;from={per}&amp;to={per}"><span class="locale-copy" lang="th">สถิติรถไฟฟ้า</span><span class="locale-copy" lang="en">EV statistics</span></a>
     </div>
     <details>
       <summary><span class="locale-copy" lang="th">10 อันดับยี่ห้อและรุ่น เดือน{f['th']}</span><span class="locale-copy" lang="en">Top 10 brands and models in {f['en']}</span></summary>
