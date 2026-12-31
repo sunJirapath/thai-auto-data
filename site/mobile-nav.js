@@ -20,8 +20,8 @@
   [
     ['overview', '', 'Home', 'หน้าแรก', 'M3 10l9-8 9 8v11h-6v-7H9v7H3z'],
     ['ranking', 'ranking', 'Ranking', 'อันดับ', 'M3 20V10h6v10m0 0V4h6v16m0 0v-7h6v7H3'],
-    ['compare', 'compare/', 'Compare', 'เทียบรถ', 'M3 7h18l-4-4m4 14H3l4 4'],
-    ['watchlist', 'watchlist', 'Saved', 'รายการโปรด', 'M12 2.5l3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z']
+    ['trends', 'trends', 'Trends', 'แนวโน้ม', 'M3 18l7-8 4 4 7-9m-6 0h6v6'],
+    ['ev', 'ev', 'EV', 'รถไฟฟ้า', 'M3 6h16v12H3zM21 10v4M12 8l-3 4h4l-3 4']
   ].forEach(function (tab) {
     var a = document.createElement('a');
     a.href = base + '#/' + tab[1];

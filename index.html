@@ -152,7 +152,7 @@
 }
 </script>
 <script src="site/theme.js"></script>
-<link rel="stylesheet" href="site/style.css?v=52">
+<link rel="stylesheet" href="site/style.css?v=53">
 <noscript><style>#status{display:none}#status.loading ~ .foot{display:block}</style></noscript>
 </head>
 <body>
@@ -251,16 +251,16 @@
   <section class="card" id="seoStatic" data-page="overview" aria-labelledby="seoStaticH">
     <div class="snapshot">
       <h2 id="seoStaticH"><span class="locale-copy" lang="th">ยอดจดทะเบียนทั่วประเทศ</span><span class="locale-copy" lang="en">Nationwide registrations</span> · <time datetime="2026-11"><span class="locale-copy" lang="th">พฤศจิกายน 2569</span><span class="locale-copy" lang="en">November 2026</span></time></h2>
-      <p class="locale-copy" lang="th"><strong class="latest-count">52,850 <small>คัน</small></strong><b class="change">+20.4%</b> เทียบกับ พฤศจิกายน 2568</p>
-      <p class="locale-copy" lang="en"><strong class="latest-count">52,850 <small>vehicles</small></strong><b class="change">+20.4%</b> vs November 2025</p>
+      <p class="locale-copy" lang="th"><strong class="latest-count">52,850 <small>คัน</small></strong><b class="change">+20.5%</b> เทียบกับ พฤศจิกายน 2568</p>
+      <p class="locale-copy" lang="en"><strong class="latest-count">52,850 <small>vehicles</small></strong><b class="change">+20.5%</b> vs November 2025</p>
       <p class="note locale-copy" lang="th">ยี่ห้อที่จดทะเบียนมากที่สุด <strong>Toyota · 16,081 คัน</strong></p>
       <p class="note locale-copy" lang="en">Most-registered brand <strong>Toyota · 16,081 vehicles</strong></p>
     </div>
     <div class="controls">
       <a class="btn" href="#/ranking?range=custom&amp;from=2026-11&amp;to=2026-11"><span class="locale-copy" lang="th">ดูอันดับ</span><span class="locale-copy" lang="en">View rankings</span></a>
-      <a class="btn" href="#/compare/"><span class="locale-copy" lang="th">เปรียบเทียบรุ่น</span><span class="locale-copy" lang="en">Compare models</span></a>
-      <a class="btn" href="#/prices"><span class="locale-copy" lang="th">ดูตามช่วงราคา</span><span class="locale-copy" lang="en">Browse by budget</span></a>
-      <a class="btn" href="#/powertrain"><span class="locale-copy" lang="th">สัดส่วนรถไฟฟ้า</span><span class="locale-copy" lang="en">Electric vehicle share</span></a>
+      <a class="btn" href="#/trends"><span class="locale-copy" lang="th">แนวโน้มส่วนแบ่ง</span><span class="locale-copy" lang="en">Market share trends</span></a>
+      <a class="btn" href="#/report?month=2026-11"><span class="locale-copy" lang="th">รายงานรายเดือน</span><span class="locale-copy" lang="en">Monthly report</span></a>
+      <a class="btn" href="#/ev?range=custom&amp;from=2026-11&amp;to=2026-11"><span class="locale-copy" lang="th">สถิติรถไฟฟ้า</span><span class="locale-copy" lang="en">EV statistics</span></a>
     </div>
     <details>
       <summary><span class="locale-copy" lang="th">10 อันดับยี่ห้อและรุ่น เดือนพฤศจิกายน 2569</span><span class="locale-copy" lang="en">Top 10 brands and models in November 2026</span></summary>
@@ -358,7 +358,6 @@
   <div id="report" data-page="report" hidden></div>
 
   <!-- Overview -->
-  <section id="insights" data-page="overview" aria-label="Quick insights" hidden></section>
   <section class="card" id="market" data-page="overview" hidden>
     <div class="card-head">
       <div>
@@ -369,12 +368,13 @@
     </div>
     <p class="note" id="mInsight"></p>
     <div class="chart-summary">
-      <div class="stats" id="mStats"></div>
       <div class="chart-box tall"><canvas id="marketChart" role="img" aria-label="Chart of new registrations for the selected filters"></canvas></div>
+      <div class="stats" id="mStats"></div>
     </div>
     <p class="note" id="mNote"></p>
     <details><summary>Table</summary><div class="table-wrap" id="marketTable"></div></details>
   </section>
+  <section id="insights" data-page="overview" aria-label="Quick insights" hidden></section>
 
   <!-- Ranking -->
   <div class="two wide-left" data-page="ranking" hidden>
@@ -722,7 +722,7 @@ Original source: Department of Land Transport, Thailand (web.dlt.go.th/statistic
 <script defer src="site/tables.js?v=3"></script>
 <script defer src="site/costs.js?v=2"></script>
 <script defer src="site/variants.js?v=2"></script>
-<script defer src="site/app.js?v=63"></script>
+<script defer src="site/app.js?v=64"></script>
 <script defer src="site/analytics.js"></script>
 </body>
 </html>

@@ -337,7 +337,7 @@
       ctx.font = '11px ' + css('--font'); ctx.textBaseline = 'middle';
       chart.data.datasets.forEach(function (ds, i) {
         var meta = chart.getDatasetMeta(i), pt = meta.data[meta.data.length - 1];
-        if (!pt) return;
+        if (!pt || pt.skip) return;
         var top = pt.y, v = ds.data[ds.data.length - 1], y = (top + below) / 2;
         if (below - top >= 12) {
           ctx.fillStyle = chart.getDatasetMeta(i).controller.getStyle(0).backgroundColor; ctx.fillRect(area.right + 8, y - 4, 8, 8);
@@ -351,7 +351,7 @@
   // a horizontal 100% stacked bar: the share printed inside each segment wide enough to hold it
   var segLabels = {
     id: 'segLabels',
-    afterDatasetsDraw: function (chart) {
+    afterDatasetsDraw: function (chart, args, opts) {
       var ctx = chart.ctx;
       ctx.save();
       ctx.font = '600 10.5px ' + css('--font'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -361,8 +361,10 @@
         meta.data.forEach(function (bar, k) {
           var v = ds.data[k];
           if (!v || Math.abs(bar.x - bar.base) < 30) return;
+          var label = (opts.digits ? v.toFixed(opts.digits) : Math.round(v)) + '%';
+          if (ctx.measureText(label).width + 6 > Math.abs(bar.x - bar.base)) return;
           ctx.fillStyle = tint(ds.seriesColor || ds.backgroundColor, 100).fg;
-          ctx.fillText(Math.round(v) + '%', (bar.x + bar.base) / 2, bar.y);
+          ctx.fillText(label, (bar.x + bar.base) / 2, bar.y);
         });
       });
       ctx.restore();
@@ -731,17 +733,20 @@
       if (!opts || !opts.totals || chart.chartArea.width / chart.data.labels.length < 34) return;   // too crowded to read
       var ctx = chart.ctx, meta = chart.getDatasetMeta(opts.topIndex);
       ctx.save();
-      ctx.fillStyle = css('--ink-2'); ctx.font = '11px ' + css('--font'); ctx.textAlign = 'center';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = css('--surface'); ctx.lineWidth = 3; ctx.lineJoin = 'round';
       opts.totals.forEach(function (t, i) {
         if (!meta.data[i]) return;
         var y = chart.scales.y.getPixelForValue(t), mark = opts.marks && opts.marks[i];
         if (mark !== null && mark !== undefined) {
           var my = chart.scales.y.getPixelForValue(mark);
-          if (my > y - 20 && my < y + 2) y = my - 3;   // the last-year mark sits where the label goes: lift the label just above it
+          if (my > y - 20 && my < y + 2) y = my - 3;   // lift the label above the prior-year value at this bucket
         }
         var hi = opts.hi && opts.hi[i];
         ctx.font = (hi ? '600 12px ' : '11px ') + css('--font'); ctx.fillStyle = hi ? css('--ink') : css('--ink-2');
-        ctx.fillText(fmtK(t), meta.data[i].x, y - 5);
+        var x = meta.data[i].x, label = fmtK(t);
+        ctx.strokeText(label, x, y - 5);
+        ctx.fillText(label, x, y - 5);
       });
       ctx.restore();
     }
@@ -775,45 +780,68 @@
       return add(el('div', { class: 'stat' }), el('span', { class: 'label' }, label), el('span', { class: 'value' }, value),
         el('span', { class: 'detail ' + (cls || '') }, detail));
     }
+    function changeText(value) {
+      var rounded = Math.round(value * 10) / 10;
+      return (rounded > 0 ? '+' : '') + rounded.toFixed(1) + '%';
+    }
     var yoy = prevOk && prev ? 100 * (total - prev) / prev : null;
     var mom = beforeV ? 100 * (lastV - beforeV) / beforeV : null;
     var stats = document.getElementById('mStats');
     stats.textContent = '';
     add(stats,
       stat(L('Total · ', 'รวม · ') + areaLabel(M.area), fmt(total) + L(' units', ' คัน'), monthLabel(months[0]) + ' – ' + monthLabel(last)),
-      stat(prevOk ? L('vs ', 'เทียบ') + priorText(months, 'noun') : L('vs an earlier period', 'เทียบช่วงก่อนหน้า'), yoy === null ? '—' : pctText(yoy),
+      stat(prevOk ? L('vs ', 'เทียบ') + priorText(months, 'noun') : L('vs an earlier period', 'เทียบช่วงก่อนหน้า'), yoy === null ? '—' : changeText(yoy),
         prevOk ? monthLabel(priorMonths(months)[0]) + ' – ' + monthLabel(priorMonths(months)[months.length - 1]) + ': ' + fmt(prev) + L(' units', ' คัน')
           : L('The data starts in ', 'ข้อมูลเริ่ม ') + monthLabel(okPeriods()[0], true) + L('; choose a shorter range', ' เลือกช่วงที่สั้นลง'),
         yoy === null ? '' : yoy >= 0 ? 'up' : 'down'),
       stat(L('Monthly average', 'เฉลี่ยต่อเดือน'), fmt(Math.round(total / months.length)) + L(' units', ' คัน'), months.length + L(' months', ' เดือน')),
-      stat(L('Latest month · ', 'เดือนล่าสุด · ') + monthLabel(last, true), fmt(lastV) + L(' units', ' คัน'), mom === null ? '' : L('vs previous month ', 'จากเดือนก่อน ') + pctText(mom), mom === null ? '' : mom >= 0 ? 'up' : 'down'));
+      stat(L('Latest month · ', 'เดือนล่าสุด · ') + monthLabel(last, true), fmt(lastV) + L(' units', ' คัน'), mom === null ? '' : L('vs previous month ', 'จากเดือนก่อน ') + changeText(mom), mom === null ? '' : mom >= 0 ? 'up' : 'down'));
     if (prov) {
       var provV = 0, okV = 0;
       cats.forEach(function (c) { provV += unitsFor(prov, null, c); okV += unitsFor(lastOk(), null, c); });
       var provMom = okV ? 100 * (provV - okV) / okV : null;
       add(stats, stat(monthLabel(prov, true) + L(' · national total only', ' · ยอดรวมทั้งประเทศเท่านั้น'), fmt(provV) + L(' units', ' คัน'),
-        (provMom === null ? '' : pctText(provMom) + ' ' + L('vs previous month · ', 'จากเดือนก่อน · ')) + L('awaiting brand and model data', 'รอข้อมูลยี่ห้อและรุ่น'),
+        (provMom === null ? '' : changeText(provMom) + ' ' + L('vs previous month · ', 'จากเดือนก่อน · ')) + L('awaiting brand and model data', 'รอข้อมูลยี่ห้อและรุ่น'),
         provMom === null ? '' : provMom >= 0 ? 'up' : 'down'));
     }
 
     // main chart: stacked categories + same period last year (one axis, same unit)
-    var surface = css('--surface'), datasets = [];
+    var datasets = [], legendText = [], categoryColors = [css('--s6'), css('--s2'), css('--s7')];
     CATS.forEach(function (c, k) {
       var code = c[0].toUpperCase();
       if (!M.cats[code]) return;
+      legendText.push(CAT_LABEL[code]);
       datasets.push({ type: 'bar', label: c[1], data: order.map(function (key) { return buckets[key].cat[code]; }),
-        backgroundColor: function (ctx) { var col = seriesColor(k); return buckets[order[ctx.dataIndex]].prov && /^#[0-9a-f]{6}$/i.test(col) ? col + '66' : col; },   // the national-total-only month is drawn faded
+        backgroundColor: function (ctx) { var col = categoryColors[k]; return buckets[order[ctx.dataIndex]].prov && /^#[0-9a-f]{6}$/i.test(col) ? col + '66' : col; },   // the national-total-only month is drawn faded
         borderWidth: 0, borderSkipped: 'start', maxBarThickness: 34, stack: 'm', order: 2 });   // no separators: they hid the thin RY2 band
     });
     datasets[datasets.length - 1].borderRadius = { topLeft: 4, topRight: 4 };
     var topIndex = datasets.length - 1;
-    // same period last year: a level mark across each bar (a connecting line ran through the total labels)
-    var marks = order.map(function (key) { return buckets[key].prevOk ? buckets[key].prev : null; });
-    function markWidth(c) { var bar = c.chart.getDatasetMeta(0).data[c.dataIndex]; return bar && bar.width ? bar.width / 2 + 3 : 8; }
-    datasets.push({ type: 'line', label: L('Same period last year (total)', 'ช่วงเดียวกันปีก่อน (รวม)'), data: marks, showLine: false,
-      pointStyle: 'line', pointRadius: markWidth, pointHoverRadius: markWidth, pointBorderWidth: 2.5, pointHoverBorderWidth: 3.5,
-      borderColor: css('--ink'), backgroundColor: css('--ink'), order: 0 });
+    var priorTotals = order.map(function (key) { return buckets[key].prevOk ? buckets[key].prev : null; });
+    legendText.push(L('Last year', 'ปีก่อน'));
+    datasets.push({ type: 'line', label: L('Same period last year (total)', 'ช่วงเดียวกันปีก่อน (รวม)'), data: priorTotals,
+      borderColor: css('--ink'), backgroundColor: css('--ink'), borderDash: [6, 4], borderWidth: 2,
+      spanGaps: false, pointRadius: function (context) {
+        var i = context.dataIndex;
+        return Number.isFinite(priorTotals[i]) &&
+          !Number.isFinite(priorTotals[i - 1]) && !Number.isFinite(priorTotals[i + 1]) ? 4 : 0;
+      },
+      pointHoverRadius: 4, pointBorderColor: css('--surface'), pointBorderWidth: 1, order: 0 });
     var opt = baseOptions();
+    opt.plugins.seriesStyle = false;   // this chart uses its own line and point styling
+    opt.plugins.legend.onClick = null;   // keep the visible categories in sync with the displayed totals
+    opt.plugins.legend.labels.pointStyleWidth = 12;
+    opt.plugins.legend.labels.generateLabels = function (chart) {
+      return Chart.defaults.plugins.legend.labels.generateLabels(chart).map(function (item) {
+        item.text = legendText[item.datasetIndex];
+        item.pointStyle = item.datasetIndex === topIndex + 1 ? 'line' : 'rect';
+        if (item.pointStyle === 'line') {
+          item.strokeStyle = css('--ink');
+          item.lineWidth = 2;
+        }
+        return item;
+      });
+    };
     opt.scales.x.stacked = true; opt.scales.y.stacked = true;
     opt.scales.y.ticks.callback = kTicks;
     opt.layout = { padding: { top: 18 } };
@@ -822,7 +850,7 @@
     var peakK = full.reduce(function (m, k) { return !m || buckets[k].total > buckets[m].total ? k : m; }, null);
     var lowK = full.reduce(function (m, k) { return !m || buckets[k].total < buckets[m].total ? k : m; }, null);
     var lastK = order[order.length - 1];
-    opt.plugins.totalLabels = { totals: totals, topIndex: topIndex, marks: marks,
+    opt.plugins.totalLabels = { totals: totals, topIndex: topIndex, marks: priorTotals,
       hi: order.map(function (k) { return k === peakK || k === lastK; }) };
     var insight = document.getElementById('mInsight');
     var avg = full.length ? full.reduce(function (s, k) { return s + buckets[k].total; }, 0) / full.length : 0;
@@ -841,7 +869,7 @@
       label: function (c) { return c.raw === null ? ' ' + c.dataset.label + L(': no data', ': ไม่มีข้อมูล') : ' ' + c.dataset.label + ': ' + fmt(c.raw) + L(' units', ' คัน'); },
       footer: function (items) {
         var b = buckets[order[items[0].dataIndex]];
-        return L('Total ', 'รวม ') + fmt(b.total) + L(' units', ' คัน') + (b.prevOk && b.prev ? L(' · vs last year ', ' · เทียบปีก่อน ') + pctText(100 * (b.total - b.prev) / b.prev) : '');
+        return L('Total ', 'รวม ') + fmt(b.total) + L(' units', ' คัน') + (b.prevOk && b.prev ? L(' · vs last year ', ' · เทียบปีก่อน ') + changeText(100 * (b.total - b.prev) / b.prev) : '');
       }
     };
     var marketCanvas = document.getElementById('marketChart');
@@ -1044,9 +1072,7 @@
       });
       path.addEventListener('pointerleave', function () { tip.hidden = true; });
       path.addEventListener('click', function () {
-        M.area = M.area === 'prov:' + f.iso ? 'all' : 'prov:' + f.iso;
-        document.getElementById('fArea').value = M.area;
-        renderExplorer();
+        applyMapArea(M.area === 'prov:' + f.iso ? 'all' : 'prov:' + f.iso);
       });
       svg.appendChild(path);
     });
@@ -1066,6 +1092,11 @@
       key(shade(breaks.length), breaks.length ? '> ' + label(breaks[breaks.length - 1]) : L('Above 0', 'มากกว่า 0'));
     }
     if (!g.label) document.getElementById('mapUnit').textContent = g.percap ? L('Registrations per 1,000 people · band limits rounded', 'ยอดจดทะเบียนต่อประชากร 1,000 คน · ขอบช่วงปัดเศษ') : L('New registrations · vehicles', 'ยอดจดทะเบียนใหม่ · คัน');
+  }
+  function applyMapArea(area) {
+    M.area = area;
+    document.getElementById('fArea').value = area;
+    renderExplorer();
   }
 
   // equirectangular projection scaled by cos(latitude); fine for a country Thailand's size
@@ -1389,8 +1420,8 @@
       chart.data.datasets.forEach(function (dataset, i) {
         var type = dataset.type || chart.config.type;
         if (type === 'line' && dataset.showLine !== false) {
-          dataset.borderDash = seriesDashes[i % seriesDashes.length];
-          dataset.pointStyle = seriesMarkers[i % seriesMarkers.length];
+          dataset.borderDash ??= seriesDashes[i % seriesDashes.length];
+          dataset.pointStyle ??= seriesMarkers[i % seriesMarkers.length];
         }
         if ((type === 'bar' || dataset.fill) && dataset.backgroundColor) {
           dataset.seriesColor = dataset.backgroundColor;
@@ -1657,7 +1688,10 @@
         var index = icon === 'ranking' ? 2 : icon === 'trends' ? 3 : 1;
         return kpiTrend(box, href, trends[index], months, index === 1);
       }
+      var period = monthLabel(months[0]);
+      if (months.length > 1) period += ' – ' + monthLabel(months[months.length - 1]);
       root.replaceChildren(
+        el('h2', { class: 'insights-period' }, L('Selected period', 'ช่วงที่เลือก') + ' · ' + period),
         insight('ranking', L('Top brand', 'ยี่ห้ออันดับหนึ่ง'), brand ? brandLabel(brand) : '—',
           brand ? fmt(brands[brand]) + unit : empty, brand && hrefFor('b', brand)),
         insight('trends', L('Largest model gain', 'รุ่นที่เพิ่มขึ้นมากที่สุด'), model ? modelName(model) : '—',
@@ -2631,22 +2665,42 @@
   }
   function stackedArea(key, canvas, labels, series, opts) {
     canvas.dataset.unit = 'share';
+    var marketShare = key === 'share';
+    var singlePeriod = marketShare && labels.length === 1;
+    if (marketShare) canvas.toggleAttribute('data-single-period', singlePeriod);
     var o = baseOptions();
-    o.scales.y.stacked = true; o.scales.y.max = 100; o.scales.y.ticks.callback = function (v) { return v + '%'; };
+    var shareAxis = singlePeriod ? 'x' : 'y';
+    var scale = o.scales[shareAxis];
+    scale.stacked = true; scale.max = 100;
+    scale.ticks.callback = function (v) { return v + '%'; };
+    if (marketShare) {
+      o.plugins.legend.onClick = function () {}; // the displayed segments always add up to the whole market
+      Object.assign(o.plugins.legend.labels, { usePointStyle: false, boxWidth: 10 });
+      o.plugins.tooltip.usePointStyle = false;
+    }
+    if (singlePeriod) {
+      o.indexAxis = 'y';
+      scale.min = 0;
+      o.scales.y.stacked = true;
+      o.interaction.axis = 'y';
+      o.plugins.segLabels = { digits: 1 };
+    }
     o.plugins.tooltip.itemSort = function (a, b) { return b.datasetIndex - a.datasetIndex; };
     o.plugins.tooltip.callbacks.label = function (c) { return ' ' + c.dataset.label + ': ' + c.raw.toFixed(1) + '%' + (opts && opts.units ? ' (' + fmt(opts.units[c.datasetIndex][c.dataIndex]) + L(' units)', ' คัน)') : ''); };
     o.elements = { point: { radius: 0, hoverRadius: 4 }, line: { borderWidth: 1 } };
-    if ((canvas.parentNode.clientWidth || 0) >= 560) {
+    if (!singlePeriod && (canvas.parentNode.clientWidth || 0) >= 560) {
       var w = Math.max.apply(null, series.map(function (x) { return textWidth(x.label + ' 100%', '11px ' + css('--font')); }));
       o.plugins.areaLabels = { on: true };
       o.layout = { padding: { right: Math.min(190, Math.ceil(w) + 26) } };
     }
     if (charts[key]) charts[key].destroy();
     charts[key] = createChart(canvas, {
-      type: 'line', options: o, plugins: [areaLabels],
+      type: singlePeriod ? 'bar' : 'line', options: o, plugins: [singlePeriod ? segLabels : areaLabels],
       data: { labels: labels, datasets: series.map(function (s, i) {
+        if (singlePeriod) return { label: s.label, data: s.data, backgroundColor: s.color, maxBarThickness: 36 };
         // monotone: smooth without bending past the data
-        return { label: s.label, data: s.data, fill: i === 0 ? 'origin' : '-1', backgroundColor: s.color, borderColor: css('--surface'), cubicInterpolationMode: 'monotone' };
+        return { label: s.label, data: s.data, fill: i === 0 ? 'origin' : '-1', backgroundColor: s.color,
+          borderColor: css('--surface'), borderDash: marketShare ? [] : undefined, cubicInterpolationMode: 'monotone' };
       }) }
     });
   }
@@ -2659,10 +2713,10 @@
     var per = b.order.map(function (k) { return sumById(idx, 'b', b.months[k], cats); });
     var tot = per.map(sumValues);
     var series = top.map(function (id, i) {
-      return { label: brandLabel(id), color: seriesColor(i), data: per.map(function (o, j) { return tot[j] ? 100 * (o[id] || 0) / tot[j] : 0; }) };
+      return { label: brandLabel(id), color: seriesColor(i), data: per.map(function (o, j) { return tot[j] ? 100 * (o[id] || 0) / tot[j] : null; }) };
     });
     series.push({ label: L('Others', 'อื่นๆ'), color: css('--axis'), data: per.map(function (o, j) {
-      var s = 0; top.forEach(function (id) { s += o[id] || 0; }); return tot[j] ? 100 * (tot[j] - s) / tot[j] : 0;
+      var s = 0; top.forEach(function (id) { s += o[id] || 0; }); return tot[j] ? 100 * (tot[j] - s) / tot[j] : null;
     }) });
     var units = top.map(function (id) { return per.map(function (o) { return o[id] || 0; }); });
     units.push(per.map(function (o, j) { var s = 0; top.forEach(function (id) { s += o[id] || 0; }); return tot[j] - s; }));
@@ -2672,8 +2726,17 @@
     var ranks = per.map(function (o) { var r = {}; sortedIds(o).forEach(function (id, i) { r[id] = i + 1; }); return r; });
     var o = baseOptions();
     o.scales.y.reverse = true; o.scales.y.min = 1; o.scales.y.max = 12; o.scales.y.beginAtZero = false;
-    o.scales.y.ticks.stepSize = 1; o.scales.y.ticks.callback = function (v) { return '#' + v; };
+    o.scales.y.ticks.stepSize = 1;
+    o.scales.y.ticks.autoSkip = false;
+    o.scales.y.ticks.callback = function (v) { return v === 1 || v % 3 === 0 ? '#' + v : null; };
     o.plugins.tooltip.callbacks.label = function (c) { return ' ' + c.dataset.label + L(': rank ', ': อันดับ ') + c.raw; };
+    Object.assign(o.plugins.legend.labels, { pointStyle: 'line', pointStyleWidth: 22 });
+    o.plugins.legend.labels.generateLabels = function (chart) {
+      return Chart.defaults.plugins.legend.labels.generateLabels(chart).map(function (item) {
+        return Object.assign(item, { strokeStyle: seriesColor(item.datasetIndex), lineWidth: 2.5,
+          lineDash: chart.data.datasets[item.datasetIndex].borderDash });
+      });
+    };
     // point at a line to bring it forward; the other brands fade
     o.interaction = { mode: 'nearest', intersect: false };
     o.onHover = function (e, els, chart) {
@@ -2690,8 +2753,13 @@
     charts.bump = createChart(bumpCanvas, {
       type: 'line', options: o, plugins: [endLabels],
       data: { labels: b.labels, datasets: top.map(function (id, i) {
-        return { label: brandLabel(id), data: ranks.map(function (r) { return r[id] && r[id] <= 12 ? r[id] : null; }),
-          borderColor: seriesColor(i), backgroundColor: seriesColor(i), borderWidth: 2.5, pointRadius: b.order.length > 24 ? 0 : 3,
+        var data = ranks.map(function (r) { return r[id] && r[id] <= 12 ? r[id] : null; });
+        return { label: brandLabel(id), data: data,
+          borderColor: seriesColor(i), backgroundColor: seriesColor(i), borderWidth: 2.5, pointStyle: 'circle',
+          pointRadius: function (c) {
+            var j = c.dataIndex;
+            return data[j] != null && data[j - 1] == null && data[j + 1] == null ? 3 : 0;
+          },
           pointBackgroundColor: css('--surface'), pointBorderWidth: 2, tension: 0, spanGaps: false };
       }) }
     });
@@ -3113,6 +3181,14 @@
   };
 
   var ownershipComparison = { key: '', open: false, slots: [], assumptions: {} };
+  function updateOwnershipScrollHint() {
+    var hint = document.getElementById('ownershipScrollHint');
+    if (!hint) return;
+    var wrap = hint.nextElementSibling;
+    hint.hidden = wrap.scrollWidth <= wrap.clientWidth;
+  }
+  new ResizeObserver(updateOwnershipScrollHint).observe(document.getElementById('detail'));
+
   function readOwnershipView(value) {
     if (!value || value.length > 4096) return null;
     var view;
@@ -3282,7 +3358,8 @@
       var values = { method: method.value };
       inputs.querySelectorAll('input').forEach(function (input) { values[input.name] = input.valueAsNumber; });
       assumptionsSummary.textContent = [summaryLabel, fmt(values.km) + L(' km/yr', ' กม./ปี'),
-        L('Down ', 'ดาวน์ ') + fmt(values.down) + '%', fmt(values.term) + L(' mo', ' งวด')].join(' · ');
+        L('Down ', 'ดาวน์ ') + fmt(values.down) + '%', fmt(values.term) + L(' mo', ' งวด'),
+        method.selectedOptions[0].textContent + ' ' + values.rate + L('%/yr', '%/ปี')].join(' · ');
       var chosen = state.slots.map(function (slot) {
         return { model: slot.model, option: options.get(slot.model)?.find(function (o) { return o.variant === slot.trim; }) };
       }).filter(function (slot) { return slot.option; });
@@ -3312,10 +3389,14 @@
           el('td', { class: 'n' }, money(cost.monthly)),
           add(el('td', { class: 'n' }, money(cost.annualEnergy)), el('div', { class: 'note' }, energyLabel)));
       });
-      results.replaceChildren(add(el('div', { class: 'table-wrap stick-first', tabindex: '0', role: 'region',
+      var hint = add(el('p', { id: 'ownershipScrollHint', class: 'note ownership-scroll-hint', hidden: '' }),
+        el('span', { 'aria-hidden': 'true' }, '↔'),
+        document.createTextNode(L('Scroll sideways to see more columns', 'เลื่อนตารางซ้าย–ขวาเพื่อดูคอลัมน์เพิ่มเติม')));
+      results.replaceChildren(hint, add(el('div', { class: 'table-wrap stick-first', tabindex: '0', role: 'region',
         'aria-label': L('Ownership cost estimates', 'ประมาณการต้นทุนถือครอง') }),
         table([[L('Trim', 'รุ่นย่อย')], [L('5-year total', 'รวม 5 ปี'), 1], [L('List price', 'ราคาป้าย'), 1],
           [L('Payment/month', 'ค่างวด/เดือน'), 1], [L('Energy/year', 'ค่าพลังงาน/ปี'), 1]], rows, false)));
+      requestAnimationFrame(updateOwnershipScrollHint);
       specSelection = chosen;
       specDifferences.hidden = false;
       drawSpecDifferences();
@@ -3377,6 +3458,11 @@
       field(label, input);
     }
     var min = amount('min', L('Min (฿)', 'ราคาต่ำสุด (บาท)')), max = amount('max', L('Max (฿)', 'ราคาสูงสุด (บาท)'));
+    var budgetError = el('p', { id: 'finderBudgetError', class: 'finder-budget-error', hidden: '' });
+    var maxField = max.closest('label'), budgetGroup = el('div');
+    maxField.before(budgetGroup);
+    add(budgetGroup, maxField, budgetError);
+    max.setAttribute('aria-describedby', budgetError.id);
     select('body', L('Body type', 'ประเภทตัวถัง'), 'body_type', bodyName);
     select('make', L('Brand', 'ยี่ห้อ'), 'brand_id', brandLabel);
     var use = el('select', { name: 'use' });
@@ -3462,12 +3548,29 @@
       grid.replaceChildren();
       appendCars();
     }
-    form.oninput = function () { max.setCustomValidity(''); };
+    function validateBudget() {
+      var reversed = min.valueAsNumber > max.valueAsNumber;
+      var message = reversed ? L('Maximum must be at least the minimum.', 'ราคาสูงสุดต้องไม่น้อยกว่าราคาต่ำสุด') : '';
+      max.setCustomValidity(message);
+      if (reversed) max.setAttribute('aria-invalid', 'true');
+      else max.removeAttribute('aria-invalid');
+      budgetError.textContent = message;
+      budgetError.hidden = !reversed;
+      return !reversed;
+    }
+    form.oninput = function (event) {
+      if (!budgetError.hidden && (event.target === min || event.target === max)) validateBudget();
+    };
+    max.addEventListener('invalid', function (event) {
+      if (!max.validity.customError) return;
+      event.preventDefault();
+      max.focus();
+    });
     form.onsubmit = function (event) {
       event.preventDefault();
-      if (min.valueAsNumber > max.valueAsNumber) {
-        max.setCustomValidity(L('Maximum must be at least the minimum', 'ราคาสูงสุดต้องไม่น้อยกว่าราคาต่ำสุด'));
-        max.reportValidity(); return;
+      if (!validateBudget()) {
+        max.focus();
+        return;
       }
       finder = finderQuery(new FormData(form));
       finder.order = order.value;
@@ -3632,12 +3735,27 @@
       ids.sort(function (a,b) { return Number(!!totals[b]) - Number(!!totals[a]) || metric(b) - metric(a) || counts[b] - counts[a]; });
       var trs = ids.map(function (id, i) {
         var q = new URLSearchParams(filterQuery()); q.set('area', 'prov:' + id);
-        return add(el('tr'), el('td', {}, totals[id] ? i + 1 : '—'),
+        return add(el('tr', selected[id] ? { class: 'sel-row' } : {}), el('td', {}, totals[id] ? i + 1 : '—'),
           add(el('td'), link('#/ev?' + q, provName(id))), el('td', { class: 'n' }, fmt(counts[id])),
           el('td', { class: 'n' }, fmt(totals[id])), heatCell(shareText(counts[id], totals[id]), Math.min(85, metric(id))));
       });
+      var province = el('select', { id: 'evProvince' });
+      province.add(new Option(L('Whole country', 'ทั้งประเทศ'), 'all'));
+      ids.slice().sort(function (a,b) { return provName(a).localeCompare(provName(b), LANG); }).forEach(function (id) {
+        province.add(new Option(provName(id), 'prov:' + id));
+      });
+      province.value = M.area;
+      if (!province.value) {
+        var current = new Option(areaLabel(M.area), M.area, false, true);
+        current.disabled = true;
+        province.add(current, 0);
+      }
+      province.onchange = function () {
+        D.focusRoute = true;
+        applyMapArea(province.value);
+      };
       var map = el('div', { class: 'map-wrap', id: 'evMap' }), legend = el('div', { class: 'map-legend' });
-      var left = add(el('div'), map, legend);
+      var left = add(el('div'), add(el('label', { class: 'field ev-province-field' }, L('Choose a province', 'เลือกจังหวัด')), province), map, legend);
       container.replaceChildren(add(el('div', { class: 'two' }), left, add(el('div', { class: 'table-wrap' }),
         table([['#'], [L('Province', 'จังหวัด')], ['BEV', 1], [L('Total', 'รวม'),1], ['BEV %',1]], trs))));
       function draw() {
