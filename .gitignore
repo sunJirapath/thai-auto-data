@@ -1,1 +1,18 @@
 .claude/
+
+# Local only, never publish (see "Local-only data" in AGENTS.md)
+docs/agent-wiki/local/
+docs/agent-wiki/tasks/
+docs/agent-wiki/messages/
+docs/qa/
+docs/logo-options/
+vehicle-coverage-audit-*.csv
+.codex/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.secrets/
+*_ssh.env
+*.pem
