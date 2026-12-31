@@ -29,3 +29,29 @@ test('EV premium payback covers zero distance and no savings', () => {
   assert.equal(costs.energy(10000, 20, 15, 10, 30, 900000, 800000).years, null);
   assert.equal(costs.energy(10000, 20, 5, 10, 30, 800000, 800000).years, 0);
 });
+
+test('trim comparison applies the same assumptions across powertrains', () => {
+  const assumptions = { ...costs.defaults, eff: 12 };
+  const bev = costs.compare(800000, 'bev', assumptions);
+  const fuel = costs.compare(800000, 'fuel', assumptions);
+  const other = costs.compare(800000, 'other', assumptions);
+  assert.deepEqual([bev, fuel, other].map(({ monthly }) => Math.round(monthly)), [12267, 12267, 12267]);
+  assert.deepEqual([bev.annualEnergy, fuel.annualEnergy, other.annualEnergy], [12000, 45000, 37500]);
+  assert.deepEqual([bev.total, fuel.total, other.total], [656000, 821000, 783500]);
+});
+
+test('trim comparison uses full reducing-balance interest with a fixed five-year horizon', () => {
+  const assumptions = { ...costs.defaults, km: 0, term: 72, method: 'reducing' };
+  const plan = costs.loan(800000, assumptions.down, assumptions.rate, assumptions.term, true);
+  const result = costs.compare(800000, 'fuel', assumptions);
+  assert.equal(result.monthly, plan.monthly);
+  assert.equal(result.annualEnergy, 0);
+  assert.equal(result.total, 400000 + plan.interest + 5 * assumptions.fixed);
+});
+
+test('trim comparison preserves explicit zero energy prices', () => {
+  const assumptions = { ...costs.defaults, tariff: 0, fuel: 0, energy: 0 };
+  for (const powertrain of ['bev', 'fuel', 'other']) {
+    assert.equal(costs.compare(800000, powertrain, assumptions).annualEnergy, 0);
+  }
+});
