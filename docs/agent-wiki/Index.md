@@ -5,6 +5,7 @@ Keep project-safe summaries here. Verify current state before resuming work.
 
 ## Tasks
 
+- [[docs/agent-wiki/tasks/ownership-compare]] — Five-year trim ownership cost comparison
 - [[docs/agent-wiki/tasks/logo-options]] — Thai Auto Data logo concepts
 
 - [[docs/agent-wiki/tasks/readme-refresh]] — Bilingual dataset guide

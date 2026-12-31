@@ -24,6 +24,86 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(data)
 
 
+def check_ownership(page, url):
+    viewport = page.viewport_size
+    page.set_viewport_size(dict(width=390, height=844))
+    page.goto(url + '#/compare/toyota-yaris-ativ,byd-atto-3?lang=th')
+    panel = page.locator('#ownershipCompare')
+    assert panel.get_attribute('open') is None
+    panel.locator('summary').first.click()
+    models = panel.locator('select[name=ownership-model]')
+    trims = panel.locator('select[name=ownership-trim]')
+    trims.nth(0).select_option(label='Sport')
+    trims.nth(1).select_option(label='Premium')
+    result = panel.locator('#ownershipResults')
+    sport = result.locator('tbody tr').filter(has_text='Sport')
+    premium = result.locator('tbody tr').filter(has_text='Premium')
+    assumptions = panel.locator('#ownershipAssumptions')
+
+    def assert_costs(row, monthly, energy, total):
+        cells = row.locator('td').all_inner_texts()
+        assert cells[0] == total and cells[2] == monthly and cells[3].startswith(energy), cells
+
+    assert result.evaluate("""node => node.compareDocumentPosition(
+        document.getElementById('ownershipAssumptions')) & Node.DOCUMENT_POSITION_FOLLOWING""")
+    assert result.locator('thead th').nth(1).inner_text() == 'รวม 5 ปี'
+    assert assumptions.inner_text() == 'สมมติฐาน · 15,000 กม./ปี · ดาวน์ 20% · 60 งวด'
+    assert_costs(sport, '฿8,725', '฿38,571', '฿645,637')
+    assert_costs(premium, '฿12,265', '฿12,000', '฿655,938')
+    assert result.locator('.table-wrap').evaluate("""wrap => {
+        const name = wrap.querySelector('tbody th');
+        const left = name.getBoundingClientRect().left;
+        wrap.scrollLeft = wrap.scrollWidth;
+        return wrap.scrollLeft > 0 && Math.abs(name.getBoundingClientRect().left - left) < 1;
+    }""")
+    assumptions.click()
+    panel.locator('[name=km]').fill('0')
+    assert assumptions.inner_text() == 'สมมติฐาน · 0 กม./ปี · ดาวน์ 20% · 60 งวด'
+    assert_costs(sport, '฿8,725', '฿0', '฿452,780')
+    assert_costs(premium, '฿12,265', '฿0', '฿595,938')
+    models.nth(1).select_option('toyota-yaris-ativ')
+    trims.nth(1).select_option(label='Smart')
+    assert '฿471,380' in result.locator('tbody tr').filter(has_text='Smart').inner_text()
+    differences = panel.locator('#ownershipSpecDifferences')
+    assert not differences.locator('table').count()
+    differences.get_by_text('ดูเฉพาะสเปกที่ต่างกัน', exact=True).click()
+    headers = differences.locator('thead th')
+    headers.nth(2).wait_for()
+    assert [text.split(' · ')[-1] for text in headers.all_inner_texts()[1:]] == ['Sport', 'Smart']
+    camera = differences.get_by_role('row', name='กล้องมองหลัง')
+    assert camera.locator('td').all_inner_texts() == ['ไม่มี', 'มี']
+    assert not differences.get_by_role('rowheader', name='ขนาดยาง', exact=True).count()
+    assert not differences.get_by_role('rowheader', name='ราคาปกติของรุ่นย่อยนี้', exact=True).count()
+    panel.get_by_role('button', name='เพิ่มรุ่นย่อยที่สาม').click()
+    models.nth(2).select_option('byd-atto-3')
+    trims.nth(2).select_option(label='Premium')
+    assert [text.split(' · ')[-1] for text in headers.all_inner_texts()[1:]] == ['Sport', 'Smart', 'Premium']
+    assert result.locator('tbody tr').count() == 3
+    assert_costs(premium, '฿12,265', '฿0', '฿595,938')
+    assert page.evaluate('document.documentElement.scrollWidth') == 390
+    panel.locator('[name=down]').fill('35')
+    panel.locator('[name=method]').select_option('reducing')
+    expected_rows = result.locator('tbody tr').all_text_contents()
+    page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
+    page.locator('#shareLink').click()
+    page.locator('#shareLink.copied').wait_for()
+    shared_url = page.evaluate('navigator.clipboard.readText()')
+    recipient = page.context.browser.new_page(service_workers='block', ignore_https_errors=True)
+    try:
+        recipient.goto(shared_url)
+        copied_panel = recipient.locator('#ownershipCompare[open]')
+        copied_rows = copied_panel.locator('#ownershipResults tbody tr')
+        copied_rows.nth(2).wait_for()
+        assert copied_rows.all_text_contents() == expected_rows
+        assert '0 กม./ปี · ดาวน์ 35%' in copied_panel.locator('#ownershipAssumptions').inner_text()
+        assert copied_panel.locator('[name=method]').input_value() == 'reducing'
+    finally:
+        recipient.close()
+    sport.locator('.compare-price-history').click()
+    assert page.locator('.price-filters select').first.input_value() == 'Sport'
+    page.set_viewport_size(viewport)
+
+
 def check(browser, url):
     p = browser.new_page(service_workers='block', ignore_https_errors=True)
     p.set_default_timeout(10000)
@@ -55,6 +135,14 @@ def check(browser, url):
     p.select_option('#finder .card-head select', 'popular')
     assert 'use=city' in p.url and 'popular' in p.url
     assert '/100' in p.locator('#finder .car-item').first.inner_text()
+    p.click('#finderCompareToggle')
+    finder_choices = p.locator('#finder input[name=finder-compare]')
+    finder_choices.nth(0).check()
+    finder_choices.nth(1).check()
+    p.locator('#finder .finder-compare-action').click()
+    p.wait_for_url('**/#/compare/*')
+    p.wait_for_selector('#ownershipCompare[open]')
+    check_ownership(p, url)
     p.goto(url + '#/ev?range=custom&from=2026-11&to=2026-11')
     p.wait_for_selector('#evMap path')
     assert p.locator('#evMap path').count() == 77
@@ -66,8 +154,11 @@ def check(browser, url):
         p.click(f'[data-mode={mode}]')
         p.wait_for_function("!!Chart.getChart('evCompareChart')")
     assert 'brands=' in p.url
+    p.set_viewport_size(dict(width=390, height=844))
     p.locator('#evMap path').first.dispatch_event('click')
     p.wait_for_selector('#evMap .sel')
+    assert p.evaluate('document.documentElement.scrollWidth') == 390
+    p.set_viewport_size(dict(width=1280, height=720))
     p.goto(url + '#/quality')
     p.wait_for_selector('#quality tbody td.up')
     assert not p.locator('#quality tbody td.down').count()

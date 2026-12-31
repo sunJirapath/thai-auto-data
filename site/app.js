@@ -85,14 +85,14 @@
     if (v !== '' && v !== undefined && +v > 999) td.title = (+v).toFixed(1) + L('% (very small base last year)', '% (ฐานปีก่อนต่ำมาก)');
     return td;
   }
-  function table(headers, rows) {
+  function table(headers, rows, enhance = true) {
     var t = el('table'), thead = el('thead'), tr = el('tr');
     headers.forEach(function (h) { tr.appendChild(el('th', h[1] ? { class: 'n' } : {}, h[0])); });
     thead.appendChild(tr); t.appendChild(thead);
     var tb = el('tbody');
     rows.forEach(function (r) { tb.appendChild(r); });
     t.appendChild(tb);
-    if (AutoUI.enhanceTable) AutoUI.enhanceTable(t);
+    if (enhance && AutoUI.enhanceTable) AutoUI.enhanceTable(t);
     return t;
   }
   function seriesColor(slot) { return css('--s' + (slot + 1)); }
@@ -1855,6 +1855,10 @@
       query.set('car', costModel);
       if (TRIM[costModel]) query.set('trim', TRIM[costModel]);
     }
+    if (D.page === 'compare' && D.openOwnership) {
+      query.set('ownership', D.sharedOwnership ? JSON.stringify(D.sharedOwnership) : '1');
+    }
+    if (D.page === 'model' && D.priceHistoryTrim) query.set('history', D.priceHistoryTrim);
     if (D.page === 'dashboard') query.set('charts', layout.join(','));
     if (D.page === 'finder') Object.keys(finder).forEach(function (key) {
       if (finder[key]) query.set(key, finder[key]);
@@ -1868,9 +1872,12 @@
     var want = base + '?' + query;
     if (want !== location.hash) {
       history.replaceState(null, '', want);
-      document.getElementById('shareLink').classList.remove('copied');
-      document.querySelector('#shareLink span').textContent = L('Copy link to this view', 'คัดลอกลิงก์มุมมองนี้');
+      resetShareLink();
     }
+  }
+  function resetShareLink() {
+    document.getElementById('shareLink').classList.remove('copied');
+    document.querySelector('#shareLink span').textContent = L('Copy link to this view', 'คัดลอกลิงก์มุมมองนี้');
   }
 
   // Independent calendar windows, restricted to completed months.
@@ -2957,6 +2964,36 @@
     return input;
   }
   function money(n) { return baht(Math.round(n)); }
+  function ownershipFields(parent, state, keys) {
+    var fields = {
+      down: [L('Down payment (%)', 'เงินดาวน์ (%)'), 100],
+      rate: [L('Annual interest (%)', 'ดอกเบี้ยต่อปี (%)'), 100],
+      term: [L('Months', 'จำนวนงวด (เดือน)'), 120, 1, 1],
+      km: [L('Distance (km/year)', 'ระยะทาง (กม./ปี)'), 1000000],
+      fixed: [L('Insurance, tax & service (฿/year)', 'ประกัน ภาษี บำรุงรักษา (บาท/ปี)')],
+      resale5: [L('Resale at year 5 (%)', 'ราคาขายต่อปีที่ 5 (%)'), 100],
+      kwh: [L('Electricity (kWh/100 km)', 'การใช้ไฟ (kWh/100 กม.)'), 1000, .01],
+      tariff: [L('Electricity (฿/kWh)', 'ค่าไฟ (บาท/kWh)'), 1000],
+      eff: [L('Fuel economy (km/L)', 'อัตราสิ้นเปลือง (กม./ลิตร)'), 1000, .1],
+      fuel: [L('Fuel (฿/L)', 'น้ำมัน (บาท/ลิตร)'), 1000],
+      energy: [L('Energy (฿/km)', 'พลังงาน (บาท/กม.)'), 10000],
+      fallback: [L('Fallback energy (฿/km)', 'ค่าพลังงานเมื่อใช้ค่าเฉลี่ย (บาท/กม.)'), 10000]
+    };
+    keys.forEach(function (key) {
+      var [label, max, min, step] = fields[key];
+      var name = key === 'fallback' ? 'energy' : key;
+      amountField(parent, state, name, label, CarCosts.defaults[name], max, min, step);
+    });
+  }
+  function interestField(parent, state, calculate) {
+    var method = el('select', { name: 'method' });
+    method.add(new Option(L('Flat rate', 'เงินต้นคงที่'), 'flat'));
+    method.add(new Option(L('Reducing balance', 'ลดต้นลดดอก'), 'reducing'));
+    method.value = state.method || CarCosts.defaults.method;
+    method.onchange = function () { state.method = method.value; calculate(); };
+    add(parent, add(el('label', { class: 'field' }, L('Interest method', 'วิธีคิดดอกเบี้ย')), method));
+    return method;
+  }
   function renderCosts() {
     var root = document.getElementById('costs');
     var loan = card(L('Car loan', 'คำนวณสินเชื่อรถยนต์'), '', L('Illustrative inputs only. Excludes taxes and fees. Select a model and trim with a verified price, or enter your own.',
@@ -2996,25 +3033,16 @@
     };
     trim.onchange = function () { TRIM[costModel] = trim.value; useCar(); syncHash(); calculate(); };
     price.addEventListener('input', function () { choose.value = costModel = ''; useCar(); syncHash(); });
-    amountField(form, scenario, 'down', L('Down payment (%)', 'เงินดาวน์ (%)'), 20, 100);
-    amountField(form, scenario, 'rate', L('Annual interest (%)', 'ดอกเบี้ยต่อปี (%)'), 3, 100);
-    amountField(form, scenario, 'term', L('Months', 'จำนวนงวด (เดือน)'), 60, 120, 1, 1);
-    var method = el('select', { name: 'method' });
-    method.add(new Option(L('Flat rate', 'เงินต้นคงที่'), 'flat'));
-    method.add(new Option(L('Reducing balance', 'ลดต้นลดดอก'), 'reducing'));
-    method.value = scenario.method || 'flat';
-    method.onchange = function () { scenario.method = method.value; calculate(); };
-    add(form, add(el('label', { class: 'field' }, L('Interest method', 'วิธีคิดดอกเบี้ย')), method));
+    ownershipFields(form, scenario, ['down', 'rate', 'term']);
+    var method = interestField(form, scenario, calculate);
     var payments = el('div', { class: 'tiles', 'aria-live': 'polite' });
     add(loan, form, trimNote, payments);
     var own = card(L('Ownership cost', 'ต้นทุนการถือครอง'), '', L('Purchase price less resale value, plus full contract interest, energy and annual expenses. Assumes the full loan is paid even if you sell early.',
       'ราคารถหักราคาขายต่อ บวกดอกเบี้ยเต็มสัญญา ค่าพลังงาน และค่าใช้จ่ายรายปี แม้ขายก่อนหมดสัญญาก็รวมดอกเบี้ยเต็มจำนวน'));
     var inputs = el('div', { class: 'scenario' });
-    amountField(inputs, scenario, 'km', L('Distance (km/year)', 'ระยะทาง (กม./ปี)'), 15000, 1000000);
-    amountField(inputs, scenario, 'fixed', L('Insurance, tax & service (฿/year)', 'ประกัน ภาษี บำรุงรักษา (บาท/ปี)'), 20000);
-    amountField(inputs, scenario, 'energy', L('Energy (฿/km)', 'พลังงาน (บาท/กม.)'), 2.5, 10000);
+    ownershipFields(inputs, scenario, ['km', 'fixed', 'energy']);
     [3, 5, 7].forEach(function (years, i) {
-      amountField(inputs, scenario, 'resale' + years, L('Resale at year ', 'ราคาขายต่อปีที่ ') + years + ' (%)', [65, 50, 35][i], 100);
+      amountField(inputs, scenario, 'resale' + years, L('Resale at year ', 'ราคาขายต่อปีที่ ') + years + ' (%)', [65, CarCosts.defaults.resale5, 35][i], 100);
     });
     var costs = el('div', { class: 'tiles', 'aria-live': 'polite' });
     add(own, inputs, costs);
@@ -3022,11 +3050,9 @@
       'ใช้ระยะทางต่อปีจากด้านบน คิดเวลาคืนส่วนต่างราคารถจากค่าพลังงานที่ประหยัดได้เท่านั้น'));
     var rates = el('div', { class: 'scenario' });
     amountField(rates, scenario, 'ev', L('EV price (฿)', 'ราคารถไฟฟ้า (บาท)'), 900000, null, 1);
-    amountField(rates, scenario, 'kwh', L('Electricity (kWh/100 km)', 'การใช้ไฟ (kWh/100 กม.)'), 16, 1000, .01);
-    amountField(rates, scenario, 'tariff', L('Electricity (฿/kWh)', 'ค่าไฟ (บาท/kWh)'), 5, 1000);
+    ownershipFields(rates, scenario, ['kwh', 'tariff']);
     amountField(rates, scenario, 'ice', L('ICE price (฿)', 'ราคารถน้ำมัน (บาท)'), 800000, null, 1);
-    amountField(rates, scenario, 'eff', L('Fuel economy (km/L)', 'อัตราสิ้นเปลือง (กม./ลิตร)'), 14, 1000, .1);
-    amountField(rates, scenario, 'fuel', L('Fuel (฿/L)', 'น้ำมัน (บาท/ลิตร)'), 36, 1000);
+    ownershipFields(rates, scenario, ['eff', 'fuel']);
     var savings = el('div', { class: 'tiles', 'aria-live': 'polite' });
     add(power, rates, savings);
     root.replaceChildren(loan, own, power);
@@ -3085,6 +3111,217 @@
     family: [L('Family travel', 'เดินทางกับครอบครัว'), ['mpv', 'suv', 'ppv', 'wagon']],
     haul: [L('Hauling cargo', 'บรรทุกของ'), ['pickup', 'van']]
   };
+
+  var ownershipComparison = { key: '', open: false, slots: [], assumptions: {} };
+  function readOwnershipView(value) {
+    if (!value || value.length > 4096) return null;
+    var view;
+    try { view = JSON.parse(value); } catch (e) { return null; }
+    if (!Array.isArray(view?.slots) || view.slots.length < 2 || view.slots.length > 3 ||
+        !view.slots.every(function (slot) {
+          return Array.isArray(slot) && slot.length === 2 && typeof slot[0] === 'string' &&
+            (slot[1] === null || typeof slot[1] === 'string');
+        })) return null;
+    var assumptions = {};
+    Object.keys(CarCosts.defaults).forEach(function (key) {
+      var input = view.assumptions?.[key];
+      if (key === 'method' ? ['flat', 'reducing'].includes(input) : Number.isFinite(input)) assumptions[key] = input;
+    });
+    return { slots: view.slots, assumptions: assumptions };
+  }
+
+  function ownershipShareUrl(url) {
+    var panel = document.querySelector('#ownershipCompare[open]');
+    if (!panel) return url;
+    var invalid = panel.querySelector('input:invalid');
+    if (invalid) {
+      invalid.closest('details').open = true;
+      invalid.reportValidity();
+      return null;
+    }
+    var assumptions = { method: panel.querySelector('[name=method]').value };
+    panel.querySelectorAll('.scenario input').forEach(function (input) { assumptions[input.name] = input.valueAsNumber; });
+    var slots = ownershipComparison.slots.map(function (slot) { return [slot.model, slot.trim ?? null]; });
+    var linkUrl = new URL(url), [path, search] = linkUrl.hash.split('?');
+    var params = new URLSearchParams(search);
+    params.set('ownership', JSON.stringify({ slots: slots, assumptions: assumptions }));
+    linkUrl.hash = path + '?' + params;
+    return linkUrl.href;
+  }
+
+  function renderOwnershipCompare(ids) {
+    var state = ownershipComparison, key = ids.join(',');
+    var options = new Map(ids.map(function (id) { return [id, trims(id)]; }));
+    var changed = state.key !== key;
+    if (changed) {
+      state.key = key;
+      state.open = false;
+      state.slots = [0, 1].concat(ids.length === 3 ? [2] : []).map(function (i) {
+        return { model: ids[i] || '' };
+      });
+    }
+    var shared = D.sharedOwnership;
+    var restoring = shared && (changed || state.shared !== shared);
+    if (restoring) {
+      state.shared = shared;
+      state.slots = shared.slots.map(function ([id, trim]) {
+        return options.has(id) ? { model: id, trim: trim } : { model: '', trim: null };
+      });
+      state.assumptions = { ...shared.assumptions };
+    }
+    var section = el('details', { id: 'ownershipCompare' });
+    section.open = state.open || D.openOwnership;
+    section.ontoggle = function () {
+      if (!section.isConnected) return;
+      state.open = section.open;
+      resetShareLink();
+      if (section.open && !picks.childElementCount) renderPicks();
+      if (!section.open && D.openOwnership) {
+        D.openOwnership = false;
+        D.sharedOwnership = null;
+        syncHash();
+      }
+    };
+    var picks = el('div', { class: 'trim-picks' });
+    var third = el('button', { type: 'button', class: 'btn' });
+    var inputs = el('div', { class: 'scenario' });
+    var assumptionsSummary = el('summary', { id: 'ownershipAssumptions' });
+    var assumptions = add(el('details'), assumptionsSummary,
+      el('p', { class: 'note' }, L('Estimates subtract resale value and include full loan interest.',
+        'ประมาณการโดยหักราคาขายต่อและรวมดอกเบี้ยเต็มสัญญา')), inputs);
+    ownershipFields(inputs, state.assumptions, ['km', 'down', 'rate', 'term']);
+    var method = interestField(inputs, state.assumptions, calculate);
+    ownershipFields(inputs, state.assumptions, ['fixed', 'resale5', 'kwh', 'tariff', 'eff', 'fuel', 'fallback']);
+    if (restoring) inputs.querySelectorAll('input:invalid').forEach(function (input) {
+      input.value = CarCosts.defaults[input.name];
+      delete state.assumptions[input.name];
+    });
+    inputs.oninput = calculate;
+    var results = el('div', { id: 'ownershipResults', 'aria-live': 'polite' });
+    var specOutput = el('div'), specSelection = [], renderedSpecKey;
+    var specDifferences = add(el('details', { id: 'ownershipSpecDifferences', hidden: '' }),
+      el('summary', {}, L('Show only differing specs', 'ดูเฉพาะสเปกที่ต่างกัน')), specOutput);
+    specDifferences.ontoggle = drawSpecDifferences;
+    add(section, el('summary', {}, L('Compare 5-year ownership costs', 'เทียบต้นทุนถือครอง 5 ปี')),
+      add(el('div', { class: 'ownership-body' }),
+        picks, add(el('div', { class: 'controls' }), third), results, assumptions, specDifferences));
+    third.onclick = function () {
+      if (state.slots.length === 3) state.slots.pop();
+      else state.slots.push({ model: ids.find(function (id) {
+        return !state.slots.some(function (slot) { return slot.model === id; });
+      }) || '' });
+      renderPicks();
+    };
+    if (section.open) renderPicks();
+    return section;
+
+    function renderPicks() {
+      third.textContent = state.slots.length === 3 ? L('Remove third trim', 'ลบรุ่นย่อยที่สาม') : L('Add third trim', 'เพิ่มรุ่นย่อยที่สาม');
+      picks.replaceChildren(...state.slots.map(function (slot, i) {
+        var model = el('select', { name: 'ownership-model' }), trim = el('select', { name: 'ownership-trim' });
+        model.add(new Option(L('Choose a model', 'เลือกรุ่นรถ'), ''));
+        ids.forEach(function (id) { model.add(new Option(modelName(id), id)); });
+        model.value = slot.model;
+        function populate() {
+          var list = options.get(slot.model) || [];
+          trim.replaceChildren(new Option(slot.model && !list.length
+            ? L('No trim data', 'ไม่มีข้อมูลรุ่นย่อย') : L('Choose a trim', 'เลือกรุ่นย่อย'), ''));
+          list.forEach(function (o, j) {
+            trim.add(new Option(o.variant || L('Unspecified trim', 'ไม่ระบุรุ่นย่อย'), String(j)));
+          });
+          if (slot.trim === undefined && slot.model) {
+            var chosen = TRIM[slot.model];
+            if (chosen === undefined) {
+              var verified = list.find(function (o) { return o.price && o.price.status === 'verified'; });
+              chosen = (verified || list[0])?.variant;
+            }
+            slot.trim = chosen ?? null;
+          }
+          var selected = list.findIndex(function (o) { return o.variant === slot.trim; });
+          trim.value = selected < 0 ? '' : String(selected);
+          trim.disabled = !list.length;
+          trim.onchange = function () {
+            slot.trim = trim.value === '' ? null : list[+trim.value].variant;
+            calculate();
+          };
+        }
+        model.onchange = function () {
+          slot.model = model.value;
+          slot.trim = undefined;
+          populate();
+          calculate();
+        };
+        populate();
+        return add(el('div', { class: 'trim-item' }),
+          add(el('label', { class: 'field' }, L('Model ', 'รุ่นรถ ') + (i + 1)), model),
+          add(el('label', { class: 'field' }, L('Trim ', 'รุ่นย่อย ') + (i + 1)), trim));
+      }));
+      calculate();
+    }
+
+    function drawSpecDifferences() {
+      if (!specDifferences.open || specDifferences.hidden) return;
+      var key = JSON.stringify(specSelection.map(function (slot) { return [slot.model, slot.option.variant]; }));
+      if (key === renderedSpecKey) return;
+      renderedSpecKey = key;
+      renderSpecDifferences(specOutput, specSelection);
+    }
+
+    function calculate() {
+      resetShareLink();
+      function message(value) {
+        specDifferences.hidden = true;
+        results.replaceChildren(el('p', { class: 'note' }, value));
+      }
+      var summaryLabel = L('Assumptions', 'สมมติฐาน');
+      if (inputs.querySelector(':invalid')) {
+        assumptionsSummary.textContent = summaryLabel;
+        message(L('Check the highlighted assumptions.', 'ตรวจสอบค่าที่ทำเครื่องหมายในสมมติฐาน'));
+        return;
+      }
+      var values = { method: method.value };
+      inputs.querySelectorAll('input').forEach(function (input) { values[input.name] = input.valueAsNumber; });
+      assumptionsSummary.textContent = [summaryLabel, fmt(values.km) + L(' km/yr', ' กม./ปี'),
+        L('Down ', 'ดาวน์ ') + fmt(values.down) + '%', fmt(values.term) + L(' mo', ' งวด')].join(' · ');
+      var chosen = state.slots.map(function (slot) {
+        return { model: slot.model, option: options.get(slot.model)?.find(function (o) { return o.variant === slot.trim; }) };
+      }).filter(function (slot) { return slot.option; });
+      if (chosen.length < 2) {
+        message(L('Select at least two trims to see the estimates.', 'เลือกอย่างน้อยสองรุ่นย่อยเพื่อดูประมาณการ'));
+        return;
+      }
+      if (new Set(chosen.map(function (slot) { return JSON.stringify([slot.model, slot.option.variant]); })).size < chosen.length) {
+        message(L('Select a different trim in each slot.', 'เลือกรุ่นย่อยให้ต่างกันในแต่ละช่อง'));
+        return;
+      }
+      var rows = chosen.map(function (slot) {
+        var o = slot.option, p = o.price, price = p && p.status === 'verified' && +p.price_thb > 0 ? +p.price_thb : null;
+        var label = add(el('th', { scope: 'row' }, modelName(slot.model)), el('div', { class: 'note' }, o.variant));
+        if (p && p.variant) add(label, link(hrefFor('m', slot.model) + '&history=' + encodeURIComponent(p.variant),
+          L('Price history', 'ประวัติราคา'), 'compare-price-history'));
+        if (price === null) {
+          return add(el('tr'), label, el('td', { colspan: '4' }, L('No verified list price for this trim.', 'รุ่นย่อยนี้ยังไม่มีราคาป้ายที่ยืนยันแล้ว')));
+        }
+        var powertrain = o.spec && o.spec.powertrain;
+        var type = powertrain === 'BEV' ? 'bev' : ['ICE', 'HEV', 'MHEV'].includes(powertrain) ? 'fuel' : 'other';
+        var cost = CarCosts.compare(price, type, values);
+        var energyLabel = type === 'bev' ? L('Electricity', 'ค่าไฟ') : type === 'fuel' ? L('Fuel', 'ค่าน้ำมัน') : L('Fallback rate', 'ใช้ค่าเฉลี่ย');
+        return add(el('tr'), label,
+          add(el('td', { class: 'n ownership-total' }), el('strong', {}, money(cost.total))),
+          el('td', { class: 'n' }, money(price)),
+          el('td', { class: 'n' }, money(cost.monthly)),
+          add(el('td', { class: 'n' }, money(cost.annualEnergy)), el('div', { class: 'note' }, energyLabel)));
+      });
+      results.replaceChildren(add(el('div', { class: 'table-wrap stick-first', tabindex: '0', role: 'region',
+        'aria-label': L('Ownership cost estimates', 'ประมาณการต้นทุนถือครอง') }),
+        table([[L('Trim', 'รุ่นย่อย')], [L('5-year total', 'รวม 5 ปี'), 1], [L('List price', 'ราคาป้าย'), 1],
+          [L('Payment/month', 'ค่างวด/เดือน'), 1], [L('Energy/year', 'ค่าพลังงาน/ปี'), 1]], rows, false)));
+      specSelection = chosen;
+      specDifferences.hidden = false;
+      drawSpecDifferences();
+    }
+  }
+
   function shortlist(root, ids, score) {
     var box = card(L('Shortlist · 5-year spending', 'รถที่เลือก · ค่าใช้จ่าย 5 ปี'), '',
       L('Starting price plus five years of editable running costs, before interest and resale. Fill missing prices to compare.',
@@ -3154,6 +3391,31 @@
     order.value = finder.order;
     add(head, count, order);
     var grid = el('div', { class: 'car-grid' }), more = el('button', { class: 'btn', type: 'button' }, L('Show more', 'แสดงเพิ่มเติม'));
+    var selecting = false, selected = new Set();
+    var compareToggle = el('button', { id: 'finderCompareToggle', type: 'button', class: 'btn',
+      'aria-expanded': 'false', 'aria-controls': 'finderComparison' }, L('Select cars to compare', 'เลือกรถเพื่อเปรียบเทียบ'));
+    var compareAction = el('button', { type: 'button', class: 'btn finder-compare-action' });
+    var compareControls = add(el('div', { id: 'finderComparison', hidden: '' }), compareAction);
+    compareToggle.onclick = function () {
+      selecting = !selecting;
+      if (!selecting) selected.clear();
+      compareToggle.setAttribute('aria-expanded', String(selecting));
+      compareToggle.textContent = selecting ? L('Cancel selection', 'ยกเลิกการเลือก') : L('Select cars to compare', 'เลือกรถเพื่อเปรียบเทียบ');
+      updateSelection();
+    };
+    compareAction.onclick = function () {
+      location.hash = compareHref('m', Array.from(selected)) + '&ownership=1';
+    };
+    function updateSelection() {
+      compareControls.hidden = !selecting;
+      compareAction.disabled = selected.size < 2;
+      compareAction.textContent = L('Compare costs', 'เทียบต้นทุน') + ' (' + selected.size + '/3)';
+      grid.querySelectorAll('[name=finder-compare]').forEach(function (cb) {
+        cb.closest('label').hidden = !selecting;
+        cb.checked = selected.has(cb.value);
+        cb.disabled = selected.size === 3 && !cb.checked;
+      });
+    }
     var recover = el('button', { type: 'button', class: 'btn' }, L('Clear car search', 'ล้างเงื่อนไขค้นหารถ'));
     recover.onclick = function () {
       finder = finderQuery(new URLSearchParams());
@@ -3165,13 +3427,21 @@
       results.slice(start, start + 12).forEach(function (id) {
         var model = D.modelInfo[id], matches = rivals([id]);
         var item = el('article', { class: 'car-item' });
+        var check = el('input', { type: 'checkbox', name: 'finder-compare', value: id,
+          'aria-label': L('Select ', 'เลือก ') + modelName(id) });
+        check.onchange = function () {
+          if (check.checked) selected.add(id); else selected.delete(id);
+          updateSelection();
+        };
         add(grid, add(item, add(el('div', { class: 'card-head' }), add(el('h3'), link(hrefFor('m', id), modelName(id))), favoriteButton('m', id)),
           el('span', { class: 'note' }, bodyName(model.body_type) + ' · ' + L('Popularity ', 'ความนิยม ') + score(id) + '/100'),
           link('#/costs?car=' + id + '&lang=' + LANG, L('Estimate payments', 'คำนวณค่างวด')),
           el('strong', {}, L('From ', 'เริ่มต้น ') + baht(ranges[id][0])),
           el('span', { class: 'note' }, L('Registrations · ', 'จดทะเบียน · ') + fmt(units[id] || 0) + L(' units', ' คัน')),
-          link(compareHref('m', [id].concat(matches)), matches.length ? L('Compare competitors', 'เทียบคู่แข่ง') + ' (' + matches.length + ') →' : L('Choose a comparison →', 'เลือกรุ่นเปรียบเทียบ →'), 'btn')));
+          link(compareHref('m', [id].concat(matches)), matches.length ? L('Compare competitors', 'เทียบคู่แข่ง') + ' (' + matches.length + ') →' : L('Choose a comparison →', 'เลือกรุ่นเปรียบเทียบ →'), 'btn'),
+          add(el('label', { class: 'switch' }), check, el('span', {}, L('Select to compare', 'เลือกเพื่อเปรียบเทียบ')))));
       });
+      updateSelection();
       more.hidden = grid.childElementCount >= results.length;
       if (start) grid.children[start].querySelector('a').focus({ preventScroll: true });
     }
@@ -3184,6 +3454,9 @@
         return (finder.order === 'popular' && score(b) - score(a)) || (!finder.order && (units[b] || 0) - (units[a] || 0)) || ranges[a][0] - ranges[b][0] || a.localeCompare(b);
       });
       recover.hidden = !!results.length;
+      compareToggle.hidden = !results.length;
+      selected.forEach(function (id) { if (!results.includes(id)) selected.delete(id); });
+      if (!results.length && selecting) compareToggle.onclick();
       count.classList.toggle('empty-state', !results.length);
       count.textContent = results.length ? fmt(results.length) + L(' models', ' รุ่นที่ตรงเงื่อนไข') : L('No matches. Try a wider budget or another brand.', 'ไม่พบรถที่ตรงเงื่อนไข ลองขยายงบหรือเปลี่ยนยี่ห้อ');
       grid.replaceChildren();
@@ -3207,7 +3480,8 @@
     head.appendChild(recover);
     var why = el('p', { class: 'note' }, L('Driving needs filter by body type. City · hatchback or sedan. Family · SUV, wagon, MPV or PPV. Cargo · pickup or van.',
       'แนะนำตามประเภทตัวถัง ในเมืองเลือกแฮทช์แบ็กหรือซีดาน ครอบครัวเลือก SUV สเตชันแวกอน MPV หรือ PPV บรรทุกเลือกกระบะหรือรถตู้'));
-    root.replaceChildren(add(box, form, why, scoreInfo(), head, hint, grid, more));
+    root.replaceChildren(add(box, form, why, scoreInfo(), head, hint,
+      add(el('div', { class: 'controls' }), compareToggle, compareControls), grid, more));
     update();
   }
 
@@ -4493,7 +4767,7 @@
     var ft = pick(L('Price type', 'ประเภทราคา'), [['', L('List and promotion', 'ราคาปกติและโปรโมชัน')], ['list', L('List price only', 'เฉพาะราคาปกติ')], ['promo', L('Promotion only', 'เฉพาะโปรโมชัน')]]);
     var fd = pick(L('Date type', 'ชนิดวันที่'), DATES);
     var out = el('div'), status = el('p', { class: 'note', role: 'status' });
-    pc.appendChild(el('h3', {}, L('Price history', 'ประวัติราคา')));
+    pc.appendChild(el('h3', { id: 'priceHistory' }, L('Price history', 'ประวัติราคา')));
     var reset = el('button', { type: 'button', class: 'btn', id: 'priceReset' }, L('Reset history filters', 'ล้างตัวกรองประวัติราคา'));
     reset.addEventListener('click', function () { fv.select.value = ft.select.value = ''; fd.select.value = 'best'; drawHistory(); });
     pc.appendChild(add(el('div', { class: 'controls price-filters' }), fv.field, ft.field, fd.field, reset));
@@ -4503,7 +4777,10 @@
       fv.select.value = names.get(trimKey(o.price ? o.price.variant : priceName(modelId, o.variant))) || '';
       drawHistory();
     }
-    if (TRIM[modelId]) showTrim(pickTrim(modelId)); else drawHistory();
+    if (D.priceHistoryTrim && names.has(trimKey(D.priceHistoryTrim))) {
+      fv.select.value = names.get(trimKey(D.priceHistoryTrim));
+      drawHistory();
+    } else if (TRIM[modelId] && pickTrim(modelId)) showTrim(pickTrim(modelId)); else drawHistory();
     return showTrim;
 
     function drawHistory() {
@@ -4663,13 +4940,15 @@
   }
   // [label, text or node, missing, extra] rows for the chosen trim; missing values are never shown as zero.
   // Always the same rows in the same order: compare matches trims by row position.
-  function specRows(modelId) {
-    var o = pickTrim(modelId), s = o && o.spec, vp = o && o.price, none = notRecorded(), rows = [];
+  function specRows(modelId, o = pickTrim(modelId), includeContext = true) {
+    var s = o && o.spec, vp = o && o.price, none = notRecorded(), rows = [];
     var d = s && (D.detailsBy[modelId] || []).find(function (r) { return trimKey(r.variant) === trimKey(s.variant); });
     function val(v) { return v ? [v, false] : [none, true]; }
-    rows.push([L('Variant (specification)', 'รุ่นย่อย (ข้อมูลจำเพาะ)')].concat(val(o && o.variant)));
-    rows.push([L('Variant list price', 'ราคาปกติของรุ่นย่อยนี้')].concat(vp ? [baht(vp.price_thb) + (vp.status === 'verified' ? '' : L(' · unverified', ' · ยังไม่ยืนยัน')), false]
-      : [hasPastPrice(modelId, o && o.variant) ? L('No current price', 'ไม่มีราคาปัจจุบัน') : none, true]));
+    if (includeContext) {
+      rows.push([L('Variant (specification)', 'รุ่นย่อย (ข้อมูลจำเพาะ)')].concat(val(o && o.variant)));
+      rows.push([L('Variant list price', 'ราคาปกติของรุ่นย่อยนี้')].concat(vp ? [baht(vp.price_thb) + (vp.status === 'verified' ? '' : L(' · unverified', ' · ยังไม่ยืนยัน')), false]
+        : [hasPastPrice(modelId, o && o.variant) ? L('No current price', 'ไม่มีราคาปัจจุบัน') : none, true]));
+    }
     rows.push([L('Powertrain', 'ระบบขับเคลื่อน')].concat(val(s && s.powertrain && (POWERTRAIN[s.powertrain.toLowerCase()] ? POWERTRAIN[s.powertrain.toLowerCase()][LANG === 'th' ? 1 : 0] : s.powertrain))));
     SPEC_FIELDS.forEach(function (f) {
       var v = (s && s[f[0]] || '').trim(), text = TEXT_SPECS.indexOf(f[0]) >= 0;
@@ -4680,12 +4959,14 @@
       rows.push([L(f[1], f[2]), t, false]);
     });
     function safe(u) { return /^https?:\/\//.test(u) ? u : ''; }
-    var url = s ? safe(s.source_url) : '', extra = s ? safe(s.supplement_url) : '';
-    var src = url ? ratedSource(url, s.source_label, review('specs', s, url)) : null;
-    var sup = extra ? ratedSource(extra, L('Supplementary source', 'แหล่งข้อมูลเสริม'), review('specs', s, extra)) : null;
-    // both links share one cell, so compare rows and CSV columns stay aligned
-    var cell = src && sup ? add(el('span'), src, document.createTextNode(' · '), sup) : src || sup;
-    rows.push([L('Specification source', 'แหล่งข้อมูลจำเพาะ'), cell || none, !cell]);
+    if (includeContext) {
+      var url = s ? safe(s.source_url) : '', extra = s ? safe(s.supplement_url) : '';
+      var src = url ? ratedSource(url, s.source_label, review('specs', s, url)) : null;
+      var sup = extra ? ratedSource(extra, L('Supplementary source', 'แหล่งข้อมูลเสริม'), review('specs', s, extra)) : null;
+      // both links share one cell, so compare rows and CSV columns stay aligned
+      var cell = src && sup ? add(el('span'), src, document.createTextNode(' · '), sup) : src || sup;
+      rows.push([L('Specification source', 'แหล่งข้อมูลจำเพาะ'), cell || none, !cell]);
+    }
     DETAIL_FIELDS.forEach(function (f) {
       var v = (d && d[f[0]] || '').trim(), yn = f.length === 3;
       if (yn) v = YES_NO[v] ? L(YES_NO[v][0], YES_NO[v][1]) : '';
@@ -4694,10 +4975,38 @@
       if (v && f[3]) v += ' ' + L(f[3], f[4]);
       rows.push([L(f[1], f[2]), v ? sourceLabel(v) : none, !v, true]);
     });
-    rows.push([L('Extra details source', 'แหล่งข้อมูลรายละเอียดเพิ่มเติม'), d ? add(ratedSource(d.source_url, d.source_label, d),
-      el('span', { class: 'note' }, L(' · recorded ', ' · บันทึกเมื่อ ') + dateLabel(d.observed_on))) : none, !d, true]);
-    rows.push([L('Extra details note', 'หมายเหตุรายละเอียดเพิ่มเติม'), d && d.note ? sourceLabel(d.note) : none, !(d && d.note), true]);
+    if (includeContext) {
+      rows.push([L('Extra details source', 'แหล่งข้อมูลรายละเอียดเพิ่มเติม'), d ? add(ratedSource(d.source_url, d.source_label, d),
+        el('span', { class: 'note' }, L(' · recorded ', ' · บันทึกเมื่อ ') + dateLabel(d.observed_on))) : none, !d, true]);
+      rows.push([L('Extra details note', 'หมายเหตุรายละเอียดเพิ่มเติม'), d && d.note ? sourceLabel(d.note) : none, !(d && d.note), true]);
+    }
     return rows;
+  }
+  // Compare only visible columns; equal labels can link to different sources.
+  function sameComparisonValues(tr) {
+    var keys = Array.from(tr.querySelectorAll('td')).filter(function (td) { return !td.hidden; }).map(function (td) {
+      return [td.textContent].concat(Array.from(td.querySelectorAll('a'), function (a) { return a.href; })).join(' ');
+    });
+    return keys.length > 1 && keys.every(function (key) { return key === keys[0]; });
+  }
+  function renderSpecDifferences(root, slots) {
+    var columns = slots.map(function (slot) { return specRows(slot.model, slot.option, false); });
+    var rows = columns[0].map(function (row, i) {
+      return add(el('tr'), el('th', { scope: 'row' }, row[0]), ...columns.map(function (column) {
+        var td = el('td', { class: column[i][2] ? 'na' : '' });
+        setCell(td, column[i][1]);
+        return td;
+      }));
+    }).filter(function (row) { return !sameComparisonValues(row); });
+    if (!rows.length) {
+      root.replaceChildren(el('p', { class: 'note' }, L('No differences in the recorded specifications.', 'ไม่พบความต่างในสเปกที่บันทึกไว้')));
+      return;
+    }
+    var headers = [[L('Specification', 'สเปก')]].concat(slots.map(function (slot) {
+      return [modelName(slot.model) + ' · ' + slot.option.variant];
+    }));
+    root.replaceChildren(add(el('div', { class: 'table-wrap stick-first', tabindex: '0', role: 'region',
+      'aria-label': L('Specification differences', 'สเปกที่ต่างกัน') }), table(headers, rows, false)));
   }
   function renderSpecs(root, modelId, onTrim) {
     var c = card(L('Specifications', 'ข้อมูลจำเพาะ'), null, L('Trim price and specifications follow the trim you choose. Registrations and the model price range are model totals, not per trim.',
@@ -4975,19 +5284,12 @@
     if (AutoUI.enhanceTable) AutoUI.enhanceTable(t);
     var diff = el('input', { type: 'checkbox', role: 'switch', id: 'cmpDiff' }), diffNote = el('p', { class: 'note', role: 'status' });
     diff.checked = CMP.diff;
-    // compares the columns still shown; two sources with one label but different links are not the same
-    function sameValues(tr) {
-      var keys = Array.from(tr.querySelectorAll('td')).filter(function (td) { return !td.hidden; }).map(function (td) {
-        return [td.textContent].concat(Array.from(td.querySelectorAll('a'), function (a) { return a.href; })).join(' ');
-      });
-      return keys.length > 1 && keys.every(function (k) { return k === keys[0]; });
-    }
     function applyDiff() {
       CMP.diff = diff.checked;
       var hidden = 0;
       metas.forEach(function (g) {
         g.rows.forEach(function (tr) {
-          tr.hidden = diff.checked && sameValues(tr);
+          tr.hidden = diff.checked && sameComparisonValues(tr);
           tr.classList.toggle('grid-excluded', tr.hidden);
           if (tr.hidden) hidden++;
         });
@@ -5021,6 +5323,7 @@
         showStatus();
       });
       tc.appendChild(picks);
+      tc.appendChild(renderOwnershipCompare(ids));
     }
     tc.appendChild(add(el('div', { class: 'table-wrap' }), t));
     if (ids.length > 1) applyDiff();
@@ -5228,6 +5531,12 @@
       costModel = costParams.get('car');
       if (costModel && costParams.get('trim')) TRIM[costModel] = costParams.get('trim');
     }
+    var detailParams = new URLSearchParams(parts[1]);
+    var ownershipParam = page === 'compare' && parseCompareArg(D.detailArg).kind === 'm'
+      ? detailParams.get('ownership') : null;
+    D.sharedOwnership = readOwnershipView(ownershipParam);
+    D.openOwnership = ownershipParam === '1' || !!D.sharedOwnership;
+    D.priceHistoryTrim = page === 'model' ? detailParams.get('history') : null;
     if (page === 'analytics') readAnalytics(new URLSearchParams(parts[1]));
     if (page === 'dashboard') layout = dashboardLayout(new URLSearchParams(parts[1]).get('charts'));
     if (page === 'finder') finder = finderQuery(new URLSearchParams(parts[1]));
@@ -5235,7 +5544,7 @@
     buildControlsOnce();
     var changed = page !== D.page || (m && D.lastArg !== D.detailArg);
     var drawerOpen = document.body.classList.contains('nav-open');
-    D.focusRoute = !!D.page && (changed || drawerOpen);
+    D.focusRoute = !!D.page && (changed || drawerOpen || D.priceHistoryTrim || D.openOwnership);
     D.page = page; D.lastArg = D.detailArg;
     document.getElementById('status').hidden = page === 'overview';
     if (changed) {
@@ -5318,7 +5627,8 @@
   function focusPage() {
     var root = ['brand', 'model', 'compare'].includes(D.page) ? document.getElementById('detail')
       : document.querySelector('[data-page~="' + D.page + '"]:not([hidden])');
-    focusTarget(root && root.querySelector('h2') || document.getElementById('main'));
+    var target = D.priceHistoryTrim ? '#priceHistory' : D.openOwnership ? '#ownershipCompare > summary' : 'h2';
+    focusTarget(root && (root.querySelector(target) || root.querySelector('h2')) || document.getElementById('main'));
   }
 
   // phones: the side navigation becomes a modal drawer
@@ -5513,6 +5823,8 @@
   document.getElementById('shareLink').addEventListener('click', function () {
     var button = this;
     var url = D.page === 'ranking' ? new URL((A.kind === 'b' ? 'pages/brands/' : 'pages/models/') + location.hash, location.href).href : location.href;
+    if (D.page === 'compare') url = ownershipShareUrl(url);
+    if (!url) return;
     function done() {
       button.classList.add('copied');
       button.querySelector('span').textContent = L('Link copied', 'คัดลอกลิงก์แล้ว');
