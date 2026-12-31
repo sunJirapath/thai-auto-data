@@ -4,6 +4,12 @@
 .an-consent > div { display: flex; gap: 8px; flex: 1 0 220px; max-width: 320px; }
 .an-consent .btn { flex: 1; justify-content: center; min-height: 44px; }
 .an-consent .btn:focus-visible { outline: 2px solid var(--accent, #b84208); outline-offset: 2px; }
+@media (max-width: 540px) {
+  .an-consent { gap: 8px; padding: 8px 12px; font-size: .82rem; line-height: 1.4; }
+  .an-consent p { flex-basis: 100%; }
+  .an-consent > div { max-width: none; }
+  .an-consent .btn { padding-inline: 4px; white-space: nowrap; }
+}
 .an-dialog { color: var(--ink, #202124); background: var(--surface, #fff); }
 .an-dialog table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: .9rem; }
 .an-dialog caption { text-align: left; font-weight: 600; padding-bottom: 4px; color: var(--ink-2, #484644); }

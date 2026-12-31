@@ -1,4 +1,5 @@
 """Run with python scripts/test_ui.py from repo root. Requires Playwright, Chrome and CDN access."""
+import re
 import csv
 import json
 from collections import Counter
@@ -91,7 +92,7 @@ def check_mobile_chart_data(browser, url):
         assert all(isclose(a, b, abs_tol=tolerance, rel_tol=0) for a, b in zip(actual, expected)), (actual, expected)
 
     month_filter = 'range=custom&from=2026-11&to=2026-11'
-    for width, height, lang, theme in [(320, 568, 'th', 'light'), (390, 844, 'en', 'dark'), (430, 844, 'th', 'dark')]:
+    for width, height, lang, theme in [(320, 568, 'th', 'light'), (390, 844, 'en', 'dark'), (430, 844, 'th', 'dark'), (430, 932, 'th', 'light')]:
         context = browser.new_context(viewport={'width': width, 'height': height}, is_mobile=True, has_touch=True,
                                       color_scheme=theme, service_workers='block', ignore_https_errors=True)
         try:
@@ -113,6 +114,7 @@ def check_mobile_chart_data(browser, url):
             assert all(row[5:7] == [periods[0], periods[-1]] for row in exported)
             report_values = page.locator('#report .tiles .value').all_inner_texts()
             assert int(report_values[0].replace(',', '')) == current[-1]
+            assert all(f'{n:,}' in page.locator('#report .tiles .detail').nth(3).inner_text() for n in (fuel['bev'], current[-1]))
             assert report_values[1:3] == [f'{100 * (current[-1] / base - 1):+.1f}%' for base in [current[-2], previous[-1]]]
             page.emulate_media(media='print')
             assert page.locator('.report-print-data').is_visible() and not page.locator('#reportTrendChart').is_visible()
@@ -170,6 +172,125 @@ def check_mobile_chart_data(browser, url):
             print(f'{width}px {lang}/{theme}: report, EV and regional charts match CSV')
         finally:
             context.close()
+
+
+def check_readability(browser, url):
+    """Headline, legend, search and map checks that a chart-data comparison cannot see."""
+    context = browser.new_context(viewport={'width': 430, 'height': 932}, is_mobile=True, has_touch=True,
+                                  color_scheme='light', service_workers='block')
+    try:
+        page = context.new_page()
+        page.set_default_timeout(10000)
+        page.add_init_script("localStorage.setItem('thai-auto-data.analytics.ga-consent', 'denied')")
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(url + '#/?lang=th')
+        for width in (320, 390, 412, 430, 530):
+            page.set_viewport_size({'width': width, 'height': 932})
+            assert page.locator('.snapshot').evaluate('e => getComputedStyle(e).backgroundSize') == 'cover', width
+        page.set_viewport_size({'width': 430, 'height': 932})
+        page.wait_for_function("Chart.getChart('marketChart')")
+        page.locator('#filterToggle').tap()
+        dots = page.locator('#fCats i').evaluate_all('els => els.map(e => getComputedStyle(e).backgroundColor)')
+        bars = page.evaluate("""() => Chart.getChart('marketChart').legend.legendItems.filter(i => i.pointStyle === 'rect').map(i => {
+            const e = document.createElement('i'); e.style.color = i.fillStyle; document.body.append(e);
+            const color = getComputedStyle(e).color; e.remove(); return color;
+        })""")
+        assert dots == bars and len(set(dots)) == 3, (dots, bars)
+        page.keyboard.press('Escape')
+
+        box = page.locator('#vehicleSearch')
+        for query, expected in [('โตโยต้า', 'Toyota'), ('โตโย', 'Toyota'), ('ยาริส', 'Toyota Yaris'), ('รีโว่', 'Toyota Hilux Revo'),
+                                ('โตโยต้ายาริส', 'Toyota Yaris'), ('hilx', 'Toyota Hilux Revo'), ('yarsi', 'Toyota Yaris'), ('cr-v', 'Honda CR-V')]:
+            box.fill(query)
+            found = page.locator('#vehicleSearch-list li span:first-child').all_inner_texts()
+            assert expected in found, (query, found)
+        box.fill('zzzzzz')
+        assert page.locator('#vehicleSearch-list .empty').count() == 1
+        box.fill('')
+
+        for route, chart in [('segments', 'segmentChart'), ('origin', 'originChart'), ('powertrain', 'fuelChart')]:
+            page.goto(url + f'#/{route}?lang=th')
+            page.wait_for_function('id => Chart.getChart(id)', arg=chart)
+            assert not page.evaluate('id => Chart.getChart(id).options.plugins.legend.labels.usePointStyle', chart), route
+
+        # Colour alone keys a series: no triangles, squares or stars on the lines, and colour boxes in the tooltip.
+        for route in ['trends', 'launches', 'seasonality', 'ev', 'analytics', 'compare/brands/toyota,honda,byd', 'compare/toyota-yaris-ativ,honda-city']:
+            page.goto(url + f'#/{route}?lang=th')
+            page.reload()
+            page.locator('canvas:visible').first.wait_for()
+            for canvas in page.locator('canvas:visible').all():   # charts are drawn once scrolled into view
+                canvas.scroll_into_view_if_needed()
+                page.wait_for_function('c => Chart.getChart(c)', arg=canvas.element_handle())
+            page.wait_for_function("Object.values(Chart.instances).some(c => c.config.type === 'line')")
+            lines = page.evaluate("""() => Object.values(Chart.instances).filter(c => c.config.type === 'line').map(c => {
+                const i = c.data.labels.length - 1, sets = c.data.datasets.map((d, n) => c.getDatasetMeta(n)).filter(m => m.data[i] && !m.data[i].skip);
+                c.tooltip.setActiveElements(sets.map(m => ({ datasetIndex: m.index, index: i })), { x: 0, y: 0 });
+                c.update('none');
+                return { id: c.canvas.id, styles: c.data.datasets.map((d, n) => c.getDatasetMeta(n).data[0].options.pointStyle),
+                    shapes: !!c.options.plugins.tooltip.usePointStyle, filled: c.data.datasets.some(d => d.fill),
+                    keys: c.tooltip.labelColors.map(k => k.backgroundColor), text: c.tooltip.body.flatMap(b => b.lines).join(' '), colors: c.tooltip.dataPoints?.map(p => p.dataset.borderColor) };
+            })""")
+            for line in lines:
+                assert set(line['styles']) == {'circle'} and not line['shapes'], (route, line)
+                assert not re.search('[▲▼↑↓]', line['text']), (route, line)
+                assert line['filled'] or line['keys'] == line['colors'], (route, line)
+
+        page.goto(url + '#/regions?range=custom&from=2026-11&to=2026-11&lang=th')
+        page.locator('#mapWrap path').first.wait_for(state='attached')
+        fills = page.locator('#mapWrap path').evaluate_all('els => els.map(e => e.style.fill)')
+        assert sorted(Counter(fills).values())[0] == 1, Counter(fills)
+        assert 'กรุงเทพมหานคร' in page.locator('#mapLegend').inner_text()
+        assert not errors, errors
+        print('Headline, legends, Thai search and map outlier passed')
+    finally:
+        context.close()
+
+
+def check_small_fixes(browser, url):
+    """Desktop table fit, readable dates, one word for counts and a short consent notice."""
+    for lang, width in (('th', 1280), ('en', 1280), ('th', 1024), ('en', 1024)):
+        context = browser.new_context(viewport={'width': width, 'height': 900}, service_workers='block')
+        page = context.new_page()
+        page.set_default_timeout(10000)
+        page.goto(url + '#/?lang=' + lang)
+        page.evaluate("localStorage.setItem('thai-auto-data.analytics.ga-consent', 'denied')")
+        for route in ['ranking', 'regions', 'launches', 'seasonality', 'model/toyota-yaris-ativ', 'brand/toyota']:
+            page.goto('about:blank')
+            page.goto(url + f'#/{route}?lang={lang}')
+            page.locator('.table-wrap table').first.wait_for(state='attached')
+            # Ranking and province tables sit in half-width cards, too narrow for every column at 1024 px.
+            half = ('#rankTable', '#provinceTable') if width >= 1280 else ()
+            for table in half + ('#launchTable', '#seasonHeat', '#detail .table-wrap'):
+                for wide in page.locator(table).evaluate_all("""els => els.filter(e => {
+                    const d = e.closest('details'); if (d && !/^Chart data|^ข้อมูลกราฟ/.test(d.textContent)) d.open = true;
+                    return e.checkVisibility() && e.scrollWidth > e.clientWidth;
+                }).map(e => e.scrollWidth - e.clientWidth)"""):
+                    raise AssertionError((lang, width, route, table, wide))
+            text = page.locator('body').inner_text()
+            assert not re.search(r'\b20\d\d-\d\d(-\d\d)?\b', text), (lang, route)
+            assert lang == 'th' or not re.search(r'\d units\b', text), route
+        page.goto(url + '#/report?month=2026-11&lang=' + lang)
+        page.wait_for_function("Chart.getChart('reportTrendChart')")
+        scope = page.evaluate("Chart.getChart('reportTrendChart').exportContext.scope.join(' ')")
+        assert not re.search(r'20\d\d-\d\d', scope), scope
+        assert page.evaluate("Chart.getChart('reportTrendChart').exportContext.to") == '2026-11'
+        context.close()
+    for lang in ('th', 'en'):
+        context = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, service_workers='block')
+        page = context.new_page()
+        page.goto(url + '#/?lang=' + lang)
+        notice = page.locator('.an-consent')
+        notice.wait_for()
+        page.wait_for_function("getComputedStyle(document.querySelector('.an-consent')).display === 'flex'")
+        assert notice.bounding_box()['height'] <= 130, notice.bounding_box()
+        assert 'IP' in notice.inner_text()
+        assert all(b['height'] >= 44 for b in [notice.locator('button').nth(i).bounding_box() for i in range(3)])
+        notice.locator('button').nth(2).tap()
+        assert page.locator('.an-dialog').is_visible()
+        assert page.evaluate("localStorage.getItem('thai-auto-data.analytics.ga-consent')") is None
+        context.close()
+    print('Tables, dates, units and consent notice passed')
 
 
 def check_ownership(page, url):
@@ -450,6 +571,8 @@ if __name__ == '__main__':
         try:
             check(browser, f'http://127.0.0.1:{server.server_port}/')
             check_mobile_chart_data(browser, f'http://127.0.0.1:{server.server_port}/')
+            check_readability(browser, f'http://127.0.0.1:{server.server_port}/')
+            check_small_fixes(browser, f'http://127.0.0.1:{server.server_port}/')
         finally:
             browser.close()
             server.shutdown()
