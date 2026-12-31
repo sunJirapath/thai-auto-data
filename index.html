@@ -152,7 +152,7 @@
 }
 </script>
 <script src="site/theme.js"></script>
-<link rel="stylesheet" href="site/style.css?v=54">
+<link rel="stylesheet" href="site/style.css?v=55">
 <noscript><style>#status{display:none}#status.loading ~ .foot{display:block}</style></noscript>
 </head>
 <body>
@@ -402,7 +402,7 @@
         </div>
         <div class="seg" id="hotMode" role="group" aria-label="Comparison"></div>
       </div>
-      <div class="chart-box"><canvas id="hotChart" role="img" aria-label="Top 10 models by units gained"></canvas></div>
+      <div class="chart-box"><canvas id="hotChart" role="img" aria-label="Top 10 models by vehicles gained"></canvas></div>
       <p class="note" id="hotEmpty" hidden></p>
       <p class="note" id="hotNote"></p>
     </section>
@@ -413,7 +413,7 @@
           <p class="note filter-echo"></p>
         </div>
       </div>
-      <div class="chart-box"><canvas id="dropChart" role="img" aria-label="Top 10 models by units lost"></canvas></div>
+      <div class="chart-box"><canvas id="dropChart" role="img" aria-label="Top 10 models by vehicles lost"></canvas></div>
       <p class="note" id="dropEmpty" hidden></p>
       <p class="note" id="dropNote"></p>
     </section>
@@ -430,7 +430,7 @@
         </div>
       </div>
       <div class="chart-box tall"><canvas id="shareChart" role="img" aria-label="Market share of the top 8 brands over time"></canvas></div>
-      <p class="note">The 8 brands with the most units in the selected period; the rest are grouped as "Others" · each layer is the share in that period</p>
+      <p class="note">The 8 brands with the most registrations in the selected period; the rest are grouped as "Others" · each layer is the share in that period</p>
     </section>
     <section class="card">
       <div class="card-head">
@@ -494,7 +494,7 @@
       <div class="stats" id="segmentStats"></div>
       <div class="chart-box tall"><canvas id="segmentChart" role="img" aria-label="Market share by body type over time"></canvas></div>
     </div>
-    <p class="note">Body type is set per model in data/models.csv by this project, not by the DLT · PPV = SUV built on a pickup chassis (Fortuner, MU-X, Everest, Pajero Sport, Terra) · models sold in more than one body style (Mazda2, Mazda3, A-Class, 4 Series) and models not yet confirmed are in Unclassified, with the units whose DLT model name is not matched</p>
+    <p class="note">Body type is set per model in data/models.csv by this project, not by the DLT · PPV = SUV built on a pickup chassis (Fortuner, MU-X, Everest, Pajero Sport, Terra) · models sold in more than one body style (Mazda2, Mazda3, A-Class, 4 Series) and models not yet confirmed are in Unclassified, with the vehicles whose DLT model name is not matched</p>
   </section>
   <section class="card" data-page="segments" hidden>
     <div class="card-head">
@@ -544,6 +544,7 @@
       <div>
         <p class="note" id="mapAreaEcho"></p>
         <p id="mapAreaSummary"></p>
+        <p class="note" id="mapAreaLatest"></p>
       </div>
       <div class="controls">
         <button type="button" class="btn" id="mapArea">Choose area</button>
@@ -676,9 +677,9 @@ Original source: Department of Land Transport, Thailand (web.dlt.go.th/statistic
       <li><a href="summaries/model_monthly.csv">model_monthly.csv</a> by model<br><span class="note">One row per model per month. For model trends and ranking.</span></li>
       <li><a href="summaries/variant_monthly.csv">variant_monthly.csv</a> variant names as recorded by the DLT</li>
       <li><a href="summaries/province_monthly.csv">province_monthly.csv</a> registrations by province per month (<a href="data/provinces.csv">provinces.csv</a> province codes and regions)</li>
-      <li><a href="https://github.com/sunJirapath/thai-auto-data/tree/main/summaries/areas">summaries/areas/</a> brand/model units by area (country, region, province)</li>
+      <li><a href="https://github.com/sunJirapath/thai-auto-data/tree/main/summaries/areas">summaries/areas/</a> brand/model registrations by area (country, region, province)</li>
       <li><a href="data/brands.csv">brands.csv</a> brands, IDs and parent-company country</li>
-      <li><a href="https://github.com/sunJirapath/thai-auto-data/tree/main/data/registrations_by_fuel">data/registrations_by_fuel/</a> brand units by fuel type and province (<a href="data/fuel_types.csv">fuel_types.csv</a>)</li>
+      <li><a href="https://github.com/sunJirapath/thai-auto-data/tree/main/data/registrations_by_fuel">data/registrations_by_fuel/</a> brand registrations by fuel type and province (<a href="data/fuel_types.csv">fuel_types.csv</a>)</li>
       <li><a href="data/population.csv">population.csv</a> population by province, from the Department of Provincial Administration</li>
       <li><a href="data/prices.csv">prices.csv</a> prices with sources (official websites; non-official ones marked unverified)<br><span class="note">Every price observation with its date and source link. Filter on status to separate verified from unverified.</span></li>
       <li><a href="https://github.com/sunJirapath/thai-auto-data/tree/main/data">data/</a> row-level data, brand/model IDs and the source registry</li>
@@ -716,13 +717,13 @@ Original source: Department of Land Transport, Thailand (web.dlt.go.th/statistic
 </div>
 </div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script defer src="site/i18n-th.js?v=13"></script>
+<script defer src="site/i18n-th.js?v=14"></script>
 <script defer src="site/mobile-nav.js" data-root=""></script>
-<script defer src="site/search.js"></script>
+<script defer src="site/search.js?v=2"></script>
 <script defer src="site/tables.js?v=3"></script>
 <script defer src="site/costs.js?v=2"></script>
 <script defer src="site/variants.js?v=2"></script>
-<script defer src="site/app.js?v=65"></script>
-<script defer src="site/analytics.js"></script>
+<script defer src="site/app.js?v=66"></script>
+<script defer src="site/analytics.js?v=2"></script>
 </body>
 </html>

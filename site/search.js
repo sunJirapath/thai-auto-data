@@ -46,6 +46,48 @@
   }
   function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
 
+  // Thai spellings of the most registered brands and models, as they read in the English label without spaces or dashes.
+  // Tone and silencing marks are ignored when matching.
+  var THAI_NAMES = plain('โตโยต้า=toyota ฮอนด้า=honda อีซูซุ=isuzu บีวายดี=byd เจคู=jaecoo เอ็มจี=mg มิตซูบิชิ=mitsubishi มิตซู=mitsubishi ไอออน=aion จีลี่=geely ฟอร์ด=ford เกรทวอลล์=gwm ดีพอล=deepal ดีพาล=deepal เทสล่า=tesla เทสลา=tesla เชอรี่=chery บีเอ็มดับเบิลยู=bmw บีเอ็ม=bmw มาสด้า=mazda นิสสัน=nissan เมอร์เซเดส=mercedes เบนซ์=benz ซีเคอร์=zeekr ฉางอาน=changan เอ็กซ์เผิง=xpeng ซูซูกิ=suzuki อู่หลิง=wuling โอโมดา=omoda โอร่า=ora ฮุนได=hyundai ริดดารา=riddara มินิ=mini วอลโว่=volvo ปอร์เช่=porsche เกีย=kia เดนซ่า=denza โฟตอน=foton ฮาวาล=haval เล็กซัส=lexus เลกซัส=lexus ออดี้=audi อาวดี้=audi เนต้า=neta ฮีโน่=hino ซูบารุ=subaru แลนด์โรเวอร์=landrover เปอโยต์=peugeot โลตัส=lotus เฟอร์รารี่=ferrari ลัมโบร์กินี=lamborghini ' +
+    'ยาริส=yaris เอทีฟ=ativ ครอส=cross ไฮลักซ์=hilux รีโว่=revo ทราโว่=travo แชมป์=champ โคโรลล่า=corolla อัลติส=corolla ฟอร์จูนเนอร์=fortuner คอมมูเตอร์=commuter แคมรี่=camry วีออส=vios เวลอซ=veloz อัลพาร์ด=alphard เวลไฟร์=vellfire อินโนวา=innova ไฮเอซ=hiace มาเจสตี้=majesty แลนด์ครุยเซอร์=landcruiser ดีแมกซ์=dmax ดีแม็ก=dmax มิวเอ็กซ์=mux ซิตี้=city แฮทช์แบ็ก=hatchback ซีวิค=civic แอคคอร์ด=accord แจ๊ส=jazz เอชอาร์วี=hrv ซีอาร์วี=crv แอตโต้=atto ดอลฟิน=dolphin ซีล=seal ซีไลออน=sealion เรนเจอร์=ranger แรปเตอร์=raptor เอเวอเรสต์=everest ไทรทัน=triton เอ็กซ์แพนเดอร์=xpander ปาเจโร่=pajero เอ็กซ์ฟอร์ซ=xforce มิราจ=mirage แอททราจ=attrage แทงค์=tank โมเดล=model เซเรน่า=serena คิกส์=kicks อัลเมร่า=almera นาวาร่า=navara สวิฟท์=swift ฟรองซ์=fronx กู๊ดแคท=goodcat คาร์นิวัล=carnival สตาเรีย=staria คาเยนน์=cayenne คูเปอร์=cooper').split(' ')
+    .map(function (pair) { return pair.split('='); }).sort(function (a, b) { return b[0].length - a[0].length; });   // longest first
+  function plain(text) { return text.toLowerCase().replace(/[\u0E47-\u0E4E]/g, ''); }
+  // Each search word becomes the list of spellings it can stand for; an unfinished Thai word stands for every name it starts.
+  function searchWords(q) {
+    q = plain(q);
+    THAI_NAMES.forEach(function (n) { q = q.split(n[0]).join(' ' + n[1] + ' '); });
+    return q.split(/\s+/).map(function (t) { return t.replace(/[-_.()]/g, ''); }).filter(Boolean).map(function (t) {
+      var names = /[\u0E00-\u0E7F]/.test(t) ? THAI_NAMES.filter(function (n) { return n[0].indexOf(t) === 0; }).map(function (n) { return n[1]; }) : [];
+      return names.length ? names : [t];
+    });
+  }
+  // one letter added, missing, wrong or swapped with its neighbour
+  function nearly(a, b) {
+    var i = 0, j = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    while (j < Math.min(a.length, b.length) - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+    var x = a.slice(i, a.length - j), y = b.slice(i, b.length - j);
+    return x.length < 2 && y.length < 2 || x.length === 2 && x === y[1] + y[0];
+  }
+  // items: [{ label }] => [{ it, score }], lower is better; near misses only when nothing matches as typed
+  function matchLabels(items, q) {
+    var words = searchWords(q), whole = words.map(function (w) { return w[0]; }).join('');
+    if (!words.length) return [];
+    function find(hit) {
+      return items.map(function (it) {
+        var flat = it.label.toLowerCase().replace(/[\s\-_.()]+/g, ''), parts = it.label.toLowerCase().split(/[\s\-]+/);
+        if (!words.every(function (w) { return w.some(function (t) { return hit(t, flat, parts); }); })) return null;
+        var starts = flat.indexOf(whole) === 0 || parts.some(function (p) { return words[0].some(function (t) { return p.indexOf(t) === 0; }); });
+        return { it: it, score: flat === whole ? -1 : starts ? 0 : 1 };
+      }).filter(Boolean);
+    }
+    function exact(t, flat) { return flat.indexOf(t) >= 0; }
+    var found = find(exact);
+    return found.length ? found : find(function (t, flat, parts) {
+      return exact(t, flat) || /^[a-z]{4,}$/.test(t) && parts.some(function (p) { return p.length > 3 && nearly(t, p); });
+    });
+  }
+
   // Search box: the WAI-ARIA APG combobox with list autocomplete (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/),
   // keyboard behaviour after Downshift (MIT): arrows move, Enter picks, Escape closes then clears; focus stays in the box.
   // o: { id, label, placeholder, disabled, items: () => [{ id, label, sub, units }], onPick: id => void }
@@ -59,16 +101,9 @@
     var shown = [], active = -1;
     list.hidden = true;
     function filter(q) {
-      var all = o.items(), toks = q.toLowerCase().split(/\s+/).map(function (t) { return t.replace(/[-_.()]/g, ''); }).filter(Boolean);
-      if (!toks.length) return all.slice().sort(function (a, b) { return b.units - a.units; }).slice(0, 8);   // empty box: biggest first
-      var whole = toks.join('');
-      return all.map(function (it) {
-        var flat = it.label.toLowerCase().replace(/[\s\-_.()]+/g, '');
-        if (!toks.every(function (t) { return flat.indexOf(t) >= 0; })) return null;
-        var starts = flat.indexOf(whole) === 0 || it.label.toLowerCase().split(/[\s\-]+/).some(function (w) { return w.indexOf(toks[0]) === 0; });
-        return { it: it, score: flat === whole ? -1 : starts ? 0 : 1 };
-      }).filter(Boolean)
-        .sort(function (a, b) { return a.score - b.score || b.it.units - a.it.units || a.it.label.localeCompare(b.it.label); })
+      var all = o.items(), found = matchLabels(all, q);
+      if (!q.trim()) return all.slice().sort(function (a, b) { return b.units - a.units; }).slice(0, 8);   // empty box: biggest first
+      return found.sort(function (a, b) { return a.score - b.score || b.it.units - a.it.units || a.it.label.localeCompare(b.it.label); })
         .slice(0, 8).map(function (x) { return x.it; });
     }
     function setActive(i) {
@@ -155,7 +190,7 @@
     });
   }
 
-  window.AutoUI = { load: load, el: el, add: add, comboBox: comboBox, modelLabel: modelLabel, setupSearch: setupSearch };
+  window.AutoUI = { load: load, el: el, add: add, comboBox: comboBox, matchLabels: matchLabels, modelLabel: modelLabel, setupSearch: setupSearch };
 
   var base = document.currentScript.dataset.root;
   if (base) {

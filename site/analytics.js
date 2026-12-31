@@ -143,14 +143,16 @@
     var main = document.querySelector('main') || document.body;
     notice = document.createElement('div'); notice.className = 'an-consent'; notice.setAttribute('role', 'region'); notice.setAttribute('aria-labelledby', 'anAsk');
     var p = document.createElement('p'); p.id = 'anAsk';
-    p.textContent = L('Allow Google Analytics? It sets cookies and receives page and action names, browser and device details and your IP address. Searches are not sent. You can change this from the footer.',
-      'อนุญาตให้ใช้ Google Analytics หรือไม่? ระบบจะตั้งคุกกี้ และ Google ได้รับชื่อหน้า ชื่อการใช้งาน ข้อมูลเบราว์เซอร์ อุปกรณ์ และที่อยู่ IP ไม่ส่งคำค้นหา เปลี่ยนได้ที่ท้ายหน้า');
+    p.textContent = L('Allow Google Analytics? It sets cookies and gives Google page and action names, browser and device details and your IP address.',
+      'อนุญาตให้ใช้ Google Analytics หรือไม่? ระบบจะตั้งคุกกี้ และ Google ได้รับชื่อหน้า ชื่อการใช้งาน ข้อมูลเบราว์เซอร์ อุปกรณ์ และที่อยู่ IP');
     var row = document.createElement('div');
     [[true, L('Allow', 'อนุญาต')], [false, L('Decline', 'ไม่อนุญาต')]].forEach(function (c) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = c[1];
       b.onclick = function () { consent(c[0]); main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); };
       row.appendChild(b);
     });
+    var more = document.createElement('button'); more.type = 'button'; more.className = 'btn'; more.textContent = L('Details', 'รายละเอียด'); more.onclick = openDialog;
+    row.appendChild(more);
     notice.append(p, row); main.prepend(notice);
   }
 
@@ -176,7 +178,7 @@
     p.textContent = L('Counts are stored only in this browser and never sent anywhere. They show this device only, not all visitors.', 'ตัวเลขเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ถูกส่งไปที่ใด และแสดงเฉพาะอุปกรณ์นี้ ไม่ใช่ผู้เข้าชมทั้งหมด');
     body.appendChild(p);
     body.appendChild(table(L('Summary', 'สรุป'), [
-      [L('Since', 'ตั้งแต่'), d.since], [L('Page views', 'จำนวนการเปิดหน้า'), String(vt)], [L('Days active', 'จำนวนวันที่ใช้งาน'), String(Object.keys(d.days).length)]]));
+      [L('Since', 'ตั้งแต่'), new Date(d.since + 'T00:00').toLocaleDateString(th ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })], [L('Page views', 'จำนวนการเปิดหน้า'), String(vt)], [L('Days active', 'จำนวนวันที่ใช้งาน'), String(Object.keys(d.days).length)]]));
     body.appendChild(table(L('Pages viewed', 'หน้าที่เปิด'), sorted(d.views).map(function (k) { return [k, String(d.views[k])]; }).concat(vt ? [] : [['—', '0']])));
     var ev = sorted(d.events).filter(function (k) { return ACTIONS[k]; });
     body.appendChild(table(L('Actions', 'การใช้งาน'), ev.map(function (k) { return [ACTIONS[k][th ? 1 : 0], String(d.events[k])]; }).concat(ev.length ? [] : [['—', '0']])));
@@ -198,10 +200,11 @@
     head.append(h, x); body = document.createElement('div'); dlg.append(head, body); document.body.appendChild(dlg);
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   }
+  function openDialog() { if (!dlg) build(); render(); dlg.showModal(); }
   function init() {
     if (css) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css; document.head.appendChild(l); }
     var b = document.createElement('button'); b.type = 'button'; b.className = 'btn an-open'; b.textContent = L('Privacy and stats', 'ความเป็นส่วนตัวและสถิติ');
-    b.onclick = function () { if (!dlg) build(); render(); dlg.showModal(); };
+    b.onclick = openDialog;
     var f = document.querySelector('footer'); if (!f) { f = document.createElement('footer'); f.className = 'foot'; document.body.appendChild(f); }
     f.appendChild(document.createTextNode(' · ')); f.appendChild(b);
     ask(); route(); window.addEventListener('hashchange', route);
