@@ -203,8 +203,8 @@ def fuel_mix(f):
     top = "".join(f"<tr><td>{i}</td><td>{escape(name)}</td><td class=\"n\">{n(u)}</td><td class=\"n\">{u / b * 100:.1f}%</td></tr>"
                   for i, (name, u) in enumerate(bev.most_common(10), 1))
     period = f"{f['th']} · {f['en']}"
-    t1 = table(f"แยกตามเชื้อเพลิง · Registrations by fuel · {period}", ["Fuel · เชื้อเพลิง", "Units · คัน", "Share · ส่วนแบ่ง"], fuel)
-    t2 = table(f"10 อันดับยี่ห้อ EV · Top 10 BEV brands · {period}", ["#", "Brand · ยี่ห้อ", "Units · คัน", "Share of BEV · ส่วนแบ่ง"], top)
+    t1 = table(f"แยกตามเชื้อเพลิง · Registrations by fuel · {period}", ["Fuel · เชื้อเพลิง", "Vehicles · คัน", "Share · ส่วนแบ่ง"], fuel)
+    t2 = table(f"10 อันดับยี่ห้อ EV · Top 10 BEV brands · {period}", ["#", "Brand · ยี่ห้อ", "Vehicles · คัน", "Share of BEV · ส่วนแบ่ง"], top)
     return f"<div class=\"two\"><div>{t1}</div><div>{t2}</div></div>"
 
 
@@ -217,11 +217,11 @@ def pages(f):
     return {
         "brands": one(f"ยอดจดทะเบียนรถยนต์ใหม่ แยกตามยี่ห้อ {f['th']} · Top car brands", "25 ยี่ห้อที่จดทะเบียนใหม่มากที่สุดในเดือน", "The 25 brands with the most new registrations",
                       f"อันดับ 25 ยี่ห้อรถยนต์ใหม่ที่จดทะเบียนมากที่สุดในไทย {f['th']} · Top 25 car brands by new registrations, {f['en']}",
-                      table(cap("Top 25 brands · 25 อันดับยี่ห้อ"), ["#", "Brand · ยี่ห้อ", "Units · คัน", "Share · ส่วนแบ่ง"], b_rows(f, f["top_b"])),
+                      table(cap("Top 25 brands · 25 อันดับยี่ห้อ"), ["#", "Brand · ยี่ห้อ", "Vehicles · คัน", "Share · ส่วนแบ่ง"], b_rows(f, f["top_b"])),
                       f"#/ranking?range=custom&amp;from={f['per']}&amp;to={f['per']}", ["summaries/brand_monthly.csv", "data/brands.csv"]),
         "models": one(f"ยอดจดทะเบียนรถยนต์ใหม่ แยกตามรุ่น {f['th']} · Top car models", "25 รุ่นที่จดทะเบียนใหม่มากที่สุดในเดือน", "The 25 models with the most new registrations",
                       f"อันดับ 25 รุ่นรถยนต์ใหม่ที่จดทะเบียนมากที่สุดในไทย {f['th']} · Top 25 car models by new registrations, {f['en']}",
-                      table(cap("Top 25 models · 25 อันดับรุ่น"), ["#", "Model · รุ่น", "Brand · ยี่ห้อ", "Units · คัน", "Share · ส่วนแบ่ง"], m_rows(f, f["top_m"], car_models(f)))
+                      table(cap("Top 25 models · 25 อันดับรุ่น"), ["#", "Model · รุ่น", "Brand · ยี่ห้อ", "Vehicles · คัน", "Share · ส่วนแบ่ง"], m_rows(f, f["top_m"], car_models(f)))
                       + models_hub(f),
                       f"#/ranking?rank=model&amp;range=custom&amp;from={f['per']}&amp;to={f['per']}", ["summaries/model_monthly.csv", "data/models.csv"]),
         "ev": one(f"ยอดจดทะเบียนรถยนต์ไฟฟ้า EV และเชื้อเพลิง {f['th']} · EV and fuel mix", "สัดส่วนรถยนต์ใหม่ตามเชื้อเพลิง (BEV, HEV, PHEV, ดีเซล, เบนซิน) ในเดือน", "New registrations by fuel type, with the leading EV brands",
@@ -245,8 +245,8 @@ def monthly(f):
             '<a href="../">ยอดจดทะเบียนรายเดือนย้อนหลัง</a>') if x)
         period_label = f"{m['th']} · {m['en']}"
         body = (f'<p class="note">{nav}</p>'
-                + table(f"10 อันดับยี่ห้อ · Top 10 brands · {period_label}", ["#", "Brand · ยี่ห้อ", "Units · คัน", "Share · ส่วนแบ่ง"], b_rows(m, m["top_b"][:10]))
-                + table(f"10 อันดับรุ่น · Top 10 models · {period_label}", ["#", "Model · รุ่น", "Brand · ยี่ห้อ", "Units · คัน", "Share · ส่วนแบ่ง"], m_rows(m, m["top_m"][:10])))
+                + table(f"10 อันดับยี่ห้อ · Top 10 brands · {period_label}", ["#", "Brand · ยี่ห้อ", "Vehicles · คัน", "Share · ส่วนแบ่ง"], b_rows(m, m["top_b"][:10]))
+                + table(f"10 อันดับรุ่น · Top 10 models · {period_label}", ["#", "Model · รุ่น", "Brand · ยี่ห้อ", "Vehicles · คัน", "Share · ส่วนแบ่ง"], m_rows(m, m["top_m"][:10])))
         out[f"monthly/{per}"] = dict(
             h1=f"ยอดจดทะเบียนรถยนต์ใหม่ในประเทศไทย {m['th']} รวม {t} คัน",
             app=f"#/ranking?range=custom&amp;from={per}&amp;to={per}", body=body,
@@ -259,7 +259,7 @@ def monthly(f):
     span = f"{month_names(periods[0])[0]} – {f['th']}"
     hub = dict(
         h1=f"ยอดจดทะเบียนรถยนต์ใหม่รายเดือน ย้อนหลัง {span}", app="#/overview", csv=["summaries/market_monthly.csv"],
-        body=table("ยอดรวมรายเดือน · Monthly totals (เดือนล่าสุดอยู่บนสุด)", ["Month · เดือน", "Units · คัน", "MoM · เทียบเดือนก่อน", "YoY · เทียบปีก่อน"], hub_rows),
+        body=table("ยอดรวมรายเดือน · Monthly totals (เดือนล่าสุดอยู่บนสุด)", ["Month · เดือน", "Vehicles · คัน", "MoM · เทียบเดือนก่อน", "YoY · เทียบปีก่อน"], hub_rows),
         desc=f"ตารางยอดจดทะเบียนรถยนต์ใหม่ในไทยรายเดือน {span} ทั้งหมด {len(periods)} เดือน จากกรมการขนส่งทางบก · Monthly Thai new car registrations",
         th=f"ยอดจดทะเบียนรถยนต์ใหม่ทั่วประเทศรายเดือน {span} (ร.ย.1–3) กดชื่อเดือนเพื่อดูอันดับยี่ห้อและรุ่น เป็นยอดจดทะเบียน ไม่ใช่ยอดขาย",
         en=f"Monthly new vehicle registrations in Thailand, {month_names(periods[0])[1]} to {f['en']} (DLT categories RY1–3). Registrations, not sales.")
@@ -475,7 +475,7 @@ def cars(f):
             th=th + " เป็นยอดจดทะเบียน ไม่ใช่ยอดขาย", en=en + ". Registrations, not sales. Months without data are unknown, not zero.",
             links=f'{links} · ' if links else "",
             body=table(f"{nm} · สถิติ · Key facts", ["Item · รายการ", "Value · ค่า"], "".join(f"<tr><td>{a}</td><td class=\"n\">{b}</td></tr>" for a, b in facts))
-            + table(f"{nm} · รายปี · By year", ["Year · ปี", "Months · เดือน", "Units · คัน", "Avg/month · เฉลี่ยต่อเดือน"], yr)
+            + table(f"{nm} · รายปี · By year", ["Year · ปี", "Months · เดือน", "Vehicles · คัน", "Avg/month · เฉลี่ยต่อเดือน"], yr)
             + (table(f"{nm} · สเปก · Specs", ["Item · รายการ", "Value · ค่า"], "".join(f"<tr><td>{a}</td><td class=\"n\">{b}</td></tr>" for a, b in spec)) if spec else "")
             + notes + f'<p class="note"><a href="../">อันดับรุ่น · Model rankings</a> · <a href="../../compare/">เปรียบเทียบรถ · Compare cars</a></p>')
     rows_ = ""
